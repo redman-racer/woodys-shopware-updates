@@ -1,7 +1,12 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.4",
+      "note": "Tech Findings now shows urgent, monitor and passed totals, a two-column layout and photo galleries. Detect Auto maintenance reminders stay out of tech review while technician comments remain visible.",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.0.3",
       "note": "Choose BG fluids from detailed cards in a compact dropdown. The editor stays in place.",
@@ -25,6 +30,6 @@
   ],
   "candidate": {
     "base": "1.0.1",
-    "sha256": "0e9e32b3b4a16478f3091ffc2cf96a2f175a3d25cd541e1bc0ad7165137a41a0"
+    "sha256": "1437599e85f0ebe8387ef2052971b257f044929cafcaa39cd938f1810d16f424"
   }
 }

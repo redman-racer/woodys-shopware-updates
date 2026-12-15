@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.3
+// @version      1.0.4
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.3","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.19.2","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.4","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.0","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -3698,8 +3698,54 @@ quick:function(WT){
     return [...images.values()];
   }
 
+  const ratings = {red:'Urgent', yellow:'Monitor', green:'Passed', neutral:'Unrated'};
+  const priority = Object.keys(ratings);
   function inspectionColor(owner) {
-    return ['red','yellow','green'].find(color => owner.classList.contains('item-' + color)) || 'neutral';
+    return priority.find(color => owner.classList.contains('item-' + color)) || 'neutral';
+  }
+
+  // Detect Auto also reports upcoming services that do not belong in the Due list.
+  // Match the schedule wording, never the service name (e.g. a tech can report torn wipers).
+  const reminderStatus = /\s+(?:is|are)\s+(?:not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?!\s+to\b)(?:\s+(?:soon|now|today))?)\b/i;
+  const reminderInterval = /^(?:(?:by|in|for|at)\s+)?\d[\d,.]*\s*(?:miles?|mi|kms?|days?|weeks?|months?|mos?|years?|yrs?)\b\.?/i;
+  const reminderHistory = /^\(\s*(?:no\s+history\s*(?=[)–—-])|[^()]*?\brecommended\s+(?:every\b|\d))[^()]*\)/i;
+  const reminderSeparator = /^[\s.:;|–—-]+/;
+
+  function findingLine(line) {
+    let value = line.trim();
+    const comments = [];
+    while (value) {
+      // A wrapped interval can arrive on its own, including in a previously saved finding.
+      if (reminderHistory.test(value)) {
+        value = value.replace(reminderHistory, '').replace(reminderSeparator, '');
+        continue;
+      }
+      const status = reminderStatus.exec(value);
+      if (!status) break;
+      const tail = value.slice(status.index + status[0].length).trimStart();
+      let rest = tail;
+      // Both mileage and elapsed time can be present on one reminder.
+      while (reminderInterval.test(rest)) {
+        rest = rest.replace(reminderInterval, '').trimStart();
+        const next = rest.replace(/^(?:or\b|and\b|,|\/)\s*/i, '');
+        if (reminderInterval.test(next)) rest = next;
+      }
+      rest = rest.replace(reminderHistory, '');
+      // A bare status on its own is maintenance. Keep ordinary prose like "is due to a leak".
+      if (rest === tail && /[^\s.:;|–—-]/.test(rest)) break;
+      const before = value.slice(0, status.index);
+      const prefix = before.match(/^.*(?:[.!?]\s+|[;|]\s*|\s+[–—-]\s+)/)?.[0];
+      if (prefix) comments.push(prefix.replace(/[\s;|–—-]+$/, ''));
+      value = rest.replace(reminderSeparator, '');
+    }
+    return [...comments, value].filter(Boolean).join(' ');
+  }
+
+  function technicianText(text) {
+    return text.replace(/[\u200b\ufeff]/g, '').replace(/\r\n?|\u2028|\u2029/g, '\n')
+      .replace(/\([^()]*\)/g, detail => reminderHistory.test(detail) ? clean(detail) : detail)
+      .replace(/\b((?:over)?due(?:\s+soon)?(?:\s+(?:by|in|for|at))?)\s*\n\s*(?=\d|(?:by|in|for|at)\s+\d)/gi, '$1 ')
+      .split('\n').map(findingLine).filter(Boolean).join('\n');
   }
 
   // Read a detached copy so hidden rows retain line breaks and the original notes stay intact.
@@ -3710,18 +3756,10 @@ quick:function(WT){
       const copy = note.cloneNode(true);
       for (const br of $$('br', copy)) br.replaceWith('\n');
       for (const block of $$('div,p,li', copy)) { block.before('\n'); block.after('\n'); }
-      const text = copy.textContent.split(/\r?\n|\r/).map(line => {
-        const value = line.trim();
-        if (/^.+ is (?:due soon in|not (?:yet )?due for) [\d,.]+ (?:miles?|mi|days?|months?|years?)\s*\((?:no history|recommended)[^)]*\)$/i.test(value)) return '';
-        const match = value.match(statusRE);
-        if (!match) return value;
-        // Preserve comments typed after a generated status, including on the same line.
-        const rest = value.slice(match[0].length).trim()
-          .replace(/^(?:by\s+)?[\d,.]+\s*(?:miles?|mi|days?|months?|years?)\b/i, '')
-          .replace(/^\s*\((?:no history|recommended)[^)]*\)/i, '')
-          .replace(/^[\s.:;|–—-]+/, '');
-        return rest ? value : '';
-      }).filter(Boolean).join('\n');
+      for (const span of $$('span + span', copy)) {
+        if (reminderStatus.test(span.textContent.trim())) span.before('\n');
+      }
+      const text = technicianText(copy.textContent);
       if (text) findings.push(text);
     }
     return findings;
@@ -3949,7 +3987,8 @@ quick:function(WT){
       const state = inspectionsByControl.get(control);
       if (state.checked || state.readLive || state.cached) continue;
       const row = savedRows.get(id);
-      setRow(control, state, row.lines, row.findings, true);
+      // Older cached findings can still contain Detect Auto reminders.
+      setRow(control, state, row.lines, row.findings.map(technicianText).filter(Boolean), true);
     }
   }
 
@@ -5482,6 +5521,42 @@ quick:function(WT){
     dialog.showModal();
   }
 
+  function inspectionSummary(groups) {
+    const header = node('div', '', 'wqa-mpi-header');
+    const totals = node('div', '', 'wqa-mpi-totals');
+    for (const color of priority) {
+      const total = groups.filter(group => group.color === color).length;
+      if (!total && color === 'neutral') continue;
+      const item = node('span', total + ' ' + ratings[color]);
+      item.dataset.color = color;
+      totals.append(item);
+    }
+    header.append(node('h3', 'Multi-Point Inspection'), totals);
+    return header;
+  }
+
+  function photoStrip(label, photos) {
+    const strip = node('div', '', 'wqa-photos');
+    const limit = 6;
+    photos.slice(0,limit).forEach((photo,index) => {
+      const open = button('', () => viewPhoto(label,photos,index));
+      const more = index === limit - 1 ? photos.length - limit : 0;
+      open.setAttribute('aria-label','View ' + label + ' photo ' + (index+1) + (more ? ' and ' + more + ' more' : ''));
+      const img = node('img');
+      img.loading = 'lazy';
+      img.alt = 'Photo ' + (index+1);
+      img.onerror = WT.guard(() => {
+        if (img.src !== photo.full) img.src = photo.full;
+        else img.replaceWith('View photo ' + (index+1));
+      });
+      img.src = photo.thumb;
+      open.append(img);
+      if (more) open.append(node('span','+' + more + ' more','wqa-more'));
+      strip.append(open);
+    });
+    return strip;
+  }
+
   function updateFindings(sections, unread) {
     const sources = new Map();
     const local = findingGroups(sections, inspectionsByControl, sources);
@@ -5531,14 +5606,19 @@ quick:function(WT){
     panel.replaceChildren();
     if (busy || failed || !count) panel.append(node('p', busy ? (cached ? 'Showing saved findings while checking for updates…' : 'Checking inspection findings…') :
       failed ? verificationMessage() + ' Retry or check the inspection manually before closing.' : 'No written findings.'));
-    const list = node('dl');
+    // Sort only the displayed categories. Preserve the original note identities for review and Add.
+    annotated.sort((a,b) => priority.indexOf(a.color) - priority.indexOf(b.color));
+    const header = inspectionSummary(annotated);
+    const list = node('dl', '', 'wqa-mpi-list');
     for (const {id, label, notes, color, photos} of annotated) {
+      const category = node('div', '', 'wqa-category');
       const heading = node('dt');
       heading.dataset.color = color;
       const title = node('span',label);
       title.setAttribute('role','heading');
       title.setAttribute('aria-level','4');
-      if (color !== 'neutral') title.setAttribute('aria-label',label + ' · ' + color);
+      title.setAttribute('aria-label',label + ' · ' + ratings[color]);
+      heading.title = ratings[color];
       heading.append(title);
       const details = node('dd');
       const add = button('+ Add', () => {
@@ -5563,38 +5643,21 @@ quick:function(WT){
       heading.append(add);
       for (const {text,fresh} of notes) {
         if (!text && !fresh) continue;
-        const line = node('div');
+        const line = node('div', '', 'wqa-finding-line');
         line.append(node('span', text));
         if (fresh) line.prepend(node('strong','New or changed','wqa-new'));
         details.append(line);
       }
-      if (photos.length) {
-        const strip = node('div', '', 'wqa-photos');
-        photos.forEach((photo,index) => {
-          const open = button('', () => viewPhoto(label,photos,index));
-          open.setAttribute('aria-label','View ' + label + ' photo ' + (index+1));
-          const img = node('img');
-          img.loading = 'lazy';
-          img.alt = 'Photo ' + (index+1);
-          img.onerror = WT.guard(() => {
-            if (img.src !== photo.full) img.src = photo.full;
-            else open.textContent = 'View photo ' + (index+1);
-          });
-          img.src = photo.thumb;
-          open.append(img);
-          strip.append(open);
-        });
-        details.append(strip);
-      }
-      list.append(heading, details);
+      if (photos.length) details.append(photoStrip(label,photos));
+      category.append(heading, details);
+      list.append(category);
     }
-    if (count) panel.append(list);
     const actions = node('div', '', 'wqa-board-head');
     if (pendingCount) {
       const mark = button('Mark Reviewed', reviewDisplayed);
       mark.classList.add('wqa-review');
       actions.append(mark, node('strong', warning));
-    } else if (count) actions.append(node('strong','✓ Displayed findings reviewed','wqa-reviewed'));
+    } else if (count) header.append(node('strong','✓ Displayed findings reviewed','wqa-reviewed'));
     if (busy) actions.append(button('Stop check', () => { dismissNotice(); pauseCheck(); render(); }));
     if (failed && !busy && !manualCheck) {
       actions.append(button('Retry', () => { dismissNotice(); closePaused = false; refreshFindings(); }));
@@ -5606,6 +5669,7 @@ quick:function(WT){
     }
     if (manualCheck) actions.append(node('span','Manual check confirmed for the next Close RO.'));
     if (actions.childElementCount) panel.prepend(actions);
+    if (count) panel.append(header, list);
   }
 
   function pauseCheck() {
@@ -6112,22 +6176,56 @@ quick:function(WT){
     .wqa-close-notice .wqa-button{padding:8px 14px;border-radius:6px;font-weight:600}
     .wqa-close-notice .wqa-button:first-of-type{background:#135b92;border-color:#135b92;color:white}
     .wqa-new{display:inline-block;background:#fee4e2;color:#921a12;padding:1px 6px;margin-right:7px;border-radius:4px;font-size:12px}
-    .wqa-findings{border-bottom:1px solid #c3cfdb;white-space:normal;overflow-wrap:anywhere}
-    .wqa-findings p{margin:0;padding:6px 10px;color:#714200}
-    .wqa-findings dl{display:block;margin:0}
-    .wqa-findings dt,.wqa-findings dd{margin:0;line-height:1.45;float:none;width:auto}
-    .wqa-findings dt{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#edf2f6;border-top:1px solid #d5dfe8;font:700 14px/1.4 system-ui;color:#142330}
-    .wqa-findings dt[data-color=red]{background:#ffdddd;--mark:#f04f50;--symbol:"×"}
-    .wqa-findings dt[data-color=yellow]{background:#fff6d8;--mark:#ffcc36;--symbol:"!"}
-    .wqa-findings dt[data-color=green]{background:#e4f5e6;--mark:#55b957;--symbol:"✓"}
-    .wqa-findings dt::before{content:var(--symbol,"–");display:grid;place-items:center;flex:0 0 21px;height:21px;border-radius:3px;color:white;background:var(--mark,#8495a5);font:800 17px/1 system-ui}
-    .wqa-findings dt[data-color=yellow]::before{color:#604600}
-    .wqa-findings dd{white-space:pre-wrap;padding:9px 12px 12px 41px;font-size:14px}
-    .wqa-findings .wqa-tech-add{margin-left:auto;min-width:62px;flex-shrink:0}
-    .wqa-photos{display:flex;gap:8px;flex-wrap:wrap}
-    .wqa-board .wqa-photos .wqa-button{width:122px;height:88px;overflow:hidden;padding:0;border-radius:6px;background:#eef3f7}
+    .wqa-findings{--rule:#b1bdc7;--inset:clamp(12px,1.8cqi,28px);padding:0 var(--inset);color:#101315;white-space:normal;overflow-wrap:anywhere;text-align:left}
+    .wqa-findings p{margin:0;padding:8px 0;color:#714200}
+    .wqa-findings [data-color=red]{--mark:#df100e}
+    .wqa-findings [data-color=yellow]{--mark:#ffaf00}
+    .wqa-findings [data-color=green]{--mark:#179911}
+    .wqa-findings [data-color=neutral]{--mark:#74808b}
+    .wqa-mpi-header,.wqa-mpi-totals,.wqa-mpi-totals span{display:flex;align-items:center;flex-wrap:wrap}
+    .wqa-mpi-header{gap:8px var(--inset);padding:clamp(10px,1cqi,16px) 0;border-bottom:1px solid var(--rule)}
+    .wqa-mpi-header h3{padding:0;margin:0;color:inherit;font:800 clamp(22px,2.55cqi,40px)/1.1 system-ui,sans-serif;letter-spacing:-.035em}
+    .wqa-mpi-totals{gap:6px clamp(14px,2.3cqi,36px);border-left:1px solid #85919d;padding-left:var(--inset);font:550 clamp(14px,1.6cqi,24px)/1.3 system-ui,sans-serif}
+    .wqa-mpi-totals span{gap:.5em;white-space:nowrap;flex-wrap:nowrap}
+    .wqa-mpi-totals span::before{content:'';width:.95em;height:.95em;border-radius:50%;background:var(--mark)}
+    .wqa-findings .wqa-reviewed{margin-left:auto;color:#12694c;font:600 13px/1.25 system-ui}
+    .wqa-findings .wqa-mpi-list{display:flow-root;margin:0;padding:0}
+    .wqa-category{padding:clamp(8px,.7cqi,11px) 0 clamp(12px,1.1cqi,17px)}
+    .wqa-category+.wqa-category{border-top:1px solid var(--rule)}
+    /* Let photo-heavy categories grow independently, keeping the same reading order on narrow ROs. */
+    @container(min-width:801px){
+      .wqa-mpi-list:has(.wqa-category:nth-child(2)){background:linear-gradient(var(--rule),var(--rule)) center/1px calc(100% - 24px) no-repeat}
+      .wqa-category:not(:only-child){width:calc(50% - var(--inset));float:left;clear:left}
+      .wqa-category:nth-child(even){float:right;clear:right}
+      .wqa-category:nth-child(2){border-top:0}
+    }
+    .wqa-findings dt,.wqa-findings dd{margin:0;padding:0;float:none;width:auto;color:inherit;white-space:normal}
+    .wqa-findings dt{display:flex;align-items:center;gap:.62em;font:800 clamp(18px,1.78cqi,28px)/1.15 system-ui,sans-serif;letter-spacing:-.025em}
+    .wqa-findings dt::before{content:"!" / "";display:grid;place-items:center;flex:none;width:1.33em;height:1.33em;border-radius:50%;color:white;background:var(--mark);font:750 .9em/1 system-ui}
+    .wqa-findings dt[data-color=yellow]::before{border-radius:0;clip-path:polygon(45% 9%,50% 6%,55% 9%,100% 90%,97% 96%,3% 96%,0 90%);box-sizing:border-box;padding-top:.32em}
+    .wqa-findings dt[data-color=green]::before{content:"" / "";background:var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='white' stroke-width='3.5' fill='none'/%3E%3C/svg%3E") center/contain}
+    .wqa-findings dt[data-color=neutral]::before{content:"–" / ""}
+    .wqa-board .wqa-findings .wqa-tech-add{margin-left:auto;flex:none;min-width:clamp(68px,7cqi,110px);padding:2px 10px;border:2px solid #007972;border-radius:7px;color:#006f69;font:700 clamp(14px,1.32cqi,20px)/1.2 system-ui;letter-spacing:normal}
+    .wqa-board .wqa-findings .wqa-tech-add:enabled:hover{background:#00736d;color:white}
+    .wqa-findings dd{margin-top:3px;font:500 clamp(15px,1.3cqi,20px)/1.28 system-ui,sans-serif}
+    .wqa-finding-line{white-space:pre-wrap}
+    .wqa-photos{display:flex;gap:clamp(4px,.5cqi,8px);margin-top:clamp(6px,.6cqi,10px)}
+    .wqa-board .wqa-photos .wqa-button{position:relative;flex:0 1 clamp(120px,11.25cqi,176px);min-width:0;height:clamp(72px,7cqi,108px);overflow:hidden;padding:0;border:0;border-radius:clamp(6px,.7cqi,11px);background:#eef3f7}
+    .wqa-board .wqa-photos:not(:has(:nth-child(3))) .wqa-button{flex-basis:clamp(136px,13cqi,200px)}
     .wqa-photos img{display:block;width:100%;height:100%;object-fit:cover}
-    .wqa-photos button:hover{outline:2px solid #135b92}
+    .wqa-more{position:absolute;inset:0;display:grid;place-items:center;background:#0009;color:white;font:700 clamp(13px,1.35cqi,21px)/1.12 system-ui}
+    .wqa-photos button:hover,.wqa-findings button:focus-visible{outline:2px solid #007972;outline-offset:2px}
+    @container(max-width:800px){
+      .wqa-mpi-totals{border:0;padding:0}
+      .wqa-findings .wqa-reviewed{margin-left:0}
+    }
+    @container(max-width:500px){
+      .wqa-mpi-header{display:grid}
+      .wqa-mpi-totals{column-gap:10px}
+      .wqa-mpi-totals span{gap:5px}
+      .wqa-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:380px}
+      .wqa-photos:not(:has(:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px}
+    }
     dialog.wqa-gallery{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:fit-content;max-width:94vw;max-height:94dvh;padding:14px;border:0;border-radius:12px;color:#17283b;background:white;font:15px/1.4 system-ui;overflow:auto}
     .wqa-gallery::backdrop{background:rgb(10 24 39 / 70%);backdrop-filter:blur(5px)}
     .wqa-gallery img:not([hidden]){display:block;margin:12px auto;max-width:88vw;max-height:72dvh;object-fit:contain}
@@ -6135,9 +6233,6 @@ quick:function(WT){
     .wqa-board .wqa-findings .wqa-review{background:#086243;color:white;border:1px solid #064c35;border-radius:6px;padding:9px 18px;font:700 15px/1.35 system-ui}
     .wqa-findings .wqa-review:hover{background:#054831}
     .wqa-findings .wqa-review+strong{color:#a32017}
-    .wqa-findings .wqa-reviewed{color:#086243;padding:5px 0;font-size:14px}
-    .wqa-findings dd div+div{margin-top:4px;padding-top:4px;border-top:1px dashed #d4dde6}
-    @container(max-width:480px){.wqa-findings dd{padding-left:10px}.wqa-board .wqa-photos .wqa-button{width:96px;height:72px}}
     .wqa-loading{font-weight:600;color:#125887}.wqa-loading::after{content:'…';display:inline-block;vertical-align:bottom;animation:wqa-ellipsis 1.2s steps(1,end) infinite}
     @keyframes wqa-ellipsis{0%{clip-path:inset(0 65% 0 0)}33%{clip-path:inset(0 32% 0 0)}66%,100%{clip-path:inset(0)}}
     @media(prefers-reduced-motion:reduce){.wqa-loading::after{animation:none}}
