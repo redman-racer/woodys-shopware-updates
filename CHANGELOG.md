@@ -1,5 +1,9 @@
 # Stable updates
 
+## 1.0.2 · 2026-12-15
+
+Tech Findings is back to full-width, color-coded rows in the original inspection order. All photo thumbnails are visible. Detect Auto reminders stay out of tech review.
+
 ## 1.0.1 · 2026-12-15
 
 Register by name without a pairing code. Administrators can approve workstations and let multiple editors share canned jobs, fluid mappings, goals and Road Hazard rates at their location.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.1
+// @version      1.0.2
 // @description  Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/stable.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/stable.user.js
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"stable","version":"1.0.1","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.19.0","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"stable","version":"1.0.2","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.1","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -3702,6 +3702,50 @@ quick:function(WT){
     return ['red','yellow','green'].find(color => owner.classList.contains('item-' + color)) || 'neutral';
   }
 
+  // Detect Auto also reports upcoming services that do not belong in the Due list.
+  // Match the schedule wording, never the service name (e.g. a tech can report torn wipers).
+  const reminderStatus = /\s+(?:is|are)\s+(?:not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?!\s+to\b)(?:\s+(?:soon|now|today))?)\b/i;
+  const reminderInterval = /^(?:(?:by|in|for|at)\s+)?\d[\d,.]*\s*(?:miles?|mi|kms?|days?|weeks?|months?|mos?|years?|yrs?)\b\.?/i;
+  const reminderHistory = /^\(\s*(?:no\s+history\s*(?=[)–—-])|[^()]*?\brecommended\s+(?:every\b|\d))[^()]*\)/i;
+  const reminderSeparator = /^[\s.:;|–—-]+/;
+
+  function findingLine(line) {
+    let value = line.trim();
+    const comments = [];
+    while (value) {
+      // A wrapped interval can arrive on its own, including in a previously saved finding.
+      if (reminderHistory.test(value)) {
+        value = value.replace(reminderHistory, '').replace(reminderSeparator, '');
+        continue;
+      }
+      const status = reminderStatus.exec(value);
+      if (!status) break;
+      const tail = value.slice(status.index + status[0].length).trimStart();
+      let rest = tail;
+      // Both mileage and elapsed time can be present on one reminder.
+      while (reminderInterval.test(rest)) {
+        rest = rest.replace(reminderInterval, '').trimStart();
+        const next = rest.replace(/^(?:or\b|and\b|,|\/)\s*/i, '');
+        if (reminderInterval.test(next)) rest = next;
+      }
+      rest = rest.replace(reminderHistory, '');
+      // A bare status on its own is maintenance. Keep ordinary prose like "is due to a leak".
+      if (rest === tail && /[^\s.:;|–—-]/.test(rest)) break;
+      const before = value.slice(0, status.index);
+      const prefix = before.match(/^.*(?:[.!?]\s+|[;|]\s*|\s+[–—-]\s+)/)?.[0];
+      if (prefix) comments.push(prefix.replace(/[\s;|–—-]+$/, ''));
+      value = rest.replace(reminderSeparator, '');
+    }
+    return [...comments, value].filter(Boolean).join(' ');
+  }
+
+  function technicianText(text) {
+    return text.replace(/[\u200b\ufeff]/g, '').replace(/\r\n?|\u2028|\u2029/g, '\n')
+      .replace(/\([^()]*\)/g, detail => reminderHistory.test(detail) ? clean(detail) : detail)
+      .replace(/\b((?:over)?due(?:\s+soon)?(?:\s+(?:by|in|for|at))?)\s*\n\s*(?=\d|(?:by|in|for|at)\s+\d)/gi, '$1 ')
+      .split('\n').map(findingLine).filter(Boolean).join('\n');
+  }
+
   // Read a detached copy so hidden rows retain line breaks and the original notes stay intact.
   function writtenFindings(notes) {
     const findings = [];
@@ -3710,18 +3754,10 @@ quick:function(WT){
       const copy = note.cloneNode(true);
       for (const br of $$('br', copy)) br.replaceWith('\n');
       for (const block of $$('div,p,li', copy)) { block.before('\n'); block.after('\n'); }
-      const text = copy.textContent.split(/\r?\n|\r/).map(line => {
-        const value = line.trim();
-        if (/^.+ is (?:due soon in|not (?:yet )?due for) [\d,.]+ (?:miles?|mi|days?|months?|years?)\s*\((?:no history|recommended)[^)]*\)$/i.test(value)) return '';
-        const match = value.match(statusRE);
-        if (!match) return value;
-        // Preserve comments typed after a generated status, including on the same line.
-        const rest = value.slice(match[0].length).trim()
-          .replace(/^(?:by\s+)?[\d,.]+\s*(?:miles?|mi|days?|months?|years?)\b/i, '')
-          .replace(/^\s*\((?:no history|recommended)[^)]*\)/i, '')
-          .replace(/^[\s.:;|–—-]+/, '');
-        return rest ? value : '';
-      }).filter(Boolean).join('\n');
+      for (const span of $$('span + span', copy)) {
+        if (reminderStatus.test(span.textContent.trim())) span.before('\n');
+      }
+      const text = technicianText(copy.textContent);
       if (text) findings.push(text);
     }
     return findings;
@@ -3949,7 +3985,8 @@ quick:function(WT){
       const state = inspectionsByControl.get(control);
       if (state.checked || state.readLive || state.cached) continue;
       const row = savedRows.get(id);
-      setRow(control, state, row.lines, row.findings, true);
+      // Older cached findings can still contain Detect Auto reminders.
+      setRow(control, state, row.lines, row.findings.map(technicianText).filter(Boolean), true);
     }
   }
 
@@ -4963,6 +5000,24 @@ quick:function(WT){
     return panel;
   }
 
+  function fluidOptionCard(choice, service) {
+    const card = node('span', '', 'wqa-fluid-card');
+    const name = node('strong', choice.component || service);
+    if (choice.variant) name.append(node('span', choice.variant));
+    const oem = node('span'), product = node('span'), capacity = node('span');
+    oem.append(node('small', 'OEM fluid'), choice.oem || '—');
+    product.append(node('small', 'BG fluid'), node('b', choice.product));
+    capacity.append(node('small', 'Capacity'));
+    for (const part of (choice.capacity || 'Unavailable').split(' / ')) {
+      const line = node('span', part);
+      const amount = /^[\d.,]+/.exec(part)?.[0];
+      if (amount) line.replaceChildren(node('b', amount), part.slice(amount.length));
+      capacity.append(line);
+    }
+    card.append(name, oem, product, capacity);
+    return card;
+  }
+
   function installFluidPrefill(op, draftTitle, modal) {
     const choices = applications(fluidRows(op.spec));
     const panel = node('div', '', 'wqa-picker-message');
@@ -4994,10 +5049,7 @@ quick:function(WT){
         const qty = fluidQuantity(choice, mapping);
         if (!qty) throw new Error('BG has no usable capacity for ' + choice.product + '. Enter the quantity manually.');
         op.fluidStarted = true;
-        if (picker) {
-          picker.open = false;
-          for (const card of $$('button', picker)) card.disabled = true;
-        }
+        if (picker) picker.disabled = true;
         status.textContent = 'Adding ' + mapping.label + ' × ' + qty + '…';
         const scope = $('.parts-items-body', modal);
         const input = scope && $('.part-item-name-input', scope);
@@ -5058,40 +5110,34 @@ quick:function(WT){
     }
     if (choices.length === 1) { void apply(choices[0]); return; }
     if (!choices.length) { status.textContent = 'No BG fluid is listed for this service. Review the parts manually.'; return; }
-    picker = node('details', '', 'wqa-applications');
-    picker.open = true;
-    const summary = node('summary', 'Choose BG fluid and capacity (' + choices.length + ')');
-    const list = node('div', '', 'wqa-options');
-    for (const c of choices) {
-      const name = c.component || op.entry.label;
-      const card = button('', () => {
-        for (const option of list.children) option.setAttribute('aria-pressed', String(option === card));
-        summary.textContent = [name, c.variant, c.product, c.capacity].filter(Boolean).join(' · ');
-        picker.open = false;
-        summary.focus();
-        void apply(c);
-      });
-      card.className = 'wqa-option';
-      card.setAttribute('aria-pressed', 'false');
-      const component = node('strong', name);
-      if (c.variant) component.append(node('span', c.variant));
-      card.append(component);
-      for (const [label, value] of [['OEM fluid', c.oem], ['BG fluid', c.product], ['Capacity', c.capacity]]) {
-        const cell = node('span');
-        cell.append(node('small', label));
-        if (label === 'Capacity') {
-          for (const part of (value || '—').split(' / ')) {
-            const line = node('span', part);
-            const amount = /^[\d.,]+/.exec(part)?.[0];
-            if (amount) line.replaceChildren(node('b', amount), part.slice(amount.length));
-            cell.append(line);
-          }
-        } else cell.append(value || '—');
-        card.append(cell);
-      }
-      list.append(card);
+    panel.classList.add('wqa-applications');
+    picker = node('select');
+    picker.setAttribute('aria-label', 'BG fluid and capacity');
+    const prompt = new Option('Choose BG fluid and capacity (' + choices.length + ')', '', true, true);
+    prompt.disabled = true;
+    prompt.hidden = true;
+    // A custom select button keeps the chosen card out of the modal's layout.
+    const cards = CSS.supports('appearance:base-select') && CSS.supports('selector(::picker(select))');
+    const summary = cards && node('button', prompt.text);
+    if (summary) {
+      summary.type = 'button';
+      picker.append(summary);
     }
-    picker.append(summary, list);
+    picker.add(prompt);
+    choices.forEach((c, index) => {
+      const label = [c.product, c.variant, c.capacity || 'Capacity unavailable', c.component, c.oem && 'OEM ' + c.oem]
+        .filter(Boolean).join(' · ');
+      const option = new Option(label, String(index));
+      option.setAttribute('aria-label', label);
+      if (cards) option.replaceChildren(fluidOptionCard(c, op.entry.label));
+      picker.add(option);
+    });
+    picker.addEventListener('change', WT.guard(() => {
+      if (!picker.value) return;
+      picker.title = picker.selectedOptions[0].getAttribute('aria-label');
+      if (summary) summary.textContent = picker.title;
+      void apply(choices[Number(picker.value)]);
+    }));
     panel.prepend(picker);
   }
 
@@ -6158,19 +6204,31 @@ quick:function(WT){
     .wqa-detail{color:#5b6b79;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .wqa-unverified{margin:12px 0;padding:10px;background:#fff5d9}
     .wqa-picker-message{background:#eaf3fb;color:#203247;padding:8px;font-size:14px;line-height:20px;margin-top:8px}
-    .wqa-applications{container-type:inline-size}
-    .wqa-applications summary{display:list-item;cursor:pointer;font-weight:650;color:#174c72;padding:4px}
-    .wqa-options{display:grid;gap:6px;max-height:32vh;overflow:auto;padding:4px;overscroll-behavior:contain}
-    .wqa-option{display:grid;grid-template-columns:1fr 1.6fr 1fr 1fr;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #74b0ef;border-radius:10px;background:#eff6fd;color:#203247;text-align:left;white-space:normal;overflow-wrap:anywhere;font:14px/1.35 system-ui;cursor:pointer}
-    .wqa-option:enabled:hover,.wqa-option:focus-visible,.wqa-option[aria-pressed=true]{background:#dceeff;outline:2px solid #0967b8}
-    .wqa-option:disabled{cursor:default}
-    .wqa-option strong span,.wqa-option small{display:block;color:#405d7b}
-    .wqa-option small{font-size:10px;text-transform:uppercase;font-weight:700;margin-bottom:3px}
-    .wqa-option>span{border-left:1px solid #ccd9ea;padding-left:10px}
-    .wqa-option>span:nth-child(3),.wqa-option b{color:#0967b8;font-weight:700}
-    .wqa-option>span:last-child{background:white;border:1px solid #dce8f5;border-radius:9px;padding:6px 8px}
-    .wqa-option>span:last-child span{display:block}.wqa-option b{font-size:18px}
-    @container(max-width:650px){.wqa-option{grid-template-columns:1fr 1fr}.wqa-option>span{border:0;padding:0}}
+    .wqa-applications{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 8px;overflow-wrap:anywhere}
+    .wqa-applications>select{appearance:auto;flex:1 1 360px;min-width:0;box-sizing:border-box;height:32px;margin:0;padding:4px 8px;border:1px solid #84add1;border-radius:4px;background:white;color:#174c72;font:600 14px/20px system-ui;text-overflow:ellipsis;cursor:pointer}
+    .wqa-applications>select:focus-visible{outline:2px solid #0967b8}
+    .wqa-applications>select:disabled{opacity:1;cursor:default}
+    .wqa-applications>span:empty{display:none}
+    .wqa-applications>details{width:100%}
+    @supports (appearance:base-select) and selector(::picker(select)){
+      .wqa-applications>select,.wqa-applications>select::picker(select){appearance:base-select}
+      .wqa-applications>select{align-items:center;gap:8px}
+      .wqa-applications>select>button{all:unset;display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
+      .wqa-applications>select::picker(select){box-sizing:border-box;width:anchor-size(width);max-width:calc(100vw - 16px);max-height:clamp(130px,50vh - 24px,460px);overflow:auto;overscroll-behavior:contain;margin-block:4px;padding:6px;border:1px solid #aac6df;border-radius:10px;background:white;box-shadow:0 6px 22px #14335233}
+      .wqa-applications>select>option:not([hidden]){display:block;container-type:inline-size;box-sizing:border-box;padding:0;background:transparent;border-radius:9px;white-space:normal;cursor:pointer}
+      .wqa-applications>select>option::checkmark{display:none}
+      .wqa-applications>select>option:not([hidden])+option{margin-top:5px}
+      .wqa-fluid-card{display:grid;grid-template-columns:1.2fr 1.8fr 1fr 1.1fr;gap:10px;align-items:center;padding:7px 10px;border:1px solid #87b9eb;border-radius:9px;background:#eff6fd;color:#203247;font:14px/1.35 system-ui;overflow-wrap:anywhere}
+      .wqa-applications option:is(:hover,:focus-visible,:checked) .wqa-fluid-card{background:#dceeff;border-color:#0967b8;box-shadow:inset 0 0 0 1px #0967b8}
+      .wqa-fluid-card strong span,.wqa-fluid-card small{display:block;color:#405d7b}
+      .wqa-fluid-card small{font-size:10px;text-transform:uppercase;font-weight:700;margin-bottom:3px}
+      .wqa-fluid-card>span{border-left:1px solid #ccd9ea;padding-left:10px}
+      .wqa-fluid-card b{color:#0967b8;font-weight:700}
+      .wqa-fluid-card>span:last-child{background:white;border:1px solid #dce8f5;border-radius:8px;padding:5px 8px}
+      .wqa-fluid-card>span:last-child span{display:block}
+      .wqa-fluid-card>span:last-child b{font-size:18px}
+      @container(max-width:650px){.wqa-fluid-card{grid-template-columns:1fr 1fr;gap:6px}.wqa-fluid-card>span{border:0;padding:0}}
+    }
     .wqa-picking .action .js-action-btn{font-size:0}
     .wqa-picking .action .js-action-btn::after{content:'Use this job';font-size:14px}
     .wqa-picking .blank-service-btn,.wqa-picking .canned-job-preview-icon,
@@ -11986,7 +12044,7 @@ async function check(force=false){
       const release=await jsonRequest(root+'releases/'+channel+'.json?t='+Math.floor(Date.now()/60000));
       if(release.channel!==channel||!validVersion(release.version)||!Array.isArray(release.history)||
         !release.history.every(h=>validVersion(h.version)&&typeof h.note==='string'))throw Error('Invalid release');
-      if(!newer(get('release',{}).version,release.version))save('release',release);
+      if(get('release',{}).channel!==channel||!newer(get('release',{}).version,release.version))save('release',release);
       save('checked',Date.now());save('checkFailed',false);
       if(force)notice='Checked the published release and emergency settings.';
     });
@@ -12022,8 +12080,8 @@ async function report(force=false){
   if(!device?.token||device.endpoint!==registrationURL)return;
   await lock('heartbeat',async()=>{
     const delay=device.approved===false?60000:get('reportFailed',false)?300000:1800000;
-    if(!force&&device.approved!==undefined&&get('reportedVersion')===version&&Date.now()-get('attempt',0)<delay)return;
-    save('attempt',Date.now());save('reportedVersion',version);
+    if(!force&&device.approved!==undefined&&get('reportedVersion')===version&&get('reportedChannel')===channel&&Date.now()-get('attempt',0)<delay)return;
+    save('attempt',Date.now());save('reportedVersion',version);save('reportedChannel',channel);
     try{
       const result=await jsonRequest(registrationURL,{action:'check',token:device.token,version,channel});
       if(get('station',null)?.token!==device.token)return;
