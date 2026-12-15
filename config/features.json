@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "disabled": [],
   "features": [
     "due",
@@ -17,6 +17,7 @@
     "badges",
     "hazard",
     "tabs",
-    "counts"
+    "counts",
+    "messenger"
   ]
 }

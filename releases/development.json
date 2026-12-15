@@ -1,7 +1,12 @@
 {
-  "version": "1.0.11",
+  "version": "1.0.12",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.12",
+      "note": "Woody’s Messenger adds Friends beside Follow-ups, direct and group messages, All Shop, availability, unread badges and RO links. Drag chat headers sideways or minimize them while you work.",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.0.11",
       "note": "View findings opens collapsed sections. A failed background refresh keeps displayed findings reviewed. Hover over photos for a larger preview. OEM service intervals stay in Maintenance Recommendations. Close RO still checks for new findings.",
@@ -55,6 +60,6 @@
   ],
   "candidate": {
     "base": "1.0.6",
-    "sha256": "b4fd1afefa4d03fe245c8fa41df3bc68f1368cc11c48042deb494c8d7a06a6c4"
+    "sha256": "9f427149ded53d5e3297e905b7f20584b7527a7556c7aa0c34f39848e7d55f5a"
   }
 }

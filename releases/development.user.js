@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.11
+// @version      1.0.12
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -21,8 +21,8 @@
 // @grant        GM_addValueChangeListener
 // @grant        GM_notification
 // @grant        GM_registerMenuCommand
-// @grant        GM_deleteValue
 // @grant        GM_removeValueChangeListener
+// @grant        GM_deleteValue
 // @grant        GM_openInTab
 // @connect      raw.githubusercontent.com
 // @connect      script.google.com
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.11","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.5","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.12","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.5","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -7215,6 +7215,10 @@ follow:function(WT){
       #dock button:hover{background:#ffffff20}#dock button:focus-visible{outline-offset:-4px}
       #dock #add{border-radius:24px 0 0 24px;border-right:1px solid #ffffff80;font-size:23px;line-height:1;padding:6px 13px}
       #dock #launch{border-radius:0 24px 24px 0;padding:8px 16px}
+      #dock:has(#friends) #launch{border-radius:0;padding-right:12px}
+      #dock #friends{border-radius:0 24px 24px 0;border-left:1px solid #ffffff70;display:flex;gap:6px;align-items:center;padding:8px 14px 8px 10px}
+      #friends b{background:#fff;color:#923415;font-size:12px;border-radius:16px;padding:1px 6px}
+      @media(max-width:360px){#dock #friends span{display:none}}
       #launch::after{content:'';display:inline-block;width:7px;height:7px;margin:0 1px 3px 10px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(-45deg)}
       #launch[aria-expanded=true]::after{transform:rotate(135deg)}
       aside,#notice,#error{width:min(400px,calc(100vw - 28px));background:white;border:1px solid #acbcbe;border-radius:10px;padding:15px;box-shadow:0 5px 25px #102e3830;margin-bottom:8px}
@@ -7433,6 +7437,10 @@ follow:function(WT){
   const el = id => root.getElementById(id);
   const positionSelect = el('buttonPosition');
   const dock = el('dock');
+  if(typeof WT!=='undefined'&&WT.setFollowDock){
+    WT.setFollowDock(dock);
+    WT.onStop('follow',()=>WT.setFollowDock(null));
+  }
   dock.title = 'Drag to move the follow-up buttons';
   el('add').title = 'Schedule follow-up · Drag to move';
   let customPosition = null;
@@ -9144,6 +9152,593 @@ follow:function(WT){
   }
   setInterval(WT.guard(poll), 15000);
   poll();
+})();
+
+},
+messenger:function(WT){
+// Shared browser state contains summaries and a sealed outbox. History and room keys
+// stay in memory. Web Locks serialize both tab polling and durable outbox changes.
+function startMessenger(api,update){
+  const prefix='woody-tools.v1.messenger.',scope=prefix+api.shopId,outKey=prefix+'out.'+api.shopId;
+  const pollKey=scope+'.sync',fastKey=scope+'.fast';
+  const now=()=>Date.now(),active=()=>WT.active()&&api.ready();
+  const state=()=>GM_getValue(scope,null)||{rooms:[],users:[],presence:{},cursor:''};
+  const out=()=>GM_getValue(outKey,null)||[];
+  const find=id=>state().rooms.find(r=>r.id===id);
+  const serial=(fn)=>navigator.locks.request(scope,()=>active()?fn():undefined);
+  const encode=new TextEncoder(),decode=new TextDecoder();
+  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const cipher=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt']);
+  const local=api.localKey().then(cipher),keys=new Map();
+  const aad=(id,epoch,op,author)=>encode.encode(JSON.stringify([api.shopId,id,epoch,op,author]));
+  async function seal(key,extra,value){
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:extra},await key,encode.encode(JSON.stringify(value)));
+    return 'v1.'+btoa(String.fromCharCode(...iv,...new Uint8Array(box)));
+  }
+  async function unseal(key,extra,box){
+    const b=bytes(box.slice(3));
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:extra},await key,b.slice(12));
+    return JSON.parse(decode.decode(raw));
+  }
+  const keyId=(id,epoch)=>id+'/'+epoch;
+  let timer,stopped=false,busy=false,again=false,lastInput=0;
+  function fast(){
+    if(active()&&GM_getValue(fastKey,0)<now()+89000)(WT.active() && GM_setValue(fastKey,now()+90000));
+  }
+  function roomUpdate(room){
+    const s=state();
+    if(!s.me||!room.members.includes(s.me))return;
+    const i=s.rooms.findIndex(r=>r.id===room.id),prev=s.rooms[i];
+    if(prev&&(prev.count>room.count||prev.epoch>room.epoch||prev.read>room.read))return;
+    if(JSON.stringify(prev)===JSON.stringify(room))return;
+    if(i<0)s.rooms.push(room);else s.rooms[i]=room;
+    s.cursor='';(WT.active() && GM_setValue(scope,s));
+  }
+  function clean(s){
+    const allowed=new Set(s.rooms.map(r=>r.id));
+    for(const id of keys.keys())if(!allowed.has(id.split('/')[0]))keys.delete(id);
+    const q=out(),keep=q.filter(m=>m.me===s.me&&allowed.has(m.id));
+    if(q.length!==keep.length)(WT.active() && GM_setValue(outKey,keep));
+  }
+  async function history(id,before=0,after=0){
+    const r=await api.request({cmd:'history',id,before,after});
+    if(r.removed){wake(true);throw Error('Conversation unavailable');}
+    if(!active())throw Error('Unavailable');
+    for(const [epoch,k] of Object.entries(r.keys))keys.set(keyId(id,epoch),cipher(bytes(k)));
+    const messages=await Promise.all(r.messages.map(async m=>{
+      try{
+        const data=await unseal(keys.get(keyId(id,m.epoch)),aad(id,m.epoch,m.id,m.sender),m.box);
+        return {...m,text:typeof data.text==='string'?data.text:'',ro:/^\d+$/.test(data.ro)?data.ro:''};
+      }catch{return {...m,text:'Unable to decrypt this message.'};}
+    }));
+    return {messages,room:r.room};
+  }
+  const pendingText=m=>unseal(local,aad(m.id,0,m.op,m.me),m.draft);
+  async function enqueue(id,text,ro){
+    const me=state().me,room=find(id),op=crypto.randomUUID();
+    if(!me||!room||!active())throw Error('Unavailable');
+    const draft=await seal(local,aad(id,0,op,me),{text,ro});
+    await navigator.locks.request(outKey,()=>{
+      if(!active()||me!==state().me||!find(id))throw Error('Unavailable');
+      (WT.active() && GM_setValue(outKey,[...out(),{id,me,op,epoch:room.epoch,draft}]));
+    });
+    fast();wake(true);
+  }
+  async function changeOut(op,patch){
+    return navigator.locks.request(outKey,()=>{
+      if(!active())return;
+      const q=out(),i=q.findIndex(m=>m.op===op);
+      if(i<0)return;
+      if(patch)Object.assign(q[i],patch);else q.splice(i,1);
+      (WT.active() && GM_setValue(outKey,q));
+      return true;
+    });
+  }
+  async function sendOne(m){
+    const room=find(m.id);
+    if(!room||m.me!==state().me){await changeOut(m.op,null);return;}
+    if(!m.box){
+      if(room.epoch!==m.epoch){await changeOut(m.op,{review:true});return;}
+      const k=keyId(m.id,m.epoch);
+      if(!keys.has(k)){
+        const page=await history(m.id,0,room.count);
+        if(page.room.epoch!==m.epoch){await changeOut(m.op,{review:true});return;}
+      }
+      m.box=await seal(keys.get(k),aad(m.id,m.epoch,m.op,m.me),await pendingText(m));
+      m.base=room.count;
+      if(!await changeOut(m.op,{box:m.box,base:m.base}))return;
+    }
+    const {id,epoch,op,base,box}=m;
+    const r=await api.request({cmd:'send',id,epoch,op,base,box});
+    if(r.removed){await changeOut(op,null);return;}
+    roomUpdate(r.room);
+    if(r.ack===op)await changeOut(op,null);
+    else if(r.conflict)await changeOut(op,r.room.epoch===epoch?{base:r.room.count}:{review:true});
+    else throw Error('Send failed');
+  }
+  function lockUI(command){
+    return serial(async()=>{
+      const r=await api.request(command);
+      if(r.removed||r.conflict){wake(true);throw Error('Conversation changed. Reopen and try again.');}
+      roomUpdate(r.room);return r.room;
+    });
+  }
+  function nextDelay(){
+    if(document.hidden)return 60000;
+    return now()<GM_getValue(fastKey,0)?3000:10000;
+  }
+  async function poll(force=false){
+    if(busy){again=again||force;return;}
+    if(!active()||stopped)return;
+    busy=true;
+    try{
+      await serial(async()=>{
+        const s=state(),p=GM_getValue(pollKey,{}),t=now();
+        const pending=out().find(m=>!m.review);
+        if(!force&&p.retry>t)return;
+        if(!pending&&t-(p.last||0)<(force?1250:nextDelay())-30)return;
+        try{
+          if(pending){
+            await sendOne(pending);
+            if(!active())return;
+            (WT.active() && GM_setValue(pollKey,{last:p.last||0}));
+            again=out().some(m=>!m.review);
+            return;
+          }
+          const r=await api.request({cmd:'sync',cursor:s.cursor,
+            active:document.hasFocus()&&!document.hidden&&t-lastInput<120000});
+          if(!active())return;
+          if(!r.rooms&&r.cursor!==s.cursor)throw Error('Invalid cursor');
+          if(r.rooms){
+            const old=new Map(s.rooms.map(x=>[x.id,x.count]));
+            if(s.me&&r.rooms.some(x=>x.count>(old.get(x.id)||0)&&x.count>x.read))fast();
+            s.rooms=r.rooms;s.users=r.users;s.me=r.me;s.cursor=r.cursor;
+            await navigator.locks.request(outKey,()=>{if(active())clean(s);});
+          }
+          const changed=!!r.rooms||JSON.stringify(s.presence)!==JSON.stringify(r.presence);
+          s.presence=r.presence;
+          if(changed)(WT.active() && GM_setValue(scope,s));
+          (WT.active() && GM_setValue(pollKey,{last:t}));
+        }catch{
+          if(!active())return;
+          const failures=(p.failures||0)+1;
+          (WT.active() && GM_setValue(pollKey,{last:t,failures,retry:now()+Math.min(120000,3000*2**Math.min(6,failures-1))}));
+        }
+      });
+    }finally{
+      busy=false;
+      if(again){again=false;wake(true);}
+      else schedule();
+    }
+  }
+  function schedule(){
+    if(stopped||!active())return;
+    clearTimeout(timer);
+    const p=GM_getValue(pollKey,{});
+    const delay=p.retry?p.retry-now():(p.last||0)+nextDelay()-now();
+    timer=setTimeout(WT.guard(()=>poll()),Math.max(140,delay));
+  }
+  function wake(force=false){
+    if(stopped||!active())return;
+    clearTimeout(timer);timer=setTimeout(WT.guard(()=>poll(force)),35);
+  }
+  const listeners=[scope,outKey,pollKey,fastKey].map(k=>GM_addValueChangeListener(k,WT.guard((_k,a,b,remote)=>{
+    if(!active()||stopped)return;
+    if(k===scope&&remote&&b){
+      const allowed=new Set(b.rooms.map(r=>r.id));
+      for(const id of keys.keys())if(!allowed.has(id.split('/')[0]))keys.delete(id);
+    }
+    if(k===scope||k===outKey||k===pollKey&&!!a?.failures!==!!b?.failures)update();
+    if(k===outKey&&remote&&b?.some(m=>!m.review)&&!a?.some(m=>!m.review))wake(true);
+    if(k===fastKey||k===pollKey)schedule();
+  })));
+  const opened=now();
+  function resume(event){
+    if(document.hidden){schedule();return;}
+    update();
+    // Loading a second page should reuse the poll that just ran in its sibling.
+    wake(event.type==='online'||event.persisted||now()-opened>1000);
+  }
+  function input(){lastInput=now();}
+  const events=[[window,'focus',resume],[window,'online',resume],[window,'pageshow',resume],[document,'visibilitychange',resume],
+    ...['keydown','pointerdown','wheel','pointermove'].map(type=>[document,type,input])];
+  for(const [target,type,fn] of events)target.addEventListener(type,WT.guard(fn),{passive:true,capture:true});
+  WT.onStop('messenger',()=>{
+    stopped=true;clearTimeout(timer);keys.clear();
+    for(const l of listeners)GM_removeValueChangeListener(l);
+    for(const [target,type,fn] of events)target.removeEventListener(type,WT.guard(fn),true);
+  });
+  wake();
+  return {state,find,history,enqueue,out,pendingText,fast,wake,discard:op=>changeOut(op,null),
+    offline:()=>!!GM_getValue(pollKey,{}).failures,
+    direct:peer=>lockUI({cmd:'direct',peer}),group:fields=>lockUI({cmd:'group',...fields}),
+    read:(id,through)=>lockUI({cmd:'read',id,through})};
+}
+
+
+
+(()=>{
+  const api=WT.messenger;
+  if(!api?.ready())return;
+  const host=document.createElement('div');
+  host.id='woodys-messenger';
+  document.documentElement.append(host);
+  const root=host.attachShadow({mode:'closed'});
+  function el(parent,tag,cls='',label=''){
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(label)n.textContent=label;
+    parent.append(n);return n;
+  }
+  function button(parent,text,title,fn,cls=''){
+    const b=el(parent,'button',cls,text);
+    b.type='button';b.title=title;b.setAttribute('aria-label',title);
+    b.onclick=WT.guard(fn);return b;
+  }
+  el(root,'style','',":host{all:initial;font:14px/1.4 system-ui,sans-serif;color:#172e36;color-scheme:light;position:fixed;inset:0;z-index:2147483647;pointer-events:none}\n*{box-sizing:border-box} [hidden],:host([hidden]),.error:empty,.status:empty{display:none!important}\n.anchor,.chat,.panel{position:fixed;pointer-events:auto}\nbutton,input,textarea{color:inherit;font:inherit}\nbutton{cursor:pointer;border:none;background:none;border-radius:7px;padding:6px 10px}\nbutton:disabled{cursor:default;opacity:.55}\nbutton:hover{background:#eaf3f2} :focus-visible{outline:2px solid #2283bc;outline-offset:-2px}\n.anchor{right:16px;bottom:min(72px,10vh);z-index:11000}\n.friends{display:flex;align-items:center;gap:6px;border-radius:22px;padding:10px 15px;color:white;background:#105854;font-weight:650}\n.friends:hover,.primary:hover,.send:hover{background:#0c4541}\n.panel,.chat{display:flex;flex-direction:column;width:min(332px,100vw - 16px);box-shadow:0 8px 32px #092f3940,0 1px 4px #092f3926;background:white;border:1px solid #bacdcc;border-radius:14px;overflow:hidden}\n.panel{z-index:12000;width:min(306px,100vw - 16px)}\nheader{flex:none;display:flex;align-items:center;gap:3px;background:#105854;color:white;padding:7px 8px 7px 15px}\nheader strong{font-weight:650;font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\nheader button{padding:2px 4px;width:30px;height:30px;font-size:20px;line-height:1}\nheader button:hover{background:#ffffff21}\nheader :focus-visible{outline-color:white}\n.info,.hint,.error,.empty,.status{color:#52696f;font-size:12px;padding:10px 14px 0;margin:0}\n.error,.status{color:#953810;padding:8px 14px}\n.status{background:#fff3db}\n.search{display:block;border:1px solid #c2d2d4;border-radius:9px;padding:8px 10px;margin:9px 12px;min-width:0;background:#f6f9f9}\n.list,.log,.choices,.editor{overflow:auto;overscroll-behavior:contain;min-height:0}\n.list{max-height:380px;padding:0 6px 6px}\n.entry{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:8px}\n.avatar{position:relative;display:grid;place-items:center;flex:none;background:#e2f0ed;color:#105854;font-weight:700;font-size:15px;width:36px;height:36px;border-radius:50%}\n.avatar i{position:absolute;right:-2px;bottom:-1px;width:13px;height:13px;background:#899c9f;border-radius:50%;border:2px solid white}\n.avatar .active{background:#16a361}.avatar .away{background:#efaa2e}\n.col{display:flex;flex:1;min-width:0;flex-direction:column}\n.col strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}\nsmall{font-size:12px;color:#5a7075}\n.badge,.friends b{color:white;background:#b74323;border-radius:15px;padding:2px 7px;font-size:12px}\nheader .badge,.friends b{color:#922e15;background:white}\nh3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#597177;margin:12px 8px 4px}\n.new{border-top:1px solid #dce7e8;border-radius:0;color:#105854;padding:12px;font-weight:650}\n.actions{display:flex;gap:6px;align-items:center;justify-content:flex-end}\n.editor{padding:14px}.editor .search{margin:8px 0;width:100%}.hint{padding:0}\n.choices{max-height:230px;margin:10px 0}.choices label{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}\n.primary,.send{color:white;background:#105854;font-weight:600}\n.chat{height:min(432px,74vh)}.chat header{cursor:grab;user-select:none;touch-action:none}\n.chat header:active{cursor:grabbing}\n.chat.mini{height:auto;width:min(234px,100vw - 16px)}.mini>:not(header){display:none}\n.log{flex:1;display:block;padding:12px;background:#f9fbfb;overflow-anchor:none}\n.earlier{display:block;font-size:12px;color:#105854;margin:auto;text-decoration:underline}\n.empty{text-align:center;padding:16px 0}\narticle{margin:0 0 12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}\narticle.mine{align-items:flex-end}\narticle small{font-size:11px;margin:0 4px}\n.bubble{padding:8px 12px;border-radius:14px 14px 14px 3px;background:#e5eeee;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}\n.mine .bubble{background:#105854;color:white;border-radius:14px 14px 3px 14px}\n.bubble a{display:block;color:inherit;font-weight:650;padding:2px 0}\n.compose{padding:8px 10px;border-top:1px solid #dce7e8}\ntextarea{resize:none;flex:1;min-width:0;border:1px solid #c3d2d2;border-radius:16px;padding:8px 12px;line-height:20px}\n.send{border-radius:50%;width:36px;height:36px;flex:none}\n.attach{color:#105854;font-size:12px;padding:4px 6px;margin-bottom:6px}\n.attach.selected{background:#e2f0ed;font-weight:650}\n");
+  const anchor=el(root,'div','anchor');
+  const toggle=button(anchor,'','Friends',()=>showList(panel.hidden),'friends');
+  toggle.id='friends';
+  toggle.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2c0-7 14-7 14 0v2M15 5a3.5 3.5 0 0 1 0 7m2 2q5 0 5 6"/></svg><span>Friends</span>';
+  const total=el(toggle,'b');
+  const panel=el(root,'aside','panel');
+  panel.hidden=true;panel.setAttribute('aria-label','Friends');
+  const head=el(panel,'header');
+  el(head,'strong','','Friends');
+  button(head,'×','Close friends',()=>showList(false));
+  const info=el(panel,'div','info');
+  const search=el(panel,'input','search');
+  search.placeholder='Search people and groups';search.type='search';search.setAttribute('aria-label',search.placeholder);
+  const list=el(panel,'div','list');
+  const addGroup=button(panel,'＋  New group','New group',()=>editGroup(),'new');
+  const editor=el(panel,'form','editor');editor.hidden=true;
+  const error=el(panel,'div','error');error.setAttribute('role','alert');
+  const windows=new Map(),storage='woody-tools.v1.chat-layout.'+api.shopId;
+  let z=2,renderQueued=false,watch,lastList='',lastState=null;
+  const sync=startMessenger(api,queueUpdate);
+  const getName=(s,id)=>s.users.find(u=>u.id===id)?.label||'Former coworker';
+  const other=(s,r)=>r.members.find(id=>id!==s.me);
+  const title=(s,r)=>r.name||getName(s,other(s,r));
+  const clamp=(x,end)=>Math.max(8,Math.min(x,end-8));
+  const unread=r=>Math.max(0,r.count-r.read);
+  function queueUpdate(){
+    if(renderQueued)return;
+    renderQueued=true;queueMicrotask(WT.guard(()=>{renderQueued=false;update();}));
+  }
+  function layout(){
+    const dock=api.dock(),attached=dock&&dock.isConnected&&dock.getBoundingClientRect().height;
+    const parent=attached?dock:anchor;
+    if(toggle.parentElement!==parent)parent.append(toggle);
+    const box=toggle.getBoundingClientRect();
+    const up=box.top>innerHeight-box.bottom;
+    const space=up?box.top:innerHeight-box.bottom;
+    panel.style.left=clamp(box.right-panel.offsetWidth,innerWidth-panel.offsetWidth)+'px';
+    panel.style.maxHeight=Math.max(130,space-16)+'px';
+    panel.style.top=up?'auto':(box.bottom+7)+'px';
+    panel.style.bottom=up?(innerHeight-box.top+7)+'px':'auto';
+    let edge=innerWidth-10;
+    const rect=parent.getBoundingClientRect();
+    const bottom=Math.min(72,innerHeight*.1);
+    if(rect.right>innerWidth/2&&rect.bottom>innerHeight-bottom-405)edge=rect.left-10;
+    if(!panel.hidden&&box.right>innerWidth/2)edge=Math.min(edge,panel.offsetLeft-10);
+    for(const w of windows.values()){
+      const width=w.card.offsetWidth;
+      if(edge<width+8)edge=innerWidth-10;
+      const x=clamp(w.x??edge-width,innerWidth-width);
+      const over=x<rect.right&&x+width>rect.left&&rect.bottom>innerHeight-bottom-405;
+      const gap=over&&rect.top>innerHeight/2?Math.max(bottom,innerHeight-rect.top+8):bottom;
+      w.card.style.left=x+'px';w.card.style.bottom=gap+'px';
+      w.card.style.maxHeight=Math.max(110,innerHeight-gap-8)+'px';
+      edge=x-10;
+    }
+  }
+  const resize=WT.track(new ResizeObserver(WT.guard(layout)));
+  api.watchDock(()=>{
+    resize.disconnect();watch?.disconnect();
+    const d=api.dock();
+    if(d){
+      resize.observe(d);
+      watch=WT.track(new MutationObserver(WT.guard(layout)));
+      watch.observe(d.getRootNode().host,{attributes:true,attributeFilter:['style','data-position','data-today']});
+    }
+    layout();
+  });
+  window.addEventListener('resize',WT.guard(layout));
+  function showList(show){
+    panel.hidden=!show;
+    toggle.setAttribute('aria-expanded',String(show));
+    editor.hidden=true;search.hidden=list.hidden=addGroup.hidden=false;
+    error.textContent='';search.value='';lastList='';
+    if(show){renderList(sync.state());layout();search.focus();sync.wake(true);}
+  }
+  function renderList(s){
+    if(panel.hidden)return;
+    info.textContent=sync.offline()?'Offline · Retrying automatically':s.me?'Signed in as '+getName(s,s.me):'Connecting…';
+    addGroup.disabled=!s.me||s.users.length<2;
+    if(!editor.hidden)return;
+    const q=search.value.trim().toLowerCase();
+    const fingerprint=JSON.stringify([q,s.users,s.presence,s.rooms]);
+    if(fingerprint===lastList)return;
+    lastList=fingerprint;
+    const scroll=list.scrollTop;
+    list.replaceChildren();
+    function row(label,r,peer){
+      if(!label.toLowerCase().includes(q))return;
+      const b=button(list,'',label,async()=>{
+        error.textContent='';b.disabled=true;
+        try{
+          const room=r||await sync.direct(peer);
+          if(!room)return;
+          showList(false);openChat(room,true);
+        }catch{error.textContent='Could not start chat. Check your connection.';}
+        finally{b.disabled=false;}
+      },'entry');
+      const av=el(b,'span','avatar',peer?label[0].toUpperCase():r.id==='all'?'W':'#');
+      const col=el(b,'div','col');
+      el(col,'strong','',label);
+      if(peer){
+        const presence=sync.offline()?'unknown':s.presence[peer]||'inactive';
+        el(av,'i',presence);
+        el(col,'small','',({active:'Active now',away:'Away',inactive:'Inactive',unknown:'Status unavailable'})[presence]);
+      }else el(col,'small','',r.members.length+' members');
+      if(r&&unread(r))el(b,'b','badge',String(unread(r)));
+    }
+    const all=s.rooms.find(r=>r.id==='all');
+    if(all)row('All Shop',all);
+    const groups=s.rooms.filter(r=>r.id.startsWith('g:')).sort((a,b)=>b.last-a.last);
+    for(const r of groups)row(r.name,r);
+    const people=s.users.filter(u=>u.id!==s.me).map(u=>({...u,room:s.rooms.find(r=>r.id.startsWith('d:')&&r.members.includes(u.id))}));
+    if(people.some(u=>u.label.toLowerCase().includes(q)))el(list,'h3','','Coworkers');
+    for(const u of people.sort((a,b)=>(b.room?.last||0)-(a.room?.last||0)||a.label.localeCompare(b.label)))row(u.label,u.room,u.id);
+    if(!list.childElementCount&&s.me)el(list,'p','empty','No matching conversations');
+    list.scrollTop=scroll;
+  }
+  search.oninput=WT.guard(()=>renderList(sync.state()));
+  function editGroup(r){
+    const s=sync.state();
+    showList(true);search.hidden=list.hidden=addGroup.hidden=true;editor.hidden=false;editor.replaceChildren();
+    el(editor,'strong','',r?'Edit group':'New group');
+    const name=el(editor,'input','search');
+    name.placeholder='Group name';name.setAttribute('aria-label','Group name');name.required=true;name.maxLength=48;name.value=r?.name||'';
+    el(editor,'p','hint','You’re included. New members see only future messages.');
+    const fields=el(editor,'div','choices');
+    for(const u of s.users.filter(u=>u.id!==s.me)){
+      const l=el(fields,'label'),box=el(l,'input');
+      box.type='checkbox';box.value=u.id;box.checked=!!r?.members.includes(u.id);l.append(u.label);
+    }
+    const actions=el(editor,'div','actions');
+    button(actions,'Cancel','Cancel',()=>showList(true));
+    const submit=el(actions,'button','primary',r?'Save changes':'Create group');
+    const op=crypto.randomUUID();
+    editor.onsubmit=WT.guard(async e=>{
+      e.preventDefault();
+      const members=[s.me,...Array.from(fields.querySelectorAll(':checked'),c=>c.value)];
+      if(!name.value.trim()||members.length<2){error.textContent='Enter a name and select at least one coworker.';return;}
+      submit.disabled=true;error.textContent='';
+      try{
+        const room=await sync.group({id:r?.id,epoch:r?.epoch,op,members,name:name.value.trim()});
+        if(room){showList(false);openChat(room,true);}
+      }catch{error.textContent='Could not save. Check your connection and reopen the group.';}
+      finally{submit.disabled=false;}
+    });
+    name.focus();layout();
+  }
+  function saveLayout(w){
+    const prefs=GM_getValue(storage,{});
+    prefs[w.id]={x:w.x??null,min:w.min};(WT.active() && GM_setValue(storage,prefs));
+  }
+  function drag(w,bar){
+    let start=null;
+    bar.onpointerdown=WT.guard(e=>{
+      if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+      start={id:e.pointerId,left:w.card.offsetLeft,x:e.clientX};
+      bar.setPointerCapture(e.pointerId);
+    });
+    bar.onpointermove=WT.guard(e=>{
+      if(start?.id!==e.pointerId||Math.abs(e.clientX-start.x)<4&&!start.dragging)return;
+      start.dragging=true;w.x=clamp(start.left+e.clientX-start.x,innerWidth-w.card.offsetWidth);layout();
+    });
+    bar.onpointerup=WT.guard(e=>{
+      if(start?.id!==e.pointerId)return;
+      if(start.dragging)saveLayout(w);else if(w.min)minimize(w,false);
+      start=null;
+    });
+    bar.onlostpointercapture=WT.guard(()=>{start=null;});
+    bar.onkeydown=WT.guard(e=>{
+      if(e.target!==bar||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();w.x=w.card.offsetLeft+(e.key==='ArrowLeft'?-32:32);layout();saveLayout(w);
+    });
+  }
+  function minimize(w,min){
+    w.min=min;w.card.classList.toggle('mini',min);
+    w.fold.textContent=min?'□':'−';
+    w.fold.setAttribute('aria-label',min?'Restore chat':'Minimize chat');
+    w.fold.title=min?'Restore chat':'Minimize chat';
+    saveLayout(w);layout();
+    if(!min){w.input.focus();refresh(w);mark(w);}
+  }
+  function close(w){
+    w.card.remove();windows.delete(w.id);layout();
+  }
+  function bottom(w){return w.log.scrollHeight-w.log.scrollTop-w.log.clientHeight<30;}
+  function mark(w){
+    const r=sync.find(w.id);
+    if(!r||w.min||!w.card.isConnected||!document.hasFocus()||document.hidden||w.reading||
+      !bottom(w)||!unread(r)||w.latest!==r.count||!w.card.matches(':focus-within'))return;
+    w.reading=true;
+    sync.read(w.id,w.latest).catch(()=>{}).finally(()=>{w.reading=false;});
+  }
+  function paint(w,prepend=false){
+    const s=sync.state(),delta=w.log.scrollHeight-w.log.scrollTop,stick=bottom(w);
+    w.log.replaceChildren();
+    const first=w.items[0]?.seq;
+    if(first>sync.find(w.id)?.from)button(w.log,'Load earlier messages','Load earlier messages',()=>refresh(w,true),'earlier');
+    if(!w.items.length&&!w.pending.length)el(w.log,'p','empty','Start the conversation');
+    const seen=new Set(w.items.map(m=>m.id));
+    for(const m of [...w.items,...w.pending.filter(m=>!seen.has(m.id))]){
+      const mine=m.sender===s.me;
+      const article=el(w.log,'article',mine?'mine':'');
+      const stamp=m.pending?m.review?'Membership changed':'Sending…':new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+      el(article,'small','',(mine?'You':m.label)+' · '+stamp);
+      const body=el(article,'div','bubble',m.text);
+      if(m.ro){
+        const a=el(body,'a','','Open repair order ↗');a.href=location.origin+'/work_orders/'+m.ro;a.target='_blank';a.rel='noopener noreferrer';
+      }
+      if(m.review){
+        button(article,'Review draft','Review draft',async()=>{
+          if(w.input.value||w.ro){w.status.textContent='Finish your current draft first.';return;}
+          w.input.value=m.text;w.ro=m.ro;attachment(w);await sync.discard(m.id);w.input.focus();
+        },'earlier');
+      }
+    }
+    if(prepend)w.log.scrollTop=w.log.scrollHeight-delta;
+    else if(stick||w.stick){w.log.scrollTop=w.log.scrollHeight;w.stick=false;}
+    mark(w);
+  }
+  async function pending(w){
+    const drafts=sync.out().filter(m=>m.id===w.id);
+    const sig=JSON.stringify(drafts.map(m=>[m.op,!!m.review]));
+    if(w.sig===sig)return;
+    w.sig=sig;
+    const messages=await Promise.all(drafts.map(async m=>({
+      ...await sync.pendingText(m),sender:m.me,id:m.op,review:m.review,pending:true
+    })));
+    if(w.sig===sig&&w.card.isConnected){w.pending=messages;paint(w);}
+  }
+  async function refresh(w,older=false){
+    const r=sync.find(w.id);
+    if(!r||w.min||w.loading||!w.card.isConnected)return;
+    if(!older&&w.latest===r.count&&w.epoch===r.epoch&&!w.failed)return;
+    w.loading=true;w.status.textContent=w.latest==null?'Loading…':'';
+    try{
+      const before=older?w.items[0]?.seq:0;
+      const page=await sync.history(w.id,before,older?0:w.latest||0);
+      if(!w.card.isConnected||!api.ready())return;
+      if(older)w.items=[...page.messages,...w.items];
+      else{
+        if(page.messages[0]?.seq>w.latest+1||page.room.from>w.items[0]?.seq)w.items=[];
+        w.items.push(...page.messages);
+        w.latest=page.room.count;w.epoch=page.room.epoch;
+      }
+      w.failed=false;w.status.textContent='';paint(w,older);
+    }catch{
+      w.failed=true;w.status.textContent='Can’t load chat. Click to retry.';
+    }finally{
+      w.loading=false;
+      if(!w.failed&&sync.find(w.id)?.count>w.latest)queueMicrotask(WT.guard(()=>refresh(w)));
+    }
+  }
+  function attachment(w){
+    w.attach.textContent=w.ro?'Remove RO ×':'＋ Attach current RO';
+    w.attach.hidden=!w.ro&&!/^\/work_orders\/\d+\/?$/.test(location.pathname);
+    w.attach.setAttribute('aria-label',w.ro?'Remove RO':'Attach current RO');
+    w.attach.classList.toggle('selected',!!w.ro);
+  }
+  function openChat(r,manual){
+    let w=windows.get(r.id);
+    if(w){
+      if(manual){minimize(w,false);w.card.style.zIndex=++z;}
+      return;
+    }
+    const prefs=GM_getValue(storage,{})[r.id]||{};
+    const card=el(root,'section','chat');
+    w={id:r.id,card,min:!manual&&!!prefs.min,x:prefs.x,items:[],pending:[],sig:'[]',ro:'',stick:true};
+    windows.set(r.id,w);
+    card.style.zIndex=++z;card.classList.toggle('mini',w.min);
+    const bar=el(card,'header');bar.tabIndex=0;bar.title='Drag horizontally or use the arrow keys';
+    w.title=el(bar,'strong');
+    w.badge=el(bar,'b','badge');
+    w.edit=button(bar,'⋯','Edit group',()=>editGroup(sync.find(w.id)));
+    w.fold=button(bar,w.min?'□':'−',w.min?'Restore chat':'Minimize chat',()=>minimize(w,!w.min));
+    button(bar,'×','Close chat',()=>close(w));
+    drag(w,bar);
+    w.log=el(card,'div','log');w.log.setAttribute('role','log');
+    w.status=button(card,'','Retry loading',()=>refresh(w),'status');
+    const compose=el(card,'form','compose');
+    w.attach=button(compose,'','Attach current RO',()=>{
+      w.ro=w.ro?'':/^\/work_orders\/(\d+)\/?$/.exec(location.pathname)?.[1]||'';
+      attachment(w);w.input.focus();
+    },'attach');
+    attachment(w);
+    const line=el(compose,'div','actions');
+    w.input=el(line,'textarea');w.input.rows=1;w.input.maxLength=2000;
+    w.input.placeholder='Write a message…';w.input.setAttribute('aria-label','Message');
+    const send=el(line,'button','send','➤');send.setAttribute('aria-label','Send message');
+    compose.onsubmit=WT.guard(async e=>{
+      e.preventDefault();
+      const text=w.input.value.trim(),ro=w.ro;
+      if(send.disabled||!text&&!ro)return;
+      send.disabled=true;w.input.value='';w.input.style.height='';w.ro='';attachment(w);w.stick=true;
+      try{await sync.enqueue(w.id,text,ro);w.input.focus();}
+      catch{w.input.value=text;w.ro=ro;attachment(w);w.status.textContent='Could not queue. Please retry.';}
+      finally{send.disabled=false;}
+    });
+    w.input.onkeydown=WT.guard(e=>{
+      if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){
+        e.preventDefault();(WT.active() && compose.requestSubmit());
+      }
+      e.stopPropagation();
+    });
+    w.input.oninput=WT.guard(()=>{
+      w.input.style.height='auto';w.input.style.height=Math.min(w.input.scrollHeight+2,94)+'px';
+      sync.fast();mark(w);
+    });
+    w.log.onscroll=WT.guard(()=>{
+      if(w.log.scrollTop<=1&&w.items[0]?.seq>sync.find(w.id)?.from&&!w.failed)refresh(w,true);
+      mark(w);
+    });
+    card.onpointerdown=WT.guard(()=>{card.style.zIndex=++z;});
+    card.addEventListener('focusin',WT.guard(()=>queueMicrotask(WT.guard(()=>mark(w)))));
+    renderChat(w,r,sync.state());layout();
+    if(manual){w.input.focus();sync.fast();sync.wake();}
+  }
+  function renderChat(w,r,s){
+    w.title.textContent=title(s,r);w.card.setAttribute('aria-label',w.title.textContent);
+    w.edit.hidden=r.owner!==s.me;
+    w.badge.hidden=!unread(r);w.badge.textContent=String(unread(r));
+    attachment(w);
+    pending(w).catch(()=>{w.status.textContent='Draft unavailable.';});
+    refresh(w);
+    mark(w);
+  }
+  function update(){
+    if(!api.ready()){host.hidden=true;toggle.hidden=true;return;}
+    const s=sync.state();
+    const count=s.rooms.reduce((sum,r)=>sum+unread(r),0);
+    total.hidden=!count;total.textContent=String(count);
+    toggle.setAttribute('aria-label',count?'Friends, '+count+' unread':'Friends');
+    toggle.title=sync.offline()?'Friends · Offline, retrying':'Friends';
+    renderList(s);
+    for(const w of windows.values()){
+      const room=s.rooms.find(r=>r.id===w.id);
+      if(!room||lastState?.me!==s.me&&lastState?.me)close(w);
+      else renderChat(w,room,s);
+    }
+    // Only the foreground tab claims incoming windows. Keep unread counts until
+    // the recipient actually focuses a conversation at its latest message.
+    if(s.me&&document.hasFocus()&&!document.hidden){
+      const ticket=storage+'.announced',announced=GM_getValue(ticket,{});
+      let changed=false;
+      for(const r of s.rooms){
+        if(!unread(r)||r.count<=(announced[r.id]||0))continue;
+        announced[r.id]=r.count;changed=true;
+        if(r.sender!==s.me)openChat(r,false);
+      }
+      if(changed)(WT.active() && GM_setValue(ticket,announced));
+    }
+    lastState=s;layout();
+  }
+  root.addEventListener('keydown',WT.guard(e=>{
+    if(e.key==='Escape'&&!panel.hidden)showList(false);
+    e.stopPropagation();
+  }));
+  GM_registerMenuCommand('Open Woody’s Messenger',WT.guard(()=>showList(true)));
+  WT.onStop('messenger',()=>{
+    window.removeEventListener('resize',WT.guard(layout));
+    resize.disconnect();watch?.disconnect();toggle.remove();host.remove();windows.clear();
+  });
+  update();
 })();
 
 },
@@ -12473,7 +13068,7 @@ function stateOf(f){
   if(!station?.approved)return station?.token?'Awaiting approval':'Not registered';
   if(!activeStation())return dirty?'Pending reload':'Different shop';
   if(policy.disabled.includes(f.id))return 'Paused by admin';
-  if(requiresShop(f.id))return 'Needs shop settings';
+  if(requiresShop(f.id))return f.id==='messenger'?'Needs Messenger setup and check-in':'Needs shop settings';
   if(f.parent&&!wanted(f.parent))return 'Requires '+names.get(f.parent).label;
   if(errors.has(f.id))return 'Startup or runtime error';
   if(!wanted(f.id))return 'Off';
@@ -12639,10 +13234,17 @@ const matches=f=>f.matches?.some(m=>{
 let prefs=get('prefs',{}),policy=get('policy',{revision:0,disabled:[]}),station=get('station',null);
 let initial=station;
 let shop=null;
+let followDock=null;
+function setFollowDock(dock){
+  followDock=dock;
+  onDockChange?.();
+}
+let onDockChange=null;
 const onSite=()=>location.hostname==='dashboard.bgprod.com'||(validId(initial?.shopId)&&initial.shopId===currentShopId());
 const activeStation=()=>!!(initial?.approved&&station?.approved&&initial.token===station.token&&initial.shopId===station.shopId&&onSite());
 const started=get('started',false);
-const requiresShop=id=>(id==='today'&&!shop?.hours)||(id==='hazard'&&!shop?.price);
+const requiresShop=id=>(id==='today'&&!shop?.hours)||(id==='hazard'&&!shop?.price)||
+  (id==='messenger'&&(!station?.messenger||station.endpoint!==registrationURL));
 const locked=id=>!activeStation()||policy.disabled.includes(id)||requiresShop(id);
 const wanted=id=>!locked(id)&&prefs[id]!==false&&(!names.get(id)?.parent||wanted(names.get(id).parent));
 const stopped=new Set(),running=new Map(),errors=new Set(),cleanup=new Map();
@@ -12672,6 +13274,21 @@ function start(f){
   function track(o){onStop(id,()=>o.disconnect?o.disconnect():o.close());return o;}
   running.set(id,true);
   try{modules[id]({page,shop,profileKey,mapping,canEdit,active,enabled,onStop,guard,track,
+    setFollowDock:id==='follow'?setFollowDock:null,
+    messenger:id==='messenger'&&initial.endpoint===registrationURL?{
+      ready:()=>activeStation()&&station.messenger,shopId:initial.shopId,
+      watchDock(fn){onDockChange=fn;onStop(id,()=>{onDockChange=null;});fn();},
+      dock:()=>followDock,
+      localKey:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode('messenger:v1:'+initial.token)),
+      async request(payload){
+        if(!active()||!activeStation()||!station.messenger)throw Error('Unavailable');
+        const res=await jsonRequest(registrationURL,{...payload,action:'messenger',token:initial.token,shopId:initial.shopId,channel,version});
+        if(!active()||!activeStation()||!station.messenger)throw Error('Unavailable');
+        if(res.revoked)revokeStation(initial);
+        if(!res.ok||res.shopId!==initial.shopId)throw Error('Unavailable');
+        return res;
+      }
+    }:null,
     followSync:id==='follow'&&initial.endpoint===registrationURL?makeFollowSync:null});}
   catch{errors.add(id);stopped.add(id);console.warn('Woody’s Tools could not start '+f.label);}
 }
@@ -12714,7 +13331,7 @@ function storeRegistration(device,result){
   if(result.approved&&(!p||!Number.isSafeInteger(p.rev)||!p.jobs||!p.fluids||!Array.isArray(result.rights)||
     (p.goals&&!goalNames.every(k=>Number.isFinite(p.goals[k])&&p.goals[k]>0))||
     (p.rates&&!(p.rates.price>=p.rates.cost&&p.rates.cost>0&&p.rates.price<=100))))throw Error('Invalid shop settings.');
-  const next={token:device.token,endpoint:device.endpoint,label:result.label,shopId:result.shopId,
+  const next={token:device.token,endpoint:device.endpoint,label:result.label,shopId:result.shopId,messenger:result.approved&&result.messenger===true,
     approved:result.approved,follow:result.approved&&result.follow===true,rights:result.approved?result.rights:[],shop:p?{...p.goals,...p.rates}:null,
     rev:p?.rev||0,revisions:p?.revisions||{},jobs:p?.jobs||{},fluids:p?.fluids||{}};
   const prev=get('station',null);
@@ -12727,7 +13344,8 @@ function storeRegistration(device,result){
       dirty=true;notice='Shop settings received. Save your work and reload Shop-Ware.';
     }else if(!next.approved)notice='Registered. Waiting for your administrator to approve this workstation.';
     if(dialog?.open&&section==='Settings')render();
-    if(!next.approved)stopChanged();
+    if(!next.approved||prev?.messenger&&!next.messenger)stopChanged();
+    if(!prev?.messenger&&next.messenger)startMessengerAfterCheck();
   }
   save('reported',Date.now());save('reportFailed',false);
 }
@@ -12753,6 +13371,8 @@ async function report(force=false){
 }
 function revokeStation(device){
   if(get('station',null)?.token!==device.token)return;
+  GM_setValue(key('messenger.'+device.shopId),null);
+  GM_setValue(key('messenger.out.'+device.shopId),null);
   save('station',null);station=null;save('started',false);dirty=true;stopChanged();
   navigator.locks.request('woodys.frontdesk.v1',()=>{
     const q=GM_getValue('woodys.frontdesk.v1',null);
@@ -12836,10 +13456,22 @@ async function shareSettings(areas,values){
   storeRegistration(device,result);
   notice='Published for Shop '+id+'. Reload after saving your work.';
 }
+function startMessengerAfterCheck(){
+  // First check-in on an upgraded installation. Do not restart a stopped feature.
+  if(!started||!activeStation()||running.has('messenger')||!wanted('messenger'))return;
+  stopped.delete('messenger');
+  start(names.get('messenger'));
+}
 function receive(name,fn){GM_addValueChangeListener(key(name),(_k,_a,b,remote)=>{if(remote)fn(b);});}
 receive('policy',p=>{if(p&&p.revision>=policy.revision){policy=p;stopChanged();}});
 receive('prefs',p=>{prefs=p;dirty=true;stopChanged();});
-receive('station',s=>{station=s;dirty=true;if(!s?.approved)stopChanged();if(dialog?.open&&section==='Settings'&&!busy)render();showStatus();});
+receive('station',s=>{
+  const prev=station;station=s;
+  if(!s?.approved||!prev?.approved||prev.rev!==s.rev||prev.token!==s.token||JSON.stringify(prev.rights)!==JSON.stringify(s.rights))dirty=true;
+  if(!s?.approved||!s.messenger||!activeStation())stopChanged();
+  if(!prev?.messenger&&s?.messenger)startMessengerAfterCheck();
+  if(dialog?.open&&section==='Settings'&&!busy)render();showStatus();
+});
 receive('started',()=>{dirty=true;showStatus();});
 if(activeStation())for(const f of features)if(f.early)start(f);
 function activate(){
