@@ -1,7 +1,12 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.7",
+      "note": "Quick Add keeps technician comments like pad measurements in Tech Findings and checks them before Close RO. Detect Auto reminders still go to Maintenance Recommendations. Mixed notes keep their technician comments.",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.0.6",
       "note": "Approved releases now keep their development version number. Stable 1.0.6 has the same features as stable 1.0.2 and development 1.0.5. Existing workstations keep their settings and registration.",
@@ -39,7 +44,7 @@
     }
   ],
   "candidate": {
-    "base": "1.0.2",
-    "sha256": "49552bc22410580ed74957227b1bfe6861c15f01f6c0cd4b1e069f1dcdc76feb"
+    "base": "1.0.6",
+    "sha256": "6c1b46743f0263ae33bb6232ba883fc5870a67b0cb700a56b2938bdacfa95be0"
   }
 }

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.6
+// @version      1.0.7
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.6","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.1","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.7","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.2","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.5","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -2714,7 +2714,8 @@ colors:function(WT){
         if (!/^\/work_orders\/\d+(?:\/|$)/.test(location.pathname)) return;
 
         for (const note of document.querySelectorAll(noteSelector)) {
-            if (note.isContentEditable) continue;
+            // Quick Add owns the wrappers in inspected rows, including mixed notes.
+            if (note.isContentEditable || note.hasAttribute('data-woodys-quick-lines')) continue;
 
             for (const node of Array.from(note.childNodes)) {
                 decorateLines(node);
@@ -2743,6 +2744,7 @@ colors:function(WT){
     window.addEventListener('popstate', WT.guard(scheduleUpdate));
     updateRecommendations();
 })();
+
 },
 oil:function(WT){
 
@@ -3538,13 +3540,18 @@ quick:function(WT){
   const shop = $('a[href^="/shops/"]')?.getAttribute('href') || location.host;
   const storeKey = WT.profileKey('woodys.quick-add.v1.' + shop);
   const attemptKey = () => storeKey + '.unverified.' + location.pathname;
-  const statusRE = /^(.*?)\s+is\s+(not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?!\s+(?:in|soon|at)\b))\b/i;
   const defaults = ['Wheel Alignment', 'Fuel Induction Service', 'Brake Fluid Service',
     'Coolant Service', 'Transmission Fluid Service', 'Power Steering Fluid Service',
     'Tire Rotation', 'Wipers Replacement', 'Cabin Filter Replacement',
     'Engine Air Filter Replacement', 'Spark Plugs Replacement', 'Synthetic Oil Change',
     'Drive Belt Replacement', 'Coolant Hoses Replacement',
     'Front Shocks / Struts Replacement', 'Rear Shocks / Struts Replacement'];
+  // A bare "is due" is only a schedule for an exact service label. Prefer review
+  // when a technician's wording can't be distinguished from a new reminder.
+  const serviceNames = new Set([...defaults, 'Front Differential Fluid Service',
+    'Rear Differential Fluid Service', 'Transfer Case Fluid Service', 'Oil Change',
+    'Engine Oil Change', 'Air Filter', 'Cabin Air Filter Replacement', 'Drive Belt'
+  ].map(keyOf));
   let mappings = WT.mapping('jobs',storeKey);
   let operation = null, settings = null, queued = false;
   const watchedRoots = new WeakSet();
@@ -3599,17 +3606,6 @@ quick:function(WT){
       action();
     }));
     return el;
-  }
-
-  function lineInfo(text) {
-    const m = clean(text).match(statusRE);
-    return m ? {
-      label: clean(m[1]),
-      key: keyOf(m[1]),
-      status: /^not/i.test(m[2]) ? 'Not due' : /^due$/i.test(m[2]) ? 'Due' : 'Overdue',
-      detail: clean(text).slice(m[1].length).trim(),
-      due: !/^not\b/i.test(m[2])
-    } : null;
   }
 
   function inspectionJobs(doc = document) {
@@ -3702,25 +3698,27 @@ quick:function(WT){
     return ['red','yellow','green'].find(color => owner.classList.contains('item-' + color)) || 'neutral';
   }
 
-  // Detect Auto also reports upcoming services that do not belong in the Due list.
-  // Match the schedule wording, never the service name (e.g. a tech can report torn wipers).
-  const reminderStatus = /\s+(?:is|are)\s+(?:not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?!\s+to\b)(?:\s+(?:soon|now|today))?)\b/i;
-  const reminderInterval = /^(?:(?:by|in|for|at)\s+)?\d[\d,.]*\s*(?:miles?|mi|kms?|days?|weeks?|months?|mos?|years?|yrs?)\b\.?/i;
-  const reminderHistory = /^\(\s*(?:no\s+history\s*(?=[)–—-])|[^()]*?\brecommended\s+(?:every\b|\d))[^()]*\)/i;
-  const reminderSeparator = /^[\s.:;|–—-]+/;
+  const reminderStatus = /\s+(?:is|are)\s+(not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?:\s+(?:soon|now|today))?)\b(?!\s+to\b)/gi;
+  const duration = String.raw`\d[\d,.]*\s*(?:miles?|mi|kms?|days?|weeks?|months?|mos?|years?|yrs?)\b\.?`;
+  const reminderInterval = new RegExp(String.raw`^(?:(?:by|in|for|at)\s+)?${duration}`, 'i');
+  const historyPrefix = String.raw`(?:(?:no\s+history|last\s+serviced\b[^()]*)\s*[–—-]\s*)?`;
+  const frequency = String.raw`recommended\s+(?:every\s+)?${duration}(?:\s*(?:or|and|,|/)\s*${duration})?`;
+  const reminderHistory = new RegExp(String.raw`^\(\s*(?:no\s+history|${historyPrefix}${frequency})\s*\)`, 'i');
+  const reminderSeparator = /^(?:[\s:;|–—-]|\.(?!\d))+/;
 
-  function findingLine(line) {
-    let value = line.trim();
-    const comments = [];
-    while (value) {
-      // A wrapped interval can arrive on its own, including in a previously saved finding.
-      if (reminderHistory.test(value)) {
-        value = value.replace(reminderHistory, '').replace(reminderSeparator, '');
-        continue;
-      }
-      const status = reminderStatus.exec(value);
-      if (!status) break;
-      const tail = value.slice(status.index + status[0].length).trimStart();
+  // Only consume the matched service and schedule. A preceding sentence or a
+  // following comment can itself contain "due", even on the very same line.
+  function reminders(line) {
+    const matches = [];
+    let cursor = 0;
+    for (const status of line.matchAll(reminderStatus)) {
+      if (status.index < cursor) continue;
+      const before = line.slice(cursor, status.index);
+      const prefix = before.match(/^.*(?:[.!?]\s+|[;|]\s*|\s+[–—-]\s+)/)?.[0] || '';
+      const subject = before.slice(prefix.length).replace(reminderSeparator, '');
+      const label = clean(subject);
+      if (!label) continue;
+      const tail = line.slice(status.index + status[0].length).trimStart();
       let rest = tail;
       // Both mileage and elapsed time can be present on one reminder.
       while (reminderInterval.test(rest)) {
@@ -3728,15 +3726,52 @@ quick:function(WT){
         const next = rest.replace(/^(?:or\b|and\b|,|\/)\s*/i, '');
         if (reminderInterval.test(next)) rest = next;
       }
-      rest = rest.replace(reminderHistory, '');
-      // A bare status on its own is maintenance. Keep ordinary prose like "is due to a leak".
-      if (rest === tail && /[^\s.:;|–—-]/.test(rest)) break;
-      const before = value.slice(0, status.index);
-      const prefix = before.match(/^.*(?:[.!?]\s+|[;|]\s*|\s+[–—-]\s+)/)?.[0];
-      if (prefix) comments.push(prefix.replace(/[\s;|–—-]+$/, ''));
-      value = rest.replace(reminderSeparator, '');
+      const history = reminderHistory.test(rest);
+      if (history) rest = rest.replace(reminderHistory, '');
+      const detailed = rest !== tail;
+      const key = keyOf(label);
+      // Additional Detect Auto services need both a service title and schedule evidence.
+      if (!serviceNames.has(key)) {
+        if (!detailed || !/^[A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,6}$/.test(label)) continue;
+        if (!history && !/\s(?:Service|Replacement|Change|Flush|Rotation|Alignment|Inspection|Exchange)$/.test(label)) continue;
+      }
+      const start = status.index - subject.length;
+      const end = line.slice(0, line.length - rest.length).trimEnd().length;
+      const upcoming = /^due\s+soon/i.test(status[1]) || (/^due$/i.test(status[1]) && /^(?:in|at)\b/i.test(tail));
+      const due = !/^not\b/i.test(status[1]);
+      const info = upcoming ? null : {
+        label, key, due, detail:clean(line.slice(status.index,end)),
+        status: !due ? 'Not due' : /^due\b/i.test(status[1]) ? 'Due' : 'Overdue'
+      };
+      matches.push({start, end, info, detailed});
+      cursor = end;
     }
-    return [...comments, value].filter(Boolean).join(' ');
+    return matches;
+  }
+
+  function lineInfo(text) {
+    const line = text.trim();
+    const match = reminders(line)[0];
+    return match?.start === 0 && match.end === line.length ? match.info : null;
+  }
+
+  function findingLine(line) {
+    // History sometimes wraps onto its own line.
+    const value = line.trim();
+    const comments = [];
+    let cursor = value.match(reminderHistory)?.[0].length || 0;
+    for (const {start,end,detailed} of reminders(value)) {
+      // Keep the service context in short annotated findings such as
+      // "Brake Fluid Service is due - Fluid tested high for moisture."
+      if (!detailed && !/^\s*(?:[.;|]|$)/.test(value.slice(end))) continue;
+      const piece = value.slice(cursor,start).replace(/[\s;|–—-]+$/, '');
+      const before = cursor ? piece.replace(reminderSeparator,'') : piece;
+      if (before) comments.push(before);
+      cursor = end;
+    }
+    const tail = value.slice(cursor);
+    comments.push(cursor ? tail.replace(reminderSeparator, '') : tail);
+    return comments.filter(Boolean).join(' ');
   }
 
   function technicianText(text) {
@@ -3755,7 +3790,7 @@ quick:function(WT){
       for (const br of $$('br', copy)) br.replaceWith('\n');
       for (const block of $$('div,p,li', copy)) { block.before('\n'); block.after('\n'); }
       for (const span of $$('span + span', copy)) {
-        if (reminderStatus.test(span.textContent.trim())) span.before('\n');
+        if (reminders(span.textContent.trim()).length) span.before('\n');
       }
       const text = technicianText(copy.textContent);
       if (text) findings.push(text);
@@ -3763,25 +3798,42 @@ quick:function(WT){
     return findings;
   }
 
-  // Match the existing Maintenance Colors script, without adding text to findings.
+  // Take over wrapping from Maintenance Colors and BG, including any spans they
+  // created before Quick Add started. Never color a technician comment as a job.
   function prepareLines(root) {
     for (const note of $$('.service-item .inspection-note .note-text', root)) {
       if (note.isContentEditable || $('textarea,input,[contenteditable="true"]', note)) continue;
 
+      if (!note.hasAttribute('data-woodys-quick-lines')) note.setAttribute('data-woodys-quick-lines','');
       for (const child of [...note.childNodes]) {
-        if (child.nodeType !== Node.TEXT_NODE) continue;
-
-        const parts = child.textContent.split(/(\r\n|\r|\n)/);
-        if (!parts.some(s => lineInfo(s))) continue;
-
-        child.replaceWith(...parts.map(text => {
+        const wrapped = child.matches?.('span[data-woodys-maintenance]');
+        if (!wrapped && child.nodeType !== Node.TEXT_NODE) continue;
+        if (wrapped && child.childElementCount) continue;
+        const text = child.textContent;
+        if (wrapped) {
           const info = lineInfo(text);
-          if (!info) return document.createTextNode(text);
-
-          const span = node('span', text);
-          span.setAttribute('data-woodys-maintenance', info.due ? 'due' : 'not-due');
-          return span;
-        }));
+          if (info) {
+            const status = info.due ? 'due' : 'not-due';
+            if (child.dataset.woodysMaintenance !== status) child.dataset.woodysMaintenance = status;
+            continue;
+          }
+        }
+        const parts = [];
+        let cursor = 0;
+        for (const line of text.matchAll(/[^\r\n\u2028\u2029]+/g)) {
+          for (const {start,end,info} of reminders(line[0])) {
+            if (!info) continue;
+            if (line.index + start > cursor) parts.push(text.slice(cursor,line.index + start));
+            const span = node('span', line[0].slice(start,end));
+            span.dataset.woodysMaintenance = info.due ? 'due' : 'not-due';
+            parts.push(span);
+            cursor = line.index + end;
+          }
+        }
+        if (wrapped || parts.length) {
+          if (cursor < text.length) parts.push(text.slice(cursor));
+          child.replaceWith(...parts);
+        }
       }
     }
   }
@@ -3985,8 +4037,14 @@ quick:function(WT){
       const state = inspectionsByControl.get(control);
       if (state.checked || state.readLive || state.cached) continue;
       const row = savedRows.get(id);
-      // Older cached findings can still contain Detect Auto reminders.
-      setRow(control, state, row.lines, row.findings.map(technicianText).filter(Boolean), true);
+      // Older caches can contain reminders in findings and lost prose in the
+      // maintenance list. Recover it while waiting for the live inspection.
+      const findings = row.findings.map(technicianText).filter(Boolean);
+      for (const line of row.lines) {
+        const text = technicianText(line);
+        if (text && !findings.some(note => note.split('\n').includes(text))) findings.push(text);
+      }
+      setRow(control, state, row.lines, findings, true);
     }
   }
 
@@ -9407,7 +9465,7 @@ fluids:function(WT){
       // both are absent so Fluid Specs can also run as a standalone userscript.
       if (result) {
         for (const note of all('.service-item .inspection-note .note-text')) {
-          if (note.isContentEditable || $('textarea,input,[contenteditable="true"]', note)) continue;
+          if (note.hasAttribute('data-woodys-quick-lines') || note.isContentEditable || $('textarea,input,[contenteditable="true"]', note)) continue;
           for (const node of Array.from(note.childNodes)) {
             if (node.nodeType !== Node.TEXT_NODE) continue;
             const parts = node.textContent.split(/(\r\n|\r|\n)/);
