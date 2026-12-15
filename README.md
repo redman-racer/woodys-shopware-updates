@@ -23,10 +23,20 @@ Updates preserve your workstation registration. If **Settings** shows **Register
 
 Approved computers receive settings for their shop. Use **Settings → Check in now**, then reload after saving your work to get changes early. Your administrator can grant several people editing permissions independently for canned jobs, fluid mappings, goals and Road Hazard rates. Editors save Quick Add changes locally and use **Settings → Publish shop settings** to publish selected groups to that shop. Check in and reload before editing to start with the latest version.
 
+## Shared follow-ups
+
+When you see **Shop synced** in Follow-ups, every approved workstation at this location can see new callbacks. Changes normally appear within a minute while Shop-Ware is open. Choose **Sync now** for an immediate check. Review old open callbacks once and select the ones you want to share. Unselected callbacks and older completed records stay on this computer.
+
+**Claim** shows coworkers who is calling. Everyone can still help or release a claim. **Dismiss** clears that alert for everyone. Dismissing the early warning leaves the due alert active. A new callback time resets the alerts and claim. Completed shared items remain available to reopen for 90 days.
+
+If you see **Offline**, keep working. Pending changes retry automatically. Use **Review** to resolve conflicting changes. Check the latest status before calling a customer. Saving an attempt to RO Notes still requires your confirmation in Shop-Ware.
+
 ## Privacy
 
 Registration sends the workstation name, Shop-Ware location ID, installed version, channel and a random device credential. The private dashboard records check-in time. An editor can explicitly publish selected settings to the same shop. Customer details, VINs, repair orders, notes and preferences are excluded from check-ins. Existing on-demand lookups still contact their respective catalog services.
 
-If anything looks wrong, disable the manager before restoring the original scripts. Keep the backup local. Contact the administrator with **Diagnostics → Copy support info**.
+Shared callbacks use a separate encrypted connection. Each computer looks up linked contacts through your signed-in Shop-Ware session. Manual contact details, tasks and call notes are encrypted in shared storage. Your local queue and backups can contain readable customer information. Protect your Chrome profile and keep backups private.
+
+If anything looks wrong, contact the administrator with **Diagnostics → Copy support info**. Preserve unsynced changes and avoid switching to a local-only script while using shared callbacks.
 
 [Development installer for a separate testing profile](https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js)
