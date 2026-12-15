@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.7
+// @version      1.0.8
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.7","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.2","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.5","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.8","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.2","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.5","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -6890,6 +6890,7 @@ follow:function(WT){
   const POSITION_KEY = 'woodys.frontdesk.buttonPosition';
   const MIN = 60000;
   const read = () => GM_getValue(KEY, { items: [], desktop: false });
+  let sharing = null;
   const stamp = time => new Date(time).toLocaleString([], {
     month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'
   });
@@ -6953,21 +6954,21 @@ follow:function(WT){
     }
     return { phones, email };
   }
-  function captureContact(link) {
+  function captureContact(link, doc = document) {
     const attached = record(link);
-    if (!attached || attached.key !== record(location.href)?.key) return null;
+    if (!attached || (doc === document && attached.key !== record(location.href)?.key)) return null;
     const customerPage = attached.kind === 'Customer';
-    const title = document.title.split('|').map(s => s.trim());
+    const title = doc.title.split('|').map(s => s.trim());
     const titleName = title.length > 1 && (customerPage || /^RO\s*#\s*\d+$/i.test(title[1])) &&
       !/shop-ware/i.test(title[0]) ? title[0] : '';
     const region = '[itemtype$="/Person"], .js-workorder-customer, .js-customer-box, [data-customer-id], [data-customer-details], .customer-info, .customer-details, .js-customer-info, .js-customer-details, .customer-contact, .js-customer-contact';
-    const visible = element => element.getClientRects().length && !element.closest('nav,footer,[role="navigation"]');
-    const candidates = [...document.querySelectorAll('a[href]')].filter(a =>
+    const visible = element => (!doc.defaultView || element.getClientRects().length) && !element.closest('nav,footer,[role="navigation"],[hidden]');
+    const candidates = [...doc.querySelectorAll('a[href]')].filter(a =>
       visible(a) && record(a.href)?.kind === 'Customer');
     const matches = candidates.filter(a => a.closest(region) || (titleName && a.textContent.trim().toLowerCase() === titleName.toLowerCase()));
     const customer = customerPage ? link : new Set(matches.map(a => record(a.href).key)).size === 1 ? matches[0].href : '';
     const anchor = matches.find(a => record(a.href)?.key === record(customer)?.key);
-    const sections = [...document.querySelectorAll(region)].filter(visible).filter(s =>
+    const sections = [...doc.querySelectorAll(region)].filter(visible).filter(s =>
       (!s.dataset.customerId || !customer || s.dataset.customerId === record(customer)?.id) &&
       !candidates.some(a => s.contains(a) && record(a.href)?.key !== record(customer)?.key));
     let section = sections.find(s => anchor && s.contains(anchor)) || (sections.length === 1 ? sections[0] : null);
@@ -6976,10 +6977,10 @@ follow:function(WT){
       if (section?.matches('main,body,html') || candidates.some(a => section?.contains(a) && record(a.href)?.key !== record(customer)?.key)) section = null;
     }
     if (!section && customerPage) {
-      const main = document.querySelector('main,[role="main"]');
+      const main = doc.querySelector('main,[role="main"]');
       if (!candidates.some(a => main?.contains(a) && record(a.href)?.key !== attached.key)) section = main;
     }
-    const profile = customerPage ? profileInfo(document) : { phones: [], email: '' };
+    const profile = customerPage ? profileInfo(doc) : { phones: [], email: '' };
     const phones = profile.phones;
     function addPhone(value, label) {
       const phone = parsePhone(value, label);
@@ -7002,7 +7003,7 @@ follow:function(WT){
     const mail = section && [...section.querySelectorAll('a[href^="mailto:" i]')].find(visible);
     const sectionId = section?.dataset.customerId;
     const nameNode = section?.querySelector('[itemprop="name"],.customer-name,.js-customer-name') ||
-      (customerPage && document.querySelector('.customer-profile-name'));
+      (customerPage && doc.querySelector('.customer-profile-name'));
     return { name: titleName || anchor?.textContent.trim() || nameNode?.textContent.trim() || '',
       url: customer || (/^\d+$/.test(sectionId) ? location.origin + '/customers/' + sectionId : ''), phones,
       email: profile.email || mail?.getAttribute('href').slice(7).split('?')[0] || '' };
@@ -7027,7 +7028,11 @@ follow:function(WT){
   // Serialize both advisor edits and reminder claims across tabs on this origin.
   const change = fn => navigator.locks.request(KEY, () => {
     const state = read();
-    if (fn(state)) (WT.active() && GM_setValue(KEY, state));
+    const before = sharing && structuredClone(state);
+    if (fn(state)) {
+      sharing?.track(state,before);
+      (WT.active() && GM_setValue(KEY, state));
+    }
   });
 
   const host = document.createElement('div');
@@ -7090,6 +7095,12 @@ follow:function(WT){
       #query input,#query select{background:white;border:1px solid #acbcbe;border-radius:6px;padding:7px}
       #query input{flex:1 1 160px;min-width:0}
       #total{margin:8px 0;color:#48616a;font-size:13px}
+      #sharing{margin:6px 0;color:#105854;font-size:13px;max-height:25vh;overflow:auto;flex-shrink:0}
+      #sharing button{padding:3px 7px;font-size:12px}
+      #sharing .attention,.syncIssue{color:#923415;font-weight:600}
+      #shareReview{max-height:19vh;overflow:auto;padding:6px 10px;background:#eff6f5;border-radius:7px}
+      #shareReview label{display:block;padding:4px 0;overflow-wrap:anywhere}
+      .claimed{color:#105854;font-weight:650;background:#e4eeed;border-radius:5px;padding:3px 7px}
       .badge{display:inline-block;border-radius:12px;background:#105854;color:#fff;font-size:12px;min-width:20px;padding:1px 5px}.badge:empty{display:none}
       #list h3{background:#e4eeed;padding:6px 10px;border-radius:6px;margin:8px 0 4px}
       #list article{border:1px solid #dae3e4;border-radius:7px;padding:9px 12px;margin-bottom:4px}
@@ -7222,6 +7233,13 @@ follow:function(WT){
           <section><h3>Open repair orders</h3><div id="openTickets"></div></section>
           <section><h3 id="deadlineTitle">RO deadlines</h3><div id="deadlines"></div></section>
           <section class="row head"><h3 id="callbackTitle">Follow-ups</h3><button id="dashNew">New follow-up</button></section>
+        </div>
+        <div id="sharing" hidden>
+          <div class="row head"><span id="shareStatus" role="status"></span><button id="syncNow">Sync now</button></div>
+          <details id="shareReview" hidden><summary></summary><div id="shareChoices"></div>
+            <button id="shareSelected" class="main">Share selected</button> <button id="keepLocal">Keep all local</button>
+          </details>
+          <div id="conflicts"></div>
         </div>
         <div id="tools" class="row"><button id="upcoming">Upcoming <span class="badge" id="openCount"></span></button><button id="history">Completed <span class="badge" id="doneCount"></span></button><button id="all" hidden>All orders</button></div>
         <strong id="scope" hidden></strong>
@@ -7656,12 +7674,12 @@ follow:function(WT){
     el('preview').textContent = Number.isFinite(time) ? 'Due ' + stamp(time) : '';
   }
   function schedule(item, due) {
-    Object.assign(item, { due, done: 0, warned: false, alerted: false, dismissedDue: null });
+    Object.assign(item, { due, done: 0, warned: false, alerted: false, dismissedDue: null, dismissedWarning: null, claim: '' });
   }
   function update(item, fn) {
     return change(state => {
       const current = state.items.find(i => i.id === item.id);
-      if (!current || current.version !== item.version) throw Error('This follow-up changed in another tab. Reopen it to use the latest details.');
+      if (!current || current.version !== item.version) throw Error('This follow-up changed in another tab or workstation. Reopen it to use the latest details.');
       fn(current);
       current.version++;
       return true;
@@ -7669,7 +7687,7 @@ follow:function(WT){
   }
   async function act(item, action) {
     await update(item, current => {
-      if (action === 'Done') current.done = Date.now();
+      if (action === 'Done') { current.done = Date.now(); current.claim = ''; }
       else schedule(current, current.due);
     });
     if (action === 'Done') {
@@ -7687,6 +7705,10 @@ follow:function(WT){
     poll();
   }
   function actions(row, item) {
+    if (sharing && item.shared?.conflict) {
+      node(row,'span','Review changes in Follow-ups').className = 'syncIssue';
+      return;
+    }
     if (item.done) {
       button(row, 'Reopen', () => act(item, 'Reopen'));
       return;
@@ -7694,6 +7716,12 @@ follow:function(WT){
     button(row, 'Done', () => act(item, 'Done')).className = 'main';
     button(row, 'Reschedule', () => edit(item));
     button(row, 'Log attempt', () => edit(item, 'attempt'));
+    if (sharing && item.shared) {
+      if (item.claim) node(row,'span','Claimed by '+item.claim).className = 'claimed';
+      button(row,item.claim?'Release':'Claim',()=>update(item,i=>{i.claim=item.claim?'':sharing.label;}));
+    } else if (sharing) {
+      button(row,'Share with shop',()=>reviewLocal([item],new Set([item.id])));
+    }
   }
   function onNotesOrder(item) {
     const order = /^\/work_orders\/(\d+)\/?$/.exec(location.pathname)?.[1];
@@ -7723,9 +7751,141 @@ follow:function(WT){
       else if (onNotesOrder(attempt)) button(details, 'Add to RO Notes', () => reviewNote(attempt));
     }
   }
+  let reviewItems=[],conflictKey='';
+  async function reviewLocal(items,selected) {
+    const ids=new Map();
+    for(const i of items) if(selected.has(i.id)) ids.set(i.id,await sharing.importId(i));
+    await change(state=>{
+      for(const item of items){
+        const current=state.items.find(i=>i.id===item.id);
+        if(!current||current.version!==item.version||current.shared||current.done)
+          throw Error('The list changed. Review the latest open callbacks.');
+        if(ids.has(item.id)){
+          if(state.items.some(i=>i.shared?.id===ids.get(item.id)))throw Error('This callback is already shared.');
+          sharing.attach(current,ids.get(item.id));
+        }else current.localOnly=true;
+        current.version++;
+      }
+      return true;
+    });
+    render();
+  }
+  el('shareSelected').onclick=WT.guard(()=>run(()=>{
+    const selected=new Set([...el('shareChoices').querySelectorAll('input:checked')].map(i=>i.value));
+    if(!selected.size)throw Error('Select the follow-ups you want to share.');
+    return reviewLocal(reviewItems,selected);
+  }));
+  el('keepLocal').onclick=WT.guard(()=>run(()=>reviewLocal(reviewItems,new Set())));
+  el('syncNow').onclick=WT.guard(()=>run(()=>sharing.sync(true)));
+  function renderSharing(state) {
+    const s=sharing.status(),queued=state.items.filter(i=>i.shared?.pending&&!i.shared.blocked).length;
+    const issues=state.items.filter(i=>i.shared?.conflict||i.shared?.blocked);
+    const ready=sharing.ready();
+    el('sharing').hidden=false;
+    el('syncNow').disabled=!ready;
+    const status=el('shareStatus');
+    el('launch').dataset.message=issues.length?' · Review':s.failures>=3?' · Offline':'';
+    status.classList.toggle('attention',!!(issues.length||s.failures||!ready));
+    status.textContent=(!ready?'Saved locally · waiting for shop sync':s.failures?'Offline · retrying automatically':
+      !s.last?'Connecting to shop…':'Shop synced · '+clockTime(s.last))+
+      (queued?' · '+queued+' pending':'')+(issues.length?' · Review changes':'');
+    const local=state.items.filter(i=>!i.shared&&!i.localOnly&&!i.done);
+    if(JSON.stringify(local)!==JSON.stringify(reviewItems)){
+      reviewItems=local;
+      const details=el('shareReview'),box=el('shareChoices');
+      details.hidden=!local.length;
+      details.querySelector('summary').textContent='Review '+local.length+' existing follow-up'+(local.length===1?'':'s')+' on this computer';
+      box.replaceChildren();
+      node(box,'p','Choose open callbacks to share with this shop. The rest stay on this computer.');
+      for(const i of local){
+        const line=node(box,'label',''),check=node(line,'input','');
+        check.type='checkbox';check.value=i.id;
+        line.append(' '+i.task+' · '+stamp(i.due)+(i.contact?.name?' · '+i.contact.name:''));
+      }
+    }
+    const next=JSON.stringify(issues);
+    if(next===conflictKey)return;
+    conflictKey=next;
+    const box=el('conflicts');
+    box.replaceChildren();
+    for(const item of issues){
+      const detail=node(box,'details','');
+      node(detail,'summary',(item.shared.blocked?'Too large to sync · ':'Review · ')+item.task);
+      if(item.shared.blocked){node(detail,'p','This callback is saved locally. Shorten it before retrying.');continue;}
+      const expired=item.shared.conflict==='expired';
+      const describe=(name,i)=>{
+        node(detail,'strong',name+' · '+(i.done?'Completed ':'Due ')+stamp(i.done||i.due));
+        node(detail,'p',i.task);contactDetails(detail,i);
+        if(i.claim)node(detail,'p','Claimed by '+i.claim);
+        showAttempts(detail,i);
+      };
+      describe('This computer',item);
+      if(expired)node(detail,'p','The shared copy expired after 90 days.');
+      else describe('Shop',sharing.unpack(item.shared.base));
+      for(const [local,title] of [[false,expired?'Discard local edit':'Use shop version'],[true,expired?'Share as new':'Keep my changes']])
+        button(detail,title,()=>change(q=>sharing.resolve(q,item,local)));
+    }
+  }
+
+  // Fetch only linked records used by the open queue and due reminders.
+  // Resolved names and phones live in this tab's memory, never the sync record.
+  const contacts=new Map(),contactRequests=new AbortController(),pendingContacts=[];
+  let readingContacts=0;
+  async function lookupRecord(url) {
+    const signal=AbortSignal.any([contactRequests.signal,AbortSignal.timeout(15000)]);
+    const path=new URL(url).pathname;
+    const response=await fetch(path,{signal,credentials:'same-origin'});
+    if(!response.ok||new URL(response.url).origin!==location.origin||new URL(response.url).pathname!==path)throw Error('Unavailable');
+    const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+    if(doc.querySelector('input[type=password]'))throw Error('Sign in');
+    const customer=record(url)?.kind==='Customer';
+    const extract=d=>{
+      const info=captureContact(url,d);
+      if(customer&&!d.querySelector('.customer-profile-basic-info,.customer-profile-name,.customer-info,[data-customer-id],a[href^="tel:"]'))return;
+      if(info?.phones.length||info?.email||(!customer&&info?.url)||info?.name)return info;
+    };
+    let info=extract(doc);
+    if(!info&&customer)info=await withPage(path,signal,d=>waitFor(()=>extract(d),signal,'Customer'));
+    if(!customer&&record(info?.url)?.kind==='Customer')return lookupRecord(info.url);
+    return info;
+  }
+  function pumpContacts(){
+    while(readingContacts<2&&pendingContacts.length&&!contactRequests.signal.aborted&&sharing.ready()){
+      const url=pendingContacts.shift();
+      readingContacts++;
+      lookupRecord(url).catch(()=>null).then(contact=>{
+        if(contactRequests.signal.aborted||!sharing.ready())return;
+        contacts.set(url,{contact,until:Date.now()+(contact?5:1)*MIN});
+        render();
+      }).finally(()=>{readingContacts--;pumpContacts();});
+    }
+  }
+  function displayItem(item,now) {
+    if(!item.shared||item.manualContact||!sharing.ready())return item;
+    const url=item.contact?.url||item.link;
+    if(!record(url))return item;
+    const visible=(!el('panel').hidden&&history===!!item.done&&(!scope||record(item.link)?.key===scope)&&
+      (!todayView||item.due<new Date(now).setHours(24,0,0,0)))||
+      (!item.done&&item.due<=now+10*MIN&&item.dismissedDue!==item.due);
+    let cached=contacts.get(url);
+    if(visible&&(!cached||cached.until<=now)){
+      const here=record(location.href)?.key===record(url)?.key&&captureContact(url);
+      if(here&&(here.phones.length||here.email)){
+        cached={contact:here,until:now+MIN};contacts.set(url,cached);
+      }else{
+        contacts.set(url,{until:Infinity,contact:cached?.contact});
+        pendingContacts.push(url);pumpContacts();
+      }
+    }
+    return cached?.contact?{...item,contact:cached.contact}:item;
+  }
   function render() {
     host.toggleAttribute('data-vendor-page', /^\/integrated_vendors(?:\/|$)/.test(location.pathname));
     const state = read(), now = Date.now();
+    if (sharing) {
+      renderSharing(state);
+      state.items=state.items.map(i=>displayItem(i,now));
+    }
     const open = state.items.filter(i => !i.done).sort((a,b) => a.due - b.due);
 
     const currentKey = record(location.href)?.key || '';
@@ -7733,7 +7893,7 @@ follow:function(WT){
     el('scope').hidden = el('all').hidden = !scope;
     if (scope) el('scope').textContent = captureLabel(location.href);
     const late = open.filter(i => i.due <= now).length;
-    el('launch').textContent = late ? 'Follow-ups · ' + late + ' overdue' : 'Follow-ups';
+    el('launch').textContent = (late ? 'Follow-ups · ' + late + ' overdue' : 'Follow-ups')+(el('launch').dataset.message||'');
     el('launch').classList.toggle('late', !!late);
     el('desktop').checked = state.desktop;
     const list = el('list');
@@ -7774,7 +7934,7 @@ follow:function(WT){
       groups.get(group).push(item);
     }
     if (todayView) el('callbackTitle').textContent = 'Follow-ups · ' + late + ' overdue';
-    const key = JSON.stringify([todayView, history, scope, currentKey, query, filter, [...groups]]);
+    const key = JSON.stringify([todayView, history, scope, currentKey, query, filter, [...groups]],(k,v)=>k==='shared'&&v?{pending:!!v.pending,conflict:v.conflict}:v);
     if (key !== fingerprint) {
       fingerprint = key;
       list.replaceChildren();
@@ -7786,6 +7946,8 @@ follow:function(WT){
         for (const item of items) {
           const card = node(list, 'article', '');
           card.dataset.item = item.id;
+          if(sharing&&!item.shared)node(card,'small','Only on this computer');
+          if(sharing&&item.shared?.pending)node(card,'small','Waiting to sync');
           contactDetails(card, item);
           node(card, 'strong', item.task);
           const time = node(card, 'p', 'Due ' + stamp(item.due));
@@ -7836,10 +7998,10 @@ follow:function(WT){
   function drawAlerts(open) {
     const now = Date.now();
     alerts = alerts.filter(a => open.some(i => i.id === a.id && i.due === a.due && i.due > now));
-    const visible = open.filter(i => i.due <= now ? i.dismissedDue !== i.due : alerts.some(a => a.id === i.id));
+    const visible = open.filter(i => i.due <= now ? i.dismissedDue !== i.due : i.dismissedWarning !== i.due && alerts.some(a => a.id === i.id));
     const box = el('notice');
     box.hidden = !visible.length;
-    const key = JSON.stringify([visible, visible.filter(i => i.due <= now).length]);
+    const key = JSON.stringify([visible, visible.filter(i => i.due <= now).length],(k,v)=>k==='shared'&&v?{conflict:v.conflict}:v);
     if (box.dataset.key === key) return;
     box.dataset.key = key;
     box.replaceChildren();
@@ -7853,7 +8015,10 @@ follow:function(WT){
       row.className = 'row';
       button(row, '✓ Dismiss', async () => {
         if (overdue) await update(item, current => { current.dismissedDue = item.due; });
-        else alerts = alerts.filter(a => a.id !== item.id);
+        else {
+          if (sharing && item.shared) await update(item,current=>{current.dismissedWarning=item.due;});
+          alerts = alerts.filter(a => a.id !== item.id);
+        }
         render();
       });
       actions(row, item);
@@ -7888,8 +8053,8 @@ follow:function(WT){
         }
       } }));
   }
-  const stage = (i, now) => i.done ? null : i.due <= now ? (i.alerted ? null : 'alerted') :
-    i.due <= now + 10 * MIN && !i.warned ? 'warned' : null;
+  const stage = (i, now) => i.done ? null : i.due <= now ? (i.alerted || i.dismissedDue === i.due ? null : 'alerted') :
+    i.due <= now + 10 * MIN && !i.warned && i.dismissedWarning !== i.due ? 'warned' : null;
   let checking = false;
   async function check() {
     render();
@@ -7899,8 +8064,8 @@ follow:function(WT){
     const matches = currentKey ? snapshot.items.filter(i => record(i.link)?.key === currentKey) : [];
     const contact = matches.length ? captureContact(location.href) : null;
     const pageLabel = matches.length ? captureLabel(location.href) : '';
-    const needsLabel = i => pageLabel && pageLabel !== recordLabel(i.link) && (!i.label || i.label === recordLabel(i.link));
-    const needsContact = i => !i.contactEdited && JSON.stringify(i.contact) !== JSON.stringify(mergeContact(i.contact, contact));
+    const needsLabel = i => !i.shared && pageLabel && pageLabel !== recordLabel(i.link) && (!i.label || i.label === recordLabel(i.link));
+    const needsContact = i => !i.shared && !i.contactEdited && JSON.stringify(i.contact) !== JSON.stringify(mergeContact(i.contact, contact));
     if (!matches.some(i => needsContact(i) || needsLabel(i)) && ((document.hidden && !snapshot.desktop) ||
         !snapshot.items.some(i => stage(i, Date.now())))) return;
     checking = true;
@@ -7927,7 +8092,7 @@ follow:function(WT){
       });
       alerts.push(...claimed.filter(i => i.stage === 'warned'));
       render();
-      if (read().desktop) for (const item of claimed) desktopNotice(item);
+      if (read().desktop) for (const item of claimed) desktopNotice(sharing?displayItem(item,Date.now()):item);
     } finally { checking = false; }
   }
   // Dashboard readers operate on the same Shop-Ware screens available to the advisor.
@@ -8768,6 +8933,7 @@ follow:function(WT){
             (current.attempts ??= []).push(attempt);
             schedule(current, due);
           } else {
+            if (editing.contactEdited) current.manualContact = !!contact && !contact.url;
             Object.assign(current, { task, link, label: link ? current.label || editing.label : '',
               contact: editing.contactEdited ? contact : current.contact || contact,
               contactEdited: !!(editing.contactEdited || current.contactEdited) });
@@ -8776,6 +8942,7 @@ follow:function(WT){
         });
         else await change(s => {
           const item = { id: crypto.randomUUID(), task, link, label: link ? editing.label : '', contact, contactEdited: !!editing.contactEdited, version: 1 };
+          item.manualContact = !!(editing.contactEdited && contact && !contact.url);
           schedule(item, due); s.items.push(item); return true;
         });
         queue(false, !editing.id && !link ? '' : editing.queueScope ?? scope); poll();
@@ -8824,6 +8991,11 @@ follow:function(WT){
   window.addEventListener('pageshow',WT.guard(scheduleMenuSync));
   scheduleMenuSync();
   document.addEventListener('visibilitychange', WT.guard(() => { if (!document.hidden) poll(); }));
+  if (typeof WT !== 'undefined' && WT.followSync) {
+    sharing=WT.followSync({KEY,read,record,render,poll,onStop:WT.onStop});
+    WT.onStop('follow',()=>{contactRequests.abort();contacts.clear();host.remove();});
+    sharing.startSync();
+  }
   setInterval(WT.guard(poll), 15000);
   poll();
 })();
@@ -11809,6 +11981,285 @@ function importLegacy(values){
   return values[queue]?.items.length||0;
 }
 
+// Manager only. The standalone script keeps its original browser-local queue.
+// The GM record and its unsent edits are committed together under the tab lock.
+function makeFollowSync({KEY,read,record,render,poll,onStop}){
+  const {shopId,label,token}=initial;
+  const current=()=>get('station',null);
+  const allowed=()=>enabled('follow')&&shopPage&&currentShopId()===shopId&&
+    current()?.token===token&&current()?.shopId===shopId&&current()?.approved;
+  const ready=()=>allowed()&&current().follow;
+  const paths={'Customer':'customers','Repair order':'work_orders','Estimate':'estimates'};
+  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const guid=s=>typeof s==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(s);
+  const ref=url=>{
+    const r=record(url);
+    return r?{kind:r.kind,id:r.id}:null;
+  };
+  const link=r=>r&&Object.hasOwn(paths,r.kind)&&/^\d+$/.test(r.id)?location.origin+'/'+paths[r.kind]+'/'+r.id:'';
+  // Explicit allowlist. A page title, arbitrary URL, automatic contact
+  // enrichment, search result or local notification preference must never travel.
+  function pack(item){
+    const target=ref(item.link),customer=ref(item.contact?.url);
+    const customerId=customer?.kind==='Customer'?customer.id:target?.kind==='Customer'?target.id:null;
+    const c=item.contact;
+    const manual=!customerId&&c&&(!target||item.manualContact)?{
+      name:c.name||'',email:c.email||'',phones:(c.phones||[]).map(p=>({
+        display:p.display,dial:p.dial,label:p.label||'',preferred:!!p.preferred
+      }))
+    }:null;
+    return {task:item.task,target,customerId,manual,due:item.due,done:item.done||0,
+      claim:item.claim||'',dismissedDue:item.dismissedDue||null,dismissedWarning:item.dismissedWarning||null,
+      attempts:(item.attempts||[]).map(a=>({id:a.id,at:a.at,task:a.task||item.task,target:ref(a.link),
+        outcome:a.outcome,note:a.note||'',next:a.next,posted:!!a.posted}))};
+  }
+  function unpack(data){
+    const {target,customerId,manual,attempts,...fields}=data;
+    const url=link({kind:'Customer',id:customerId});
+    if(typeof data.task!=='string'||!Number.isFinite(data.due)||!Number.isFinite(data.done)||
+      (target&&!link(target))||(customerId&&!url)||(manual&&(url||!Array.isArray(manual.phones)))||!Array.isArray(attempts))
+      throw Error('Invalid callback');
+    return {...fields,link:link(target),label:'',contact:url?{url,phones:[]}:manual,
+      contactEdited:!!(url||manual),manualContact:!!manual,
+      attempts:attempts.map(({target,...a})=>({...a,link:link(target)}))};
+  }
+  function resetLocal(item,data){
+    const same=item.due===data.due&&!!item.done===!!data.done;
+    Object.assign(item,unpack(data));
+    if(!same){item.warned=false;item.alerted=false;}
+  }
+  function queueEdit(item){
+    const meta=item.shared;
+    const data=pack(item);
+    resetLocal(item,data);
+    meta.pending=crypto.randomUUID();
+    delete meta.blocked;
+  }
+  function attach(item,id=item.id){
+    item.shared={id,rev:0,base:null};
+    queueEdit(item);
+  }
+  async function importId(item){
+    if(guid(item.id))return item.id;
+    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([shopId,item.id,item.task,item.due])));
+    return hex(new Uint8Array(hash)).slice(0,32).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
+  }
+  function track(state,before){
+    if(!allowed()||(state.sync&&state.sync.shopId!==shopId))throw Error('Return to the registered shop first.');
+    const old=new Map(before.items.map(i=>[i.id,i]));
+    let send=false;
+    for(const item of state.items){
+      const previous=old.get(item.id);
+      if(!previous&&!item.shared)attach(item);
+      else if(item.shared&&previous?.shared&&!equal(pack(previous),pack(item))){
+        if(previous.shared.conflict&&item.shared.conflict)throw Error('Review the two versions before editing this callback.');
+        if(!previous.shared.conflict)queueEdit(item);
+      }
+      if(item.shared?.pending&&item.shared.pending!==previous?.shared?.pending)send=true;
+    }
+    if(send)defer();
+  }
+
+  // Three-way merge. Independent edits commute, attempts are identified by
+  // UUID, and two competing dispositions for the same call need a decision.
+  function merge(base,mine,theirs){
+    if(!base){
+      const attempts=new Map(theirs.attempts.map(a=>[a.id,a]));
+      for(const a of mine.attempts)if(!attempts.has(a.id)||a.posted)attempts.set(a.id,a);
+      return {data:{...mine,attempts:[...attempts.values()].sort((a,b)=>a.at-b.at)},conflict:!equal(mine,theirs)};
+    }
+    const data={...theirs};
+    let conflict=false;
+    for(const fields of [['task'],['target','customerId','manual'],['due','done']]){
+      const group=o=>fields.map(k=>o[k]);
+      if(equal(group(base),group(mine)))continue;
+      if(!equal(group(base),group(theirs))&&!equal(group(mine),group(theirs)))conflict=true;
+      for(const k of fields)data[k]=mine[k];
+    }
+    const moved=data.due!==base.due||data.done!==base.done;
+    if(moved){
+      const source=mine.due===data.due&&mine.done===data.done?mine:theirs;
+      for(const k of ['claim','dismissedDue','dismissedWarning'])data[k]=source[k];
+    }else{
+      // First acknowledged claim wins. Dismissals apply to one stage only.
+      if(theirs.claim===base.claim)data.claim=mine.claim;
+      data.dismissedDue=theirs.dismissedDue||mine.dismissedDue;
+      data.dismissedWarning=theirs.dismissedWarning||mine.dismissedWarning;
+    }
+    const attempts=new Map(theirs.attempts.map(a=>[a.id,a]));
+    for(const a of mine.attempts){
+      const remote=attempts.get(a.id);
+      if(!remote||a.posted)attempts.set(a.id,a);
+    }
+    data.attempts=[...attempts.values()].sort((a,b)=>a.at-b.at);
+    return {data,conflict};
+  }
+  function integrate(state,row,sent){
+    const item=state.items.find(i=>i.shared?.id===row.id||(!i.shared&&i.id===row.id));
+    if(!item){
+      if(!row.expired)state.items.push({id:row.id,version:1,...unpack(row.data),
+        shared:{id:row.id,rev:row.rev,base:row.data}});
+      return;
+    }
+    const meta=item.shared;
+    if(meta&&row.rev<=meta.rev)return;
+    if(row.expired){
+      if(!meta)return;
+      if(meta.pending||meta.conflict){
+        meta.conflict='expired';meta.rev=row.rev;meta.base=null;delete meta.pending;
+      }else state.items.splice(state.items.indexOf(item),1);
+      return;
+    }
+    const mine=pack(item);
+    const ack=sent&&sent.op===row.op&&sent.id===row.id;
+    const result=(!meta||meta.pending||meta.conflict)?
+      merge(ack?sent.data:meta?.base,mine,row.data):{data:row.data};
+    item.shared={id:row.id,rev:row.rev,base:row.data};
+    if((result.conflict||meta?.conflict)&&!equal(mine,row.data))item.shared.conflict='changed';
+    else if(!equal(result.data,row.data))item.shared.pending=crypto.randomUUID();
+    if(!equal(mine,result.data))item.version++;
+    resetLocal(item,result.data);
+  }
+  function resolve(state,item,local){
+    const i=state.items.find(i=>i.id===item.id);
+    if(!i?.shared?.conflict||i.version!==item.version||i.shared.rev!==item.shared.rev)throw Error('Review the latest change.');
+    if(!i.shared.base){
+      if(local){i.id=crypto.randomUUID();attach(i);}
+      else state.items.splice(state.items.indexOf(i),1);
+    }else{
+      delete i.shared.conflict;
+      if(local)queueEdit(i);
+      else{
+        const merged=merge(i.shared.base,pack(i),i.shared.base).data;
+        const data={...i.shared.base,attempts:merged.attempts};
+        resetLocal(i,data);
+        if(!equal(data,i.shared.base))queueEdit(i);
+        else delete i.shared.pending;
+      }
+    }
+    i.version++;
+    defer();
+    return true;
+  }
+
+  const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+  let cipher=null,stopped=false,timer;
+  const encoder=new TextEncoder();
+  const params=(id,iv)=>({name:'AES-GCM',iv,additionalData:encoder.encode('woodys-follow-v1/'+shopId+'/'+id)});
+  async function encrypt(id,data){
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const bytes=new Uint8Array(await crypto.subtle.encrypt(params(id,iv),cipher,encoder.encode(JSON.stringify(data))));
+    let raw=String.fromCharCode(...iv);
+    for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    return 'v1.'+btoa(raw);
+  }
+  async function decrypt(row){
+    if(!row.box?.startsWith('v1.'))throw Error('Unknown format');
+    const bytes=Uint8Array.from(atob(row.box.slice(3)),c=>c.charCodeAt(0));
+    const plain=await crypto.subtle.decrypt(params(row.id,bytes.slice(0,12)),cipher,bytes.slice(12));
+    const data=JSON.parse(new TextDecoder().decode(plain));
+    if(!!data.done!==row.done||!equal(pack(unpack(data)),data))throw Error('Invalid payload');
+    return data;
+  }
+
+  const status=()=>get('followStatus',{}),waiting=i=>i.shared?.pending&&!i.shared.conflict&&!i.shared.blocked;
+  const active=()=>!stopped&&ready();
+  function defer(){clearTimeout(timer);timer=setTimeout(()=>sync(true),80);}
+  async function exchange(){
+    const snapshot=read();
+    if(snapshot.sync&&snapshot.sync.shopId!==shopId)throw Error('Location mismatch');
+    const request={action:'follow',version,channel,shopId,token,since:snapshot.sync?.since||0};
+    let sent;
+    const pending=snapshot.items.find(waiting);
+    if(!cipher)request.seed=hex(crypto.getRandomValues(new Uint8Array(32)));
+    else if(pending){
+      const {id,rev:base,pending:op}=pending.shared;
+      sent={id,op,data:pack(pending)};
+      const box=await encrypt(id,sent.data);
+      if(box.length>400000){
+        await navigator.locks.request(KEY,()=>{
+          if(!active())return;
+          const q=read(),item=q.items.find(i=>i.shared?.pending===op);
+          if(item){item.shared.blocked=true;GM_setValue(KEY,q);}
+        });
+        return true;
+      }
+      request.write={id,base,op,done:!!pending.done,box};
+    }
+    if(!active())return false;
+    const result=await jsonRequest(registrationURL,request);
+    if(!active())return false;
+    if(result.revoked){revokeStation(initial);return false;}
+    if(!result.ok||result.shopId!==shopId||!Array.isArray(result.changed)||
+      !Number.isSafeInteger(result.revision)||result.revision<request.since||
+      (sent&&!result.changed.some(r=>r.id===sent.id&&(r.op===sent.op||result.conflict))))throw Error('Sync unavailable');
+    if(request.seed){
+      if(!/^[a-f0-9]{64}$/.test(result.secret))throw Error('Key unavailable');
+      cipher=await crypto.subtle.importKey('raw',Uint8Array.from(result.secret.match(/../g),b=>parseInt(b,16)),
+        'AES-GCM',false,['encrypt','decrypt']);
+    }
+    for(const r of result.changed){
+      if(!guid(r.id)||!Number.isSafeInteger(r.rev)||r.rev>result.revision||r.rev<1)throw Error('Invalid revision');
+      if(!r.expired)r.data=await decrypt(r);
+    }
+    return navigator.locks.request(KEY,()=>{
+      if(!active())return false;
+      const state=read();
+      if((state.sync?.since||0)!==request.since)return true;
+      if(!state.sync||result.changed.length){
+        for(const row of result.changed)integrate(state,row,sent);
+        state.sync={since:result.revision,shopId};
+        GM_setValue(KEY,state);
+      }
+      save('followStatus',{last:Date.now(),failures:0});
+      render();
+      if(result.changed.length)poll();
+      return state.items.some(waiting);
+    });
+  }
+  async function sync(force=false){
+    if(!active())return;
+    try{
+      await lock('follow-sync',async()=>{
+        if(!active())return;
+        const s=status();
+        if(!force&&(Date.now()<(s.retry||0)||(!read().items.some(waiting)&&Date.now()-(s.last||0)<44500)))return;
+        let more=true;
+        for(let n=0;n<8&&more&&active();n++)more=await exchange();
+        if(more&&active())defer();
+      });
+    }catch{
+      if(!active())return;
+      const s=status(),failures=(s.failures||0)+1;
+      save('followStatus',{last:s.last,failures,retry:Date.now()+Math.min(120000,5000*2**Math.min(failures-1,5))});
+      render();
+    }
+  }
+  const resume=()=>{if(!document.hidden&&Date.now()-(status().last||0)>2000)sync(true);};
+  const online=()=>sync(true);
+  function startSync(){
+    const interval=setInterval(()=>sync(),5000);
+    const listeners=[['followStatus',()=>{if(active())render();}],['station',()=>{if(active())defer();}]]
+      .map(([name,fn])=>GM_addValueChangeListener(key(name),fn));
+    const queueListener=GM_addValueChangeListener(KEY,(_k,_a,q,remote)=>{
+      if(remote&&active()&&q?.items?.some(waiting))defer();
+    });
+    window.addEventListener('online',online);
+    window.addEventListener('focus',resume);
+    document.addEventListener('visibilitychange',resume);
+    onStop('follow',()=>{
+      stopped=true;cipher=null;clearInterval(interval);clearTimeout(timer);
+      for(const id of [...listeners,queueListener])GM_removeValueChangeListener(id);
+      window.removeEventListener('online',online);window.removeEventListener('focus',resume);
+      document.removeEventListener('visibilitychange',resume);
+    });
+    // A new tab can immediately use the local queue from a sibling tab.
+    // A pending write will acquire a key for this tab on its first exchange.
+    sync();
+  }
+  return {track,attach,importId,resolve,unpack,ready,status,sync,startSync,label};
+}
+
 function node(tag,parent,text,cls){
   const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;
 }
@@ -12074,7 +12525,8 @@ function start(f){
   };
   function track(o){onStop(id,()=>o.disconnect?o.disconnect():o.close());return o;}
   running.set(id,true);
-  try{modules[id]({page,shop,profileKey,mapping,canEdit,active,enabled,onStop,guard,track});}
+  try{modules[id]({page,shop,profileKey,mapping,canEdit,active,enabled,onStop,guard,track,
+    followSync:id==='follow'&&initial.endpoint===registrationURL?makeFollowSync:null});}
   catch{errors.add(id);stopped.add(id);console.warn('Woody’s Tools could not start '+f.label);}
 }
 function jsonRequest(url,body){
@@ -12117,7 +12569,7 @@ function storeRegistration(device,result){
     (p.goals&&!goalNames.every(k=>Number.isFinite(p.goals[k])&&p.goals[k]>0))||
     (p.rates&&!(p.rates.price>=p.rates.cost&&p.rates.cost>0&&p.rates.price<=100))))throw Error('Invalid shop settings.');
   const next={token:device.token,endpoint:device.endpoint,label:result.label,shopId:result.shopId,
-    approved:result.approved,rights:result.approved?result.rights:[],shop:p?{...p.goals,...p.rates}:null,
+    approved:result.approved,follow:result.approved&&result.follow===true,rights:result.approved?result.rights:[],shop:p?{...p.goals,...p.rates}:null,
     rev:p?.rev||0,revisions:p?.revisions||{},jobs:p?.jobs||{},fluids:p?.fluids||{}};
   const prev=get('station',null);
   if(next.approved&&!get('registeredShop',null))save('registeredShop',next.shopId);
@@ -12144,13 +12596,24 @@ async function report(force=false){
       const result=await jsonRequest(registrationURL,{action:'check',token:device.token,version,channel});
       if(get('station',null)?.token!==device.token)return;
       if(result.revoked){
-        save('station',null);station=null;save('started',false);dirty=true;stopChanged();
+        revokeStation(device);
         notice='Access revoked. Register again to request approval.';if(dialog?.open)render();return;
       }
       storeRegistration(device,result);
       if(force)notice=station.approved?(dirty?'Approved. Save your work and reload Shop-Ware.':'Checked in successfully.'):'Waiting for administrator approval.';
     }catch{save('reportFailed',true);if(force)notice='Check-in failed. Try again in a moment.';}
     finally{showStatus();}
+  });
+}
+function revokeStation(device){
+  if(get('station',null)?.token!==device.token)return;
+  save('station',null);station=null;save('started',false);dirty=true;stopChanged();
+  navigator.locks.request('woodys.frontdesk.v1',()=>{
+    const q=GM_getValue('woodys.frontdesk.v1',null);
+    if(!q?.sync||get('station',null)?.approved)return;
+    q.items=q.items.filter(i=>!i.shared||i.shared.pending||i.shared.conflict);
+    delete q.sync;
+    GM_setValue('woodys.frontdesk.v1',q);
   });
 }
 async function enroll(name){
