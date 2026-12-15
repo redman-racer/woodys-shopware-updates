@@ -1,7 +1,12 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.3",
+      "note": "Choose BG fluids from detailed cards in a compact dropdown. The editor stays in place.",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.0.2",
       "note": "BG fluid choices now use a compact dropdown in Edit Recommendation.",
@@ -20,6 +25,6 @@
   ],
   "candidate": {
     "base": "1.0.1",
-    "sha256": "11c66a91fce75572c5a0aada2706623cfe0fe24d9c0e4499e5126cdef997f112"
+    "sha256": "0e9e32b3b4a16478f3091ffc2cf96a2f175a3d25cd541e1bc0ad7165137a41a0"
   }
 }

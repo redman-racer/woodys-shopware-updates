@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.2
+// @version      1.0.3
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.2","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.19.1","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.3","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.19.2","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -4963,6 +4963,24 @@ quick:function(WT){
     return panel;
   }
 
+  function fluidOptionCard(choice, service) {
+    const card = node('span', '', 'wqa-fluid-card');
+    const name = node('strong', choice.component || service);
+    if (choice.variant) name.append(node('span', choice.variant));
+    const oem = node('span'), product = node('span'), capacity = node('span');
+    oem.append(node('small', 'OEM fluid'), choice.oem || '—');
+    product.append(node('small', 'BG fluid'), node('b', choice.product));
+    capacity.append(node('small', 'Capacity'));
+    for (const part of (choice.capacity || 'Unavailable').split(' / ')) {
+      const line = node('span', part);
+      const amount = /^[\d.,]+/.exec(part)?.[0];
+      if (amount) line.replaceChildren(node('b', amount), part.slice(amount.length));
+      capacity.append(line);
+    }
+    card.append(name, oem, product, capacity);
+    return card;
+  }
+
   function installFluidPrefill(op, draftTitle, modal) {
     const choices = applications(fluidRows(op.spec));
     const panel = node('div', '', 'wqa-picker-message');
@@ -5061,15 +5079,26 @@ quick:function(WT){
     const prompt = new Option('Choose BG fluid and capacity (' + choices.length + ')', '', true, true);
     prompt.disabled = true;
     prompt.hidden = true;
+    // A custom select button keeps the chosen card out of the modal's layout.
+    const cards = CSS.supports('appearance:base-select') && CSS.supports('selector(::picker(select))');
+    const summary = cards && node('button', prompt.text);
+    if (summary) {
+      summary.type = 'button';
+      picker.append(summary);
+    }
     picker.add(prompt);
     choices.forEach((c, index) => {
       const label = [c.product, c.variant, c.capacity || 'Capacity unavailable', c.component, c.oem && 'OEM ' + c.oem]
         .filter(Boolean).join(' · ');
-      picker.add(new Option(label, String(index)));
+      const option = new Option(label, String(index));
+      option.setAttribute('aria-label', label);
+      if (cards) option.replaceChildren(fluidOptionCard(c, op.entry.label));
+      picker.add(option);
     });
     picker.addEventListener('change', WT.guard(() => {
       if (!picker.value) return;
-      picker.title = picker.selectedOptions[0].text;
+      picker.title = picker.selectedOptions[0].getAttribute('aria-label');
+      if (summary) summary.textContent = picker.title;
       void apply(choices[Number(picker.value)]);
     }));
     panel.prepend(picker);
@@ -6144,6 +6173,25 @@ quick:function(WT){
     .wqa-applications>select:disabled{opacity:1;cursor:default}
     .wqa-applications>span:empty{display:none}
     .wqa-applications>details{width:100%}
+    @supports (appearance:base-select) and selector(::picker(select)){
+      .wqa-applications>select,.wqa-applications>select::picker(select){appearance:base-select}
+      .wqa-applications>select{align-items:center;gap:8px}
+      .wqa-applications>select>button{all:unset;display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
+      .wqa-applications>select::picker(select){box-sizing:border-box;width:anchor-size(width);max-width:calc(100vw - 16px);max-height:clamp(130px,50vh - 24px,460px);overflow:auto;overscroll-behavior:contain;margin-block:4px;padding:6px;border:1px solid #aac6df;border-radius:10px;background:white;box-shadow:0 6px 22px #14335233}
+      .wqa-applications>select>option:not([hidden]){display:block;container-type:inline-size;box-sizing:border-box;padding:0;background:transparent;border-radius:9px;white-space:normal;cursor:pointer}
+      .wqa-applications>select>option::checkmark{display:none}
+      .wqa-applications>select>option:not([hidden])+option{margin-top:5px}
+      .wqa-fluid-card{display:grid;grid-template-columns:1.2fr 1.8fr 1fr 1.1fr;gap:10px;align-items:center;padding:7px 10px;border:1px solid #87b9eb;border-radius:9px;background:#eff6fd;color:#203247;font:14px/1.35 system-ui;overflow-wrap:anywhere}
+      .wqa-applications option:is(:hover,:focus-visible,:checked) .wqa-fluid-card{background:#dceeff;border-color:#0967b8;box-shadow:inset 0 0 0 1px #0967b8}
+      .wqa-fluid-card strong span,.wqa-fluid-card small{display:block;color:#405d7b}
+      .wqa-fluid-card small{font-size:10px;text-transform:uppercase;font-weight:700;margin-bottom:3px}
+      .wqa-fluid-card>span{border-left:1px solid #ccd9ea;padding-left:10px}
+      .wqa-fluid-card b{color:#0967b8;font-weight:700}
+      .wqa-fluid-card>span:last-child{background:white;border:1px solid #dce8f5;border-radius:8px;padding:5px 8px}
+      .wqa-fluid-card>span:last-child span{display:block}
+      .wqa-fluid-card>span:last-child b{font-size:18px}
+      @container(max-width:650px){.wqa-fluid-card{grid-template-columns:1fr 1fr;gap:6px}.wqa-fluid-card>span{border:0;padding:0}}
+    }
     .wqa-picking .action .js-action-btn{font-size:0}
     .wqa-picking .action .js-action-btn::after{content:'Use this job';font-size:14px}
     .wqa-picking .blank-service-btn,.wqa-picking .canned-job-preview-icon,
