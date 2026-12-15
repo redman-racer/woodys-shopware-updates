@@ -1,5 +1,9 @@
 # Stable updates
 
+## 1.0.12 · 2026-12-15
+
+Woody’s Messenger adds Friends beside Follow-ups, direct and group messages, All Shop, availability, unread badges and RO links. Drag chat headers sideways or minimize them while you work.
+
 ## 1.0.6 · 2026-12-15
 
 Approved releases now keep their development version number. Stable 1.0.6 has the same features as stable 1.0.2 and development 1.0.5. Existing workstations keep their settings and registration.

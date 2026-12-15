@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.6
+// @version      1.0.12
 // @description  Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/stable.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/stable.user.js
@@ -21,8 +21,8 @@
 // @grant        GM_addValueChangeListener
 // @grant        GM_notification
 // @grant        GM_registerMenuCommand
-// @grant        GM_deleteValue
 // @grant        GM_removeValueChangeListener
+// @grant        GM_deleteValue
 // @grant        GM_openInTab
 // @connect      raw.githubusercontent.com
 // @connect      script.google.com
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"stable","version":"1.0.6","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.1","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"stable","version":"1.0.12","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.5","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -2714,7 +2714,8 @@ colors:function(WT){
         if (!/^\/work_orders\/\d+(?:\/|$)/.test(location.pathname)) return;
 
         for (const note of document.querySelectorAll(noteSelector)) {
-            if (note.isContentEditable) continue;
+            // Quick Add owns the wrappers in inspected rows, including mixed notes.
+            if (note.isContentEditable || note.hasAttribute('data-woodys-quick-lines')) continue;
 
             for (const node of Array.from(note.childNodes)) {
                 decorateLines(node);
@@ -2743,6 +2744,7 @@ colors:function(WT){
     window.addEventListener('popstate', WT.guard(scheduleUpdate));
     updateRecommendations();
 })();
+
 },
 oil:function(WT){
 
@@ -3538,13 +3540,18 @@ quick:function(WT){
   const shop = $('a[href^="/shops/"]')?.getAttribute('href') || location.host;
   const storeKey = WT.profileKey('woodys.quick-add.v1.' + shop);
   const attemptKey = () => storeKey + '.unverified.' + location.pathname;
-  const statusRE = /^(.*?)\s+is\s+(not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?!\s+(?:in|soon|at)\b))\b/i;
   const defaults = ['Wheel Alignment', 'Fuel Induction Service', 'Brake Fluid Service',
     'Coolant Service', 'Transmission Fluid Service', 'Power Steering Fluid Service',
     'Tire Rotation', 'Wipers Replacement', 'Cabin Filter Replacement',
     'Engine Air Filter Replacement', 'Spark Plugs Replacement', 'Synthetic Oil Change',
     'Drive Belt Replacement', 'Coolant Hoses Replacement',
     'Front Shocks / Struts Replacement', 'Rear Shocks / Struts Replacement'];
+  // A bare "is due" is only a schedule for an exact service label. Prefer review
+  // when a technician's wording can't be distinguished from a new reminder.
+  const serviceNames = new Set([...defaults, 'Front Differential Fluid Service',
+    'Rear Differential Fluid Service', 'Transfer Case Fluid Service', 'Oil Change',
+    'Engine Oil Change', 'Air Filter', 'Cabin Air Filter Replacement', 'Drive Belt'
+  ].map(keyOf));
   let mappings = WT.mapping('jobs',storeKey);
   let operation = null, settings = null, queued = false;
   const watchedRoots = new WeakSet();
@@ -3599,17 +3606,6 @@ quick:function(WT){
       action();
     }));
     return el;
-  }
-
-  function lineInfo(text) {
-    const m = clean(text).match(statusRE);
-    return m ? {
-      label: clean(m[1]),
-      key: keyOf(m[1]),
-      status: /^not/i.test(m[2]) ? 'Not due' : /^due$/i.test(m[2]) ? 'Due' : 'Overdue',
-      detail: clean(text).slice(m[1].length).trim(),
-      due: !/^not\b/i.test(m[2])
-    } : null;
   }
 
   function inspectionJobs(doc = document) {
@@ -3702,25 +3698,31 @@ quick:function(WT){
     return ['red','yellow','green'].find(color => owner.classList.contains('item-' + color)) || 'neutral';
   }
 
-  // Detect Auto also reports upcoming services that do not belong in the Due list.
-  // Match the schedule wording, never the service name (e.g. a tech can report torn wipers).
-  const reminderStatus = /\s+(?:is|are)\s+(?:not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?!\s+to\b)(?:\s+(?:soon|now|today))?)\b/i;
-  const reminderInterval = /^(?:(?:by|in|for|at)\s+)?\d[\d,.]*\s*(?:miles?|mi|kms?|days?|weeks?|months?|mos?|years?|yrs?)\b\.?/i;
-  const reminderHistory = /^\(\s*(?:no\s+history\s*(?=[)–—-])|[^()]*?\brecommended\s+(?:every\b|\d))[^()]*\)/i;
-  const reminderSeparator = /^[\s.:;|–—-]+/;
+  const reminderStatus = /\s+(?:is|are)\s+(not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?:\s+(?:soon|now|today))?)\b(?!\s+to\b)/gi;
+  const duration = String.raw`\d[\d,.]*\s*(?:miles?|mi|kms?|days?|weeks?|months?|mos?|years?|yrs?)\b\.?`;
+  const reminderInterval = new RegExp(String.raw`^(?:(?:by|in|for|at)\s+)?${duration}`, 'i');
+  // Detect Auto sometimes attributes its interval to the OEM. Require a numeric
+  // schedule so a technician's own recommendation stays in Tech Findings.
+  const historyPrefix = String.raw`(?:(?<history>no\s+history|last\s+serviced\b[^()]*?)\s*[–—-]\s*)?`;
+  const frequency = String.raw`recommended\s+(?:by\s+OEM\s+)?(?:every\s+)?(?<interval>${duration}(?:\s*(?:or|and|,|/)\s*${duration})?)`;
+  const serviceSchedule = new RegExp(String.raw`\(\s*${historyPrefix}${frequency}\s*\)`, 'i');
+  const reminderHistory = new RegExp(String.raw`^(?:\(\s*no\s+history\s*\)|${serviceSchedule.source})`, 'i');
+  const inlineSchedule = new RegExp(serviceSchedule, 'gi');
+  const reminderSeparator = /^(?:[\s:;|–—-]|\.(?!\d))+/;
 
-  function findingLine(line) {
-    let value = line.trim();
-    const comments = [];
-    while (value) {
-      // A wrapped interval can arrive on its own, including in a previously saved finding.
-      if (reminderHistory.test(value)) {
-        value = value.replace(reminderHistory, '').replace(reminderSeparator, '');
-        continue;
-      }
-      const status = reminderStatus.exec(value);
-      if (!status) break;
-      const tail = value.slice(status.index + status[0].length).trimStart();
+  // Only consume the matched service and schedule. A preceding sentence or a
+  // following comment can itself contain "due", even on the very same line.
+  function reminders(line) {
+    const matches = [];
+    let cursor = 0;
+    for (const status of line.matchAll(reminderStatus)) {
+      if (status.index < cursor) continue;
+      const before = line.slice(cursor, status.index);
+      const prefix = before.match(/^.*(?:[.!?]\s+|[;|]\s*|\s+[–—-]\s+)/)?.[0] || '';
+      const subject = before.slice(prefix.length).replace(reminderSeparator, '');
+      const label = clean(subject);
+      if (!label) continue;
+      const tail = line.slice(status.index + status[0].length).trimStart();
       let rest = tail;
       // Both mileage and elapsed time can be present on one reminder.
       while (reminderInterval.test(rest)) {
@@ -3728,15 +3730,54 @@ quick:function(WT){
         const next = rest.replace(/^(?:or\b|and\b|,|\/)\s*/i, '');
         if (reminderInterval.test(next)) rest = next;
       }
-      rest = rest.replace(reminderHistory, '');
-      // A bare status on its own is maintenance. Keep ordinary prose like "is due to a leak".
-      if (rest === tail && /[^\s.:;|–—-]/.test(rest)) break;
-      const before = value.slice(0, status.index);
-      const prefix = before.match(/^.*(?:[.!?]\s+|[;|]\s*|\s+[–—-]\s+)/)?.[0];
-      if (prefix) comments.push(prefix.replace(/[\s;|–—-]+$/, ''));
-      value = rest.replace(reminderSeparator, '');
+      const history = reminderHistory.test(rest);
+      if (history) rest = rest.replace(reminderHistory, '');
+      const detailed = rest !== tail;
+      const key = keyOf(label);
+      // Additional Detect Auto services need both a service title and schedule evidence.
+      if (!serviceNames.has(key)) {
+        if (!detailed || !/^[A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,6}$/.test(label)) continue;
+        if (!history && !/\s(?:Service|Replacement|Change|Flush|Rotation|Alignment|Inspection|Exchange)$/.test(label)) continue;
+      }
+      const start = status.index - subject.length;
+      const end = line.slice(0, line.length - rest.length).trimEnd().length;
+      const upcoming = /^due\s+soon/i.test(status[1]) || (/^due$/i.test(status[1]) && /^(?:in|at)\b/i.test(tail));
+      const due = !/^not\b/i.test(status[1]);
+      const info = upcoming ? null : {
+        label, key, due, detail:clean(line.slice(status.index,end)),
+        status: !due ? 'Not due' : /^due\b/i.test(status[1]) ? 'Due' : 'Overdue'
+      };
+      matches.push({start, end, info, detailed});
+      cursor = end;
     }
-    return [...comments, value].filter(Boolean).join(' ');
+    return matches;
+  }
+
+  function lineInfo(text) {
+    const line = text.trim();
+    const match = reminders(line)[0];
+    return match?.start === 0 && match.end === line.length ? match.info : null;
+  }
+
+  function findingLine(line) {
+    // History sometimes wraps onto its own line.
+    const value = line.trim();
+    const comments = [];
+    let cursor = value.match(reminderHistory)?.[0].length || 0;
+    for (const {start,end,detailed} of reminders(value)) {
+      // Keep the service context in short annotated findings such as
+      // "Brake Fluid Service is due - Fluid tested high for moisture."
+      if (!detailed && !/^\s*(?:[.;|]|$)/.test(value.slice(end))) continue;
+      const piece = value.slice(cursor,start).replace(/[\s;|–—-]+$/, '');
+      const before = cursor ? piece.replace(reminderSeparator,'') : piece;
+      if (before) comments.push(before);
+      cursor = end;
+    }
+    const tail = value.slice(cursor);
+    comments.push(cursor ? tail.replace(reminderSeparator, '') : tail);
+    // A detached interval can also follow a real comment in the same note.
+    const comment = comments.filter(Boolean).join(' ');
+    return serviceSchedule.test(comment) ? clean(comment.replace(inlineSchedule, ' ')) : comment;
   }
 
   function technicianText(text) {
@@ -3755,7 +3796,7 @@ quick:function(WT){
       for (const br of $$('br', copy)) br.replaceWith('\n');
       for (const block of $$('div,p,li', copy)) { block.before('\n'); block.after('\n'); }
       for (const span of $$('span + span', copy)) {
-        if (reminderStatus.test(span.textContent.trim())) span.before('\n');
+        if (reminders(span.textContent.trim()).length) span.before('\n');
       }
       const text = technicianText(copy.textContent);
       if (text) findings.push(text);
@@ -3763,25 +3804,42 @@ quick:function(WT){
     return findings;
   }
 
-  // Match the existing Maintenance Colors script, without adding text to findings.
+  // Take over wrapping from Maintenance Colors and BG, including any spans they
+  // created before Quick Add started. Never color a technician comment as a job.
   function prepareLines(root) {
     for (const note of $$('.service-item .inspection-note .note-text', root)) {
       if (note.isContentEditable || $('textarea,input,[contenteditable="true"]', note)) continue;
 
+      if (!note.hasAttribute('data-woodys-quick-lines')) note.setAttribute('data-woodys-quick-lines','');
       for (const child of [...note.childNodes]) {
-        if (child.nodeType !== Node.TEXT_NODE) continue;
-
-        const parts = child.textContent.split(/(\r\n|\r|\n)/);
-        if (!parts.some(s => lineInfo(s))) continue;
-
-        child.replaceWith(...parts.map(text => {
+        const wrapped = child.matches?.('span[data-woodys-maintenance]');
+        if (!wrapped && child.nodeType !== Node.TEXT_NODE) continue;
+        if (wrapped && child.childElementCount) continue;
+        const text = child.textContent;
+        if (wrapped) {
           const info = lineInfo(text);
-          if (!info) return document.createTextNode(text);
-
-          const span = node('span', text);
-          span.setAttribute('data-woodys-maintenance', info.due ? 'due' : 'not-due');
-          return span;
-        }));
+          if (info) {
+            const status = info.due ? 'due' : 'not-due';
+            if (child.dataset.woodysMaintenance !== status) child.dataset.woodysMaintenance = status;
+            continue;
+          }
+        }
+        const parts = [];
+        let cursor = 0;
+        for (const line of text.matchAll(/[^\r\n\u2028\u2029]+/g)) {
+          for (const {start,end,info} of reminders(line[0])) {
+            if (!info) continue;
+            if (line.index + start > cursor) parts.push(text.slice(cursor,line.index + start));
+            const span = node('span', line[0].slice(start,end));
+            span.dataset.woodysMaintenance = info.due ? 'due' : 'not-due';
+            parts.push(span);
+            cursor = line.index + end;
+          }
+        }
+        if (wrapped || parts.length) {
+          if (cursor < text.length) parts.push(text.slice(cursor));
+          child.replaceWith(...parts);
+        }
       }
     }
   }
@@ -3873,6 +3931,52 @@ quick:function(WT){
   function isExpanded(control, target) {
     const expanded = control.getAttribute('aria-expanded');
     return expanded === null ? target && !target.hidden && getComputedStyle(target).display !== 'none' : expanded === 'true';
+  }
+
+  // Open only the ancestors that hide this inspection, outside in. Shop-Ware
+  // can animate or replace a body after a click. Recheck it before going deeper.
+  function revealParents(element, requested) {
+    const closed = el => el.hidden || el.matches('details:not([open]),.wqa-folded-list,[aria-hidden="true"]') ||
+      getComputedStyle(el).display === 'none';
+    const parents = [];
+    for (let el = element; el; el = el.parentElement) {
+      if (el.matches('.collapsing')) return false;
+      if (closed(el)) parents.unshift(el);
+    }
+    if (!parents.length) return true;
+    const controls = $$(detailControls, element.ownerDocument);
+    for (const parent of parents) {
+      if (!closed(parent)) continue;
+      if (parent.matches('details')) parent.open = true;
+      else {
+        const control = controls.find(c => !parent.contains(c) && !c.disabled &&
+          !c.closest('.wqa-board,.modal,.dropdown-menu') && detailTarget(c) === parent);
+        if (!control || requested.has(control)) return false;
+        requested.add(control);
+        (WT.active() && control.click());
+      }
+      if (!element.isConnected || parent.matches('.collapsing') || closed(parent)) return false;
+    }
+    return true;
+  }
+
+  function readerSections(frame, path, requested) {
+    const doc = frame.contentDocument;
+    if (!doc || doc.location.pathname !== path || doc.readyState !== 'complete') return null;
+    const sections = [];
+    for (const job of inspectionJobs(doc)) {
+      const mounted = $$('.inspections-section', job);
+      // A freshly loaded job may not create its inspection until first expanded.
+      if (!mounted.length) {
+        const header = $('.service-header:is(' + detailControls + ')', job);
+        const body = header && detailTarget(header);
+        if (body && job.contains(body)) revealParents(body, requested);
+      }
+      sections.push(...mounted);
+    }
+    if (!sections.every(section => revealParents(section, requested))) return null;
+    prepareInspectionLists(sections, doc);
+    return sections;
   }
 
   function trackInspectionRows(section, registry = inspectionsByControl) {
@@ -3985,8 +4089,14 @@ quick:function(WT){
       const state = inspectionsByControl.get(control);
       if (state.checked || state.readLive || state.cached) continue;
       const row = savedRows.get(id);
-      // Older cached findings can still contain Detect Auto reminders.
-      setRow(control, state, row.lines, row.findings.map(technicianText).filter(Boolean), true);
+      // Older caches can contain reminders in findings and lost prose in the
+      // maintenance list. Recover it while waiting for the live inspection.
+      const findings = row.findings.map(technicianText).filter(Boolean);
+      for (const line of row.lines) {
+        const text = technicianText(line);
+        if (text && !findings.some(note => note.split('\n').includes(text))) findings.push(text);
+      }
+      setRow(control, state, row.lines, findings, true);
     }
   }
 
@@ -4050,6 +4160,7 @@ quick:function(WT){
     const path = location.pathname;
     frame.src = location.href;
     const deadline = Date.now() + 30000;
+    const requested = new WeakSet();
 
     function poll() {
       if (location.pathname !== path) { stopReader(); schedule(); return; }
@@ -4057,11 +4168,9 @@ quick:function(WT){
         for (const state of pending.values()) state.unread = !state.readLive;
         stopReader(); schedule(); return;
       }
-      const doc = frame.contentDocument;
-      if (!doc || doc.location.pathname !== path || doc.readyState !== 'complete') return;
+      const sections = readerSections(frame, path, requested);
+      if (!sections) return;
       const controls = [];
-      const sections = inspectionSections(doc);
-      prepareInspectionLists(sections, doc);
       for (const section of sections) {
         prepareLines(section);
         controls.push(...$$(detailControls, section));
@@ -5354,6 +5463,7 @@ quick:function(WT){
 
   function verificationMessage() {
     const names = unreadNames();
+    if (names.length > 3) return 'Quick Add could not verify ' + names.length + ' inspection rows.';
     return names.length ? 'Quick Add could not verify ' + names.join(' · ') + '.' :
       'Quick Add could not verify the full inspection. The inspection page did not finish loading.';
   }
@@ -5362,6 +5472,7 @@ quick:function(WT){
   const localGroups = () => findingGroups(inspectionSections(), inspectionsByControl);
 
   function switchPanel(tech, hide = false) {
+    hidePhotoPreview();
     techOpen = tech;
     collapsed = hide;
     try { sessionStorage.setItem(reviewKey() + '.collapsed', String(hide)); } catch {}
@@ -5377,20 +5488,37 @@ quick:function(WT){
   }
 
   // Acknowledge only the notes rendered at the time of an intentional visit.
+  function findingsVisible(panel) {
+    return visible(panel) && !panel.closest('.collapsing,[aria-hidden="true"]') &&
+      panel.checkVisibility?.({visibilityProperty:true, opacityProperty:true}) !== false;
+  }
+
   function reviewDisplayed() {
     const panel = $('.wqa-findings', dashboard);
-    if (!pendingCount || !panel?.reviewKeys?.length || !visible(panel) ||
+    if (!pendingCount || !panel?.reviewKeys?.length || !findingsVisible(panel) ||
         dashboardRO !== location.pathname || closeNotice || scan?.close) return;
     reviewed = Object.fromEntries(panel.reviewKeys.map(key => [key,true]));
     try { localStorage.setItem(reviewKey(), JSON.stringify(reviewed)); } catch {}
     render();
   }
 
+  let revealTimer;
   function showFindings(acknowledge = false) {
+    clearTimeout(revealTimer);
+    const path = location.pathname;
+    if (!dashboard?.isConnected || dashboardRO !== path) return;
     switchPanel(true);
-    if (acknowledge) reviewDisplayed();
-    $('#wqa-tech-tab', dashboard).focus({preventScroll:true});
-    dashboard.scrollIntoView({block:'start'});
+    const requested = new WeakSet();
+    const deadline = Date.now() + 4000;
+    function reveal() {
+      if (path !== location.pathname || !techOpen || collapsed) return;
+      if (dashboard?.isConnected && revealParents(dashboard, requested) && findingsVisible($('#wqa-tech', dashboard))) {
+        if (acknowledge) reviewDisplayed();
+        $('#wqa-tech-tab', dashboard).focus({preventScroll:true});
+        dashboard.scrollIntoView({block:'start'});
+      } else if (Date.now() < deadline) revealTimer = setTimeout(WT.guard(reveal), 60);
+    }
+    reveal();
   }
 
   // Release the modal before returning focus to Shop-Ware or the findings tab.
@@ -5484,7 +5612,70 @@ quick:function(WT){
     return (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36);
   }
 
+  let photoPreview;
+  function hidePhotoPreview() {
+    if (!photoPreview) return;
+    clearTimeout(photoPreview.timer);
+    photoPreview.remove();
+    photoPreview = null;
+  }
+
+  function previewPhoto(open, photo) {
+    hidePhotoPreview();
+    const preview = photoPreview = node('div', '', 'wqa-photo-preview');
+    preview.setAttribute('aria-hidden','true');
+    const thumb = $('img', open);
+    function display(img) {
+      // A previous download can finish after the pointer has moved on.
+      if (photoPreview !== preview || !img.naturalWidth || !img.naturalHeight) return;
+      if (!visible(open)) { hidePhotoPreview(); return; }
+      const box = open.getBoundingClientRect();
+      const gap = 16, edge = 12, ratio = img.naturalWidth / img.naturalHeight;
+      const width = document.documentElement.clientWidth, height = innerHeight;
+      const left = box.left, right = width - box.right, above = box.top, below = height - box.bottom;
+      // Prefer a side preview. Use the space above or below on narrow screens.
+      const limit = Math.min(640, width - edge*2, height * 0.75 * ratio);
+      const side = Math.min(limit, Math.max(left,right) - gap - edge);
+      const vertical = Math.min(limit, (Math.max(above,below) - gap - edge) * ratio);
+      const w = Math.max(side,vertical), h = w / ratio;
+      if (w <= 0) return;
+      const fit = (center, size, space) => Math.max(edge, Math.min(center - size/2, space - size - edge));
+      let x = fit(left + box.width/2,w,width), y = fit(above + box.height/2,h,height);
+      if (side >= vertical) {
+        // Leave neighboring photos in view when the whole strip fits beside the preview.
+        const strip = open.parentElement.getBoundingClientRect();
+        if (strip.right + gap + w <= width - edge) x = strip.right + gap;
+        else x = right >= left ? box.right + gap : left - gap - w;
+      } else {
+        y = below >= above ? box.bottom + gap : above - gap - h;
+      }
+      Object.assign(preview.style, {left:x+'px', top:y+'px', width:w+'px', height:h+'px'});
+      preview.replaceChildren(img === thumb ? img.cloneNode() : img);
+      if (!preview.isConnected) document.body.append(preview);
+    }
+    preview.timer = setTimeout(WT.guard(() => {
+      if (thumb?.naturalWidth) {
+        display(thumb);
+        if (thumb.currentSrc === photo.full) return;
+      }
+      const full = node('img');
+      full.onload = WT.guard(() => display(full));
+      full.onerror = WT.guard(() => {
+        if (photoPreview !== preview || preview.isConnected) return;
+        if (thumb?.naturalWidth) display(thumb);
+        else hidePhotoPreview();
+      });
+      full.src = photo.full;
+    }), 140);
+  }
+
+  window.addEventListener('scroll', WT.guard(hidePhotoPreview), true);
+  window.addEventListener('resize', WT.guard(hidePhotoPreview));
+  window.addEventListener('blur', WT.guard(hidePhotoPreview));
+  document.addEventListener('keydown', WT.guard(event => { if (event.key === 'Escape') hidePhotoPreview(); }));
+
   function viewPhoto(label, photos, index) {
+    hidePhotoPreview();
     const dialog = node('dialog', '', 'wqa-gallery');
     dialog.setAttribute('aria-label',label + ' photos');
     const heading = node('strong');
@@ -5534,7 +5725,11 @@ quick:function(WT){
       groups = snapshot.groups.filter(row => !changed.has(row.id)).concat(local.filter(row => changed.has(row.id)));
     }
     const busy = !!scan || !!reader || listLoading;
-    const failed = scanFailed || (!snapshot && unread);
+    // A missed background update doesn't undo a review. Keep the warning for
+    // an empty result or an explicit check that couldn't finish before Close RO.
+    const incomplete = scanFailed || (!snapshot && unread);
+    const failed = incomplete && (closePaused || !groups.length);
+    const problem = failed && !busy && !manualCheck ? verificationMessage() : '';
     const seen = {}, keys = [];
     const annotated = groups.map(({id,label,findings,photos,color}) => ({
       id, label, photos, color, notes:(findings.length ? findings : ['']).map((text,index) => {
@@ -5562,12 +5757,13 @@ quick:function(WT){
     const panel = $('.wqa-findings', dashboard);
     panel.reviewKeys = keys;
     const cached = [...inspectionsByControl.values()].some(state => state.cached);
-    const version = JSON.stringify([annotated, busy, failed, unreadNames(), manualCheck, cached, closed, !!operation, !!scan?.close]);
-    if (panel.lastRender === version) return;
+    const version = JSON.stringify([annotated, busy, incomplete, problem, manualCheck, cached, closed, !!operation, !!scan?.close]);
+    if (panel.lastRender === version) return problem;
     panel.lastRender = version;
+    hidePhotoPreview();
     panel.replaceChildren();
-    if (busy || failed || !count) panel.append(node('p', busy ? (cached ? 'Showing saved findings while checking for updates…' : 'Checking inspection findings…') :
-      failed ? verificationMessage() + ' Retry or check the inspection manually before closing.' : 'No written findings.'));
+    if (busy || problem || (!count && !manualCheck)) panel.append(node('p', busy ? (cached ? 'Showing saved findings while checking for updates…' : 'Checking inspection findings…') :
+      problem ? problem + ' Retry or check the inspection manually before closing.' : 'No written findings.'));
     const list = node('dl');
     for (const {id, label, notes, color, photos} of annotated) {
       const heading = node('dt');
@@ -5610,6 +5806,11 @@ quick:function(WT){
         photos.forEach((photo,index) => {
           const open = button('', () => viewPhoto(label,photos,index));
           open.setAttribute('aria-label','View ' + label + ' photo ' + (index+1));
+          open.addEventListener('pointerenter', WT.guard(event => {
+            if (event.pointerType !== 'touch' && !event.buttons) previewPhoto(open, photo);
+          }));
+          open.addEventListener('pointerleave', WT.guard(hidePhotoPreview));
+          open.addEventListener('pointercancel', WT.guard(hidePhotoPreview));
           const img = node('img');
           img.loading = 'lazy';
           img.alt = 'Photo ' + (index+1);
@@ -5633,8 +5834,9 @@ quick:function(WT){
       actions.append(mark, node('strong', warning));
     } else if (count) actions.append(node('strong','✓ Displayed findings reviewed','wqa-reviewed'));
     if (busy) actions.append(button('Stop check', () => { dismissNotice(); pauseCheck(); render(); }));
-    if (failed && !busy && !manualCheck) {
-      actions.append(button('Retry', () => { dismissNotice(); closePaused = false; refreshFindings(); }));
+    if (incomplete && !failed && !busy) actions.append(button('Refresh findings', () => refreshFindings()));
+    if (problem) {
+      actions.append(button('Retry', () => { dismissNotice(); refreshFindings(); }));
       if (!pendingCount) actions.append(button('I checked the inspection manually', () => {
         dismissNotice();
         manualCheck = location.pathname;
@@ -5643,6 +5845,7 @@ quick:function(WT){
     }
     if (manualCheck) actions.append(node('span','Manual check confirmed for the next Close RO.'));
     if (actions.childElementCount) panel.prepend(actions);
+    return problem;
   }
 
   function pauseCheck() {
@@ -5686,7 +5889,7 @@ quick:function(WT){
       failedRows = groups ? [] : scan.missing;
       cancelScan();
       scanFailed = !groups;
-      closePaused = !!close && scanFailed;
+      closePaused = (!!close || closePaused) && scanFailed;
       if (groups) {
         const byId = new Map();
         for (const [copy,state] of registry) {
@@ -5720,11 +5923,8 @@ quick:function(WT){
     function poll() {
       if (path !== location.pathname || !dashboard?.isConnected) { cancelScan(); return; }
       if (Date.now() >= deadline) { finish(null); return; }
-      const doc = frame.contentDocument;
-      if (!doc || doc.readyState !== 'complete' || doc.location.pathname !== path) return;
-      const sections = inspectionSections(doc);
-      prepareInspectionLists(sections, doc);
-      if (!sections.length || reader || sections.length < inspectionSections().length) return;
+      const sections = readerSections(frame, path, requested);
+      if (!sections?.length || reader || sections.length < inspectionSections().length) return;
       if (!sections.some(section => section.matches('.service-item') || section.querySelector('.service-item,.inspection-wrapper,.inspection-note'))) return;
       const registry = new Map();
       for (const section of sections) {
@@ -5760,7 +5960,7 @@ quick:function(WT){
       if (signature === previous) finish(groups, registry);
       else previous = signature;
     }
-    scan = {frame, close, missing:[...inspectionsByControl].map(([c,s]) => rowName(c,s)), timer:setInterval(WT.guard(poll), 300),
+    scan = {frame, close, missing:[], timer:setInterval(WT.guard(poll), 300),
       watchdog:setTimeout(WT.guard(() => finish(null)), timeout)};
     document.body.append(frame);
     render();
@@ -5950,7 +6150,7 @@ quick:function(WT){
     const count = $('.wqa-count', dashboard);
     const total = visibleItems.length;
     const unread = [...inspectionsByControl.values()].some(state => state.unread && !state.readLive);
-    updateFindings(sections, unread);
+    const problem = updateFindings(sections, unread);
     const load = $('.wqa-load-findings', dashboard);
     load.hidden = listLoading || (items.length > 0 && !unread) || !expandFindingButtons().length;
     const loading = $('.wqa-loading', dashboard);
@@ -5958,7 +6158,7 @@ quick:function(WT){
       'Showing saved results · Checking for updates' : 'Loading recommendations';
     if (loading.textContent !== loadingText) loading.textContent = loadingText;
     loading.hidden = !reader && !listLoading;
-    const suffix = !reader && !scan && (scanFailed || unreadNames().length) ? ' · ' + verificationMessage() : '';
+    const suffix = problem ? ' · ' + problem : '';
     const countText = listLoading && !total ? '' : total + (total === 1 ? ' item' : ' items') + suffix;
     if (count.textContent !== countText) count.textContent = countText;
     const groups = $$('tbody', dashboard), positions = [1, 1], keep = new Set();
@@ -5989,9 +6189,9 @@ quick:function(WT){
         const service = row.insertCell(), title = node('span',e.label);
         title.title = e.label;
         service.append(title,...detailsButton(e,spec,oilFilters));
-        const interval = e.detail.match(/\(recommended\s+(?:every\s+)?([^)]*)\)/i);
-        const timing = e.detail.replace(interval?.[0] || '', '').replace(/^is\s+/i,'').trim();
-        for (const value of [interval?.[1], timing]) {
+        const {history, interval} = e.detail.match(serviceSchedule)?.groups || {};
+        const timing = e.detail.replace(serviceSchedule, history ? '(' + history + ')' : '').replace(/^is\s+/i,'').trim();
+        for (const value of [interval, timing]) {
           const cell = row.insertCell();
           cell.textContent = value || '—';
           cell.title = value || '';
@@ -6071,6 +6271,7 @@ quick:function(WT){
     const sections = inspectionSections();
     sections.forEach(prepareLines);
     if (scanPath !== location.pathname) {
+      hidePhotoPreview();
       $('.wqa-gallery')?.close();
       dismissNotice();
       cancelScan();
@@ -6104,6 +6305,7 @@ quick:function(WT){
     } else {
       stopReader();
       cancelScan();
+      hidePhotoPreview();
       $('.wqa-gallery')?.close();
       dismissNotice();
       alertButton?.remove();
@@ -6161,10 +6363,12 @@ quick:function(WT){
     .wqa-findings dt[data-color=yellow]::before{color:#604600}
     .wqa-findings dd{white-space:pre-wrap;padding:9px 12px 12px 41px;font-size:14px}
     .wqa-findings .wqa-tech-add{margin-left:auto;min-width:62px;flex-shrink:0}
-    .wqa-photos{display:flex;gap:8px;flex-wrap:wrap}
+    .wqa-photos{display:flex;gap:8px;flex-wrap:wrap;width:fit-content;max-width:100%}
     .wqa-board .wqa-photos .wqa-button{width:122px;height:88px;overflow:hidden;padding:0;border-radius:6px;background:#eef3f7}
     .wqa-photos img{display:block;width:100%;height:100%;object-fit:cover}
-    .wqa-photos button:hover{outline:2px solid #135b92}
+    .wqa-photos button:hover{outline:2px solid #135b92;cursor:zoom-in}
+    .wqa-photo-preview{position:fixed;z-index:2147483646;pointer-events:none;overflow:hidden;border-radius:8px;background:white;box-shadow:0 0 0 4px white,0 8px 32px #10243b55}
+    .wqa-photo-preview img{display:block;width:100%;height:100%;object-fit:contain}
     dialog.wqa-gallery{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:fit-content;max-width:94vw;max-height:94dvh;padding:14px;border:0;border-radius:12px;color:#17283b;background:white;font:15px/1.4 system-ui;overflow:auto}
     .wqa-gallery::backdrop{background:rgb(10 24 39 / 70%);backdrop-filter:blur(5px)}
     .wqa-gallery img:not([hidden]){display:block;margin:12px auto;max-width:88vw;max-height:72dvh;object-fit:contain}
@@ -6832,6 +7036,7 @@ follow:function(WT){
   const POSITION_KEY = 'woodys.frontdesk.buttonPosition';
   const MIN = 60000;
   const read = () => GM_getValue(KEY, { items: [], desktop: false });
+  let sharing = null;
   const stamp = time => new Date(time).toLocaleString([], {
     month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'
   });
@@ -6895,21 +7100,21 @@ follow:function(WT){
     }
     return { phones, email };
   }
-  function captureContact(link) {
+  function captureContact(link, doc = document) {
     const attached = record(link);
-    if (!attached || attached.key !== record(location.href)?.key) return null;
+    if (!attached || (doc === document && attached.key !== record(location.href)?.key)) return null;
     const customerPage = attached.kind === 'Customer';
-    const title = document.title.split('|').map(s => s.trim());
+    const title = doc.title.split('|').map(s => s.trim());
     const titleName = title.length > 1 && (customerPage || /^RO\s*#\s*\d+$/i.test(title[1])) &&
       !/shop-ware/i.test(title[0]) ? title[0] : '';
     const region = '[itemtype$="/Person"], .js-workorder-customer, .js-customer-box, [data-customer-id], [data-customer-details], .customer-info, .customer-details, .js-customer-info, .js-customer-details, .customer-contact, .js-customer-contact';
-    const visible = element => element.getClientRects().length && !element.closest('nav,footer,[role="navigation"]');
-    const candidates = [...document.querySelectorAll('a[href]')].filter(a =>
+    const visible = element => (!doc.defaultView || element.getClientRects().length) && !element.closest('nav,footer,[role="navigation"],[hidden]');
+    const candidates = [...doc.querySelectorAll('a[href]')].filter(a =>
       visible(a) && record(a.href)?.kind === 'Customer');
     const matches = candidates.filter(a => a.closest(region) || (titleName && a.textContent.trim().toLowerCase() === titleName.toLowerCase()));
     const customer = customerPage ? link : new Set(matches.map(a => record(a.href).key)).size === 1 ? matches[0].href : '';
     const anchor = matches.find(a => record(a.href)?.key === record(customer)?.key);
-    const sections = [...document.querySelectorAll(region)].filter(visible).filter(s =>
+    const sections = [...doc.querySelectorAll(region)].filter(visible).filter(s =>
       (!s.dataset.customerId || !customer || s.dataset.customerId === record(customer)?.id) &&
       !candidates.some(a => s.contains(a) && record(a.href)?.key !== record(customer)?.key));
     let section = sections.find(s => anchor && s.contains(anchor)) || (sections.length === 1 ? sections[0] : null);
@@ -6918,10 +7123,10 @@ follow:function(WT){
       if (section?.matches('main,body,html') || candidates.some(a => section?.contains(a) && record(a.href)?.key !== record(customer)?.key)) section = null;
     }
     if (!section && customerPage) {
-      const main = document.querySelector('main,[role="main"]');
+      const main = doc.querySelector('main,[role="main"]');
       if (!candidates.some(a => main?.contains(a) && record(a.href)?.key !== attached.key)) section = main;
     }
-    const profile = customerPage ? profileInfo(document) : { phones: [], email: '' };
+    const profile = customerPage ? profileInfo(doc) : { phones: [], email: '' };
     const phones = profile.phones;
     function addPhone(value, label) {
       const phone = parsePhone(value, label);
@@ -6944,7 +7149,7 @@ follow:function(WT){
     const mail = section && [...section.querySelectorAll('a[href^="mailto:" i]')].find(visible);
     const sectionId = section?.dataset.customerId;
     const nameNode = section?.querySelector('[itemprop="name"],.customer-name,.js-customer-name') ||
-      (customerPage && document.querySelector('.customer-profile-name'));
+      (customerPage && doc.querySelector('.customer-profile-name'));
     return { name: titleName || anchor?.textContent.trim() || nameNode?.textContent.trim() || '',
       url: customer || (/^\d+$/.test(sectionId) ? location.origin + '/customers/' + sectionId : ''), phones,
       email: profile.email || mail?.getAttribute('href').slice(7).split('?')[0] || '' };
@@ -6969,7 +7174,11 @@ follow:function(WT){
   // Serialize both advisor edits and reminder claims across tabs on this origin.
   const change = fn => navigator.locks.request(KEY, () => {
     const state = read();
-    if (fn(state)) (WT.active() && GM_setValue(KEY, state));
+    const before = sharing && structuredClone(state);
+    if (fn(state)) {
+      sharing?.track(state,before);
+      (WT.active() && GM_setValue(KEY, state));
+    }
   });
 
   const host = document.createElement('div');
@@ -7006,6 +7215,10 @@ follow:function(WT){
       #dock button:hover{background:#ffffff20}#dock button:focus-visible{outline-offset:-4px}
       #dock #add{border-radius:24px 0 0 24px;border-right:1px solid #ffffff80;font-size:23px;line-height:1;padding:6px 13px}
       #dock #launch{border-radius:0 24px 24px 0;padding:8px 16px}
+      #dock:has(#friends) #launch{border-radius:0;padding-right:12px}
+      #dock #friends{border-radius:0 24px 24px 0;border-left:1px solid #ffffff70;display:flex;gap:6px;align-items:center;padding:8px 14px 8px 10px}
+      #friends b{background:#fff;color:#923415;font-size:12px;border-radius:16px;padding:1px 6px}
+      @media(max-width:360px){#dock #friends span{display:none}}
       #launch::after{content:'';display:inline-block;width:7px;height:7px;margin:0 1px 3px 10px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(-45deg)}
       #launch[aria-expanded=true]::after{transform:rotate(135deg)}
       aside,#notice,#error{width:min(400px,calc(100vw - 28px));background:white;border:1px solid #acbcbe;border-radius:10px;padding:15px;box-shadow:0 5px 25px #102e3830;margin-bottom:8px}
@@ -7032,6 +7245,12 @@ follow:function(WT){
       #query input,#query select{background:white;border:1px solid #acbcbe;border-radius:6px;padding:7px}
       #query input{flex:1 1 160px;min-width:0}
       #total{margin:8px 0;color:#48616a;font-size:13px}
+      #sharing{margin:6px 0;color:#105854;font-size:13px;max-height:25vh;overflow:auto;flex-shrink:0}
+      #sharing button{padding:3px 7px;font-size:12px}
+      #sharing .attention,.syncIssue{color:#923415;font-weight:600}
+      #shareReview{max-height:19vh;overflow:auto;padding:6px 10px;background:#eff6f5;border-radius:7px}
+      #shareReview label{display:block;padding:4px 0;overflow-wrap:anywhere}
+      .claimed{color:#105854;font-weight:650;background:#e4eeed;border-radius:5px;padding:3px 7px}
       .badge{display:inline-block;border-radius:12px;background:#105854;color:#fff;font-size:12px;min-width:20px;padding:1px 5px}.badge:empty{display:none}
       #list h3{background:#e4eeed;padding:6px 10px;border-radius:6px;margin:8px 0 4px}
       #list article{border:1px solid #dae3e4;border-radius:7px;padding:9px 12px;margin-bottom:4px}
@@ -7165,6 +7384,13 @@ follow:function(WT){
           <section><h3 id="deadlineTitle">RO deadlines</h3><div id="deadlines"></div></section>
           <section class="row head"><h3 id="callbackTitle">Follow-ups</h3><button id="dashNew">New follow-up</button></section>
         </div>
+        <div id="sharing" hidden>
+          <div class="row head"><span id="shareStatus" role="status"></span><button id="syncNow">Sync now</button></div>
+          <details id="shareReview" hidden><summary></summary><div id="shareChoices"></div>
+            <button id="shareSelected" class="main">Share selected</button> <button id="keepLocal">Keep all local</button>
+          </details>
+          <div id="conflicts"></div>
+        </div>
         <div id="tools" class="row"><button id="upcoming">Upcoming <span class="badge" id="openCount"></span></button><button id="history">Completed <span class="badge" id="doneCount"></span></button><button id="all" hidden>All orders</button></div>
         <strong id="scope" hidden></strong>
         <div class="row" id="query">
@@ -7211,6 +7437,10 @@ follow:function(WT){
   const el = id => root.getElementById(id);
   const positionSelect = el('buttonPosition');
   const dock = el('dock');
+  if(typeof WT!=='undefined'&&WT.setFollowDock){
+    WT.setFollowDock(dock);
+    WT.onStop('follow',()=>WT.setFollowDock(null));
+  }
   dock.title = 'Drag to move the follow-up buttons';
   el('add').title = 'Schedule follow-up · Drag to move';
   let customPosition = null;
@@ -7598,12 +7828,12 @@ follow:function(WT){
     el('preview').textContent = Number.isFinite(time) ? 'Due ' + stamp(time) : '';
   }
   function schedule(item, due) {
-    Object.assign(item, { due, done: 0, warned: false, alerted: false, dismissedDue: null });
+    Object.assign(item, { due, done: 0, warned: false, alerted: false, dismissedDue: null, dismissedWarning: null, claim: '' });
   }
   function update(item, fn) {
     return change(state => {
       const current = state.items.find(i => i.id === item.id);
-      if (!current || current.version !== item.version) throw Error('This follow-up changed in another tab. Reopen it to use the latest details.');
+      if (!current || current.version !== item.version) throw Error('This follow-up changed in another tab or workstation. Reopen it to use the latest details.');
       fn(current);
       current.version++;
       return true;
@@ -7611,7 +7841,7 @@ follow:function(WT){
   }
   async function act(item, action) {
     await update(item, current => {
-      if (action === 'Done') current.done = Date.now();
+      if (action === 'Done') { current.done = Date.now(); current.claim = ''; }
       else schedule(current, current.due);
     });
     if (action === 'Done') {
@@ -7629,6 +7859,10 @@ follow:function(WT){
     poll();
   }
   function actions(row, item) {
+    if (sharing && item.shared?.conflict) {
+      node(row,'span','Review changes in Follow-ups').className = 'syncIssue';
+      return;
+    }
     if (item.done) {
       button(row, 'Reopen', () => act(item, 'Reopen'));
       return;
@@ -7636,6 +7870,12 @@ follow:function(WT){
     button(row, 'Done', () => act(item, 'Done')).className = 'main';
     button(row, 'Reschedule', () => edit(item));
     button(row, 'Log attempt', () => edit(item, 'attempt'));
+    if (sharing && item.shared) {
+      if (item.claim) node(row,'span','Claimed by '+item.claim).className = 'claimed';
+      button(row,item.claim?'Release':'Claim',()=>update(item,i=>{i.claim=item.claim?'':sharing.label;}));
+    } else if (sharing) {
+      button(row,'Share with shop',()=>reviewLocal([item],new Set([item.id])));
+    }
   }
   function onNotesOrder(item) {
     const order = /^\/work_orders\/(\d+)\/?$/.exec(location.pathname)?.[1];
@@ -7665,9 +7905,141 @@ follow:function(WT){
       else if (onNotesOrder(attempt)) button(details, 'Add to RO Notes', () => reviewNote(attempt));
     }
   }
+  let reviewItems=[],conflictKey='';
+  async function reviewLocal(items,selected) {
+    const ids=new Map();
+    for(const i of items) if(selected.has(i.id)) ids.set(i.id,await sharing.importId(i));
+    await change(state=>{
+      for(const item of items){
+        const current=state.items.find(i=>i.id===item.id);
+        if(!current||current.version!==item.version||current.shared||current.done)
+          throw Error('The list changed. Review the latest open callbacks.');
+        if(ids.has(item.id)){
+          if(state.items.some(i=>i.shared?.id===ids.get(item.id)))throw Error('This callback is already shared.');
+          sharing.attach(current,ids.get(item.id));
+        }else current.localOnly=true;
+        current.version++;
+      }
+      return true;
+    });
+    render();
+  }
+  el('shareSelected').onclick=WT.guard(()=>run(()=>{
+    const selected=new Set([...el('shareChoices').querySelectorAll('input:checked')].map(i=>i.value));
+    if(!selected.size)throw Error('Select the follow-ups you want to share.');
+    return reviewLocal(reviewItems,selected);
+  }));
+  el('keepLocal').onclick=WT.guard(()=>run(()=>reviewLocal(reviewItems,new Set())));
+  el('syncNow').onclick=WT.guard(()=>run(()=>sharing.sync(true)));
+  function renderSharing(state) {
+    const s=sharing.status(),queued=state.items.filter(i=>i.shared?.pending&&!i.shared.blocked).length;
+    const issues=state.items.filter(i=>i.shared?.conflict||i.shared?.blocked);
+    const ready=sharing.ready();
+    el('sharing').hidden=false;
+    el('syncNow').disabled=!ready;
+    const status=el('shareStatus');
+    el('launch').dataset.message=issues.length?' · Review':s.failures>=3?' · Offline':'';
+    status.classList.toggle('attention',!!(issues.length||s.failures||!ready));
+    status.textContent=(!ready?'Saved locally · waiting for shop sync':s.failures?'Offline · retrying automatically':
+      !s.last?'Connecting to shop…':'Shop synced · '+clockTime(s.last))+
+      (queued?' · '+queued+' pending':'')+(issues.length?' · Review changes':'');
+    const local=state.items.filter(i=>!i.shared&&!i.localOnly&&!i.done);
+    if(JSON.stringify(local)!==JSON.stringify(reviewItems)){
+      reviewItems=local;
+      const details=el('shareReview'),box=el('shareChoices');
+      details.hidden=!local.length;
+      details.querySelector('summary').textContent='Review '+local.length+' existing follow-up'+(local.length===1?'':'s')+' on this computer';
+      box.replaceChildren();
+      node(box,'p','Choose open callbacks to share with this shop. The rest stay on this computer.');
+      for(const i of local){
+        const line=node(box,'label',''),check=node(line,'input','');
+        check.type='checkbox';check.value=i.id;
+        line.append(' '+i.task+' · '+stamp(i.due)+(i.contact?.name?' · '+i.contact.name:''));
+      }
+    }
+    const next=JSON.stringify(issues);
+    if(next===conflictKey)return;
+    conflictKey=next;
+    const box=el('conflicts');
+    box.replaceChildren();
+    for(const item of issues){
+      const detail=node(box,'details','');
+      node(detail,'summary',(item.shared.blocked?'Too large to sync · ':'Review · ')+item.task);
+      if(item.shared.blocked){node(detail,'p','This callback is saved locally. Shorten it before retrying.');continue;}
+      const expired=item.shared.conflict==='expired';
+      const describe=(name,i)=>{
+        node(detail,'strong',name+' · '+(i.done?'Completed ':'Due ')+stamp(i.done||i.due));
+        node(detail,'p',i.task);contactDetails(detail,i);
+        if(i.claim)node(detail,'p','Claimed by '+i.claim);
+        showAttempts(detail,i);
+      };
+      describe('This computer',item);
+      if(expired)node(detail,'p','The shared copy expired after 90 days.');
+      else describe('Shop',sharing.unpack(item.shared.base));
+      for(const [local,title] of [[false,expired?'Discard local edit':'Use shop version'],[true,expired?'Share as new':'Keep my changes']])
+        button(detail,title,()=>change(q=>sharing.resolve(q,item,local)));
+    }
+  }
+
+  // Fetch only linked records used by the open queue and due reminders.
+  // Resolved names and phones live in this tab's memory, never the sync record.
+  const contacts=new Map(),contactRequests=new AbortController(),pendingContacts=[];
+  let readingContacts=0;
+  async function lookupRecord(url) {
+    const signal=AbortSignal.any([contactRequests.signal,AbortSignal.timeout(15000)]);
+    const path=new URL(url).pathname;
+    const response=await fetch(path,{signal,credentials:'same-origin'});
+    if(!response.ok||new URL(response.url).origin!==location.origin||new URL(response.url).pathname!==path)throw Error('Unavailable');
+    const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+    if(doc.querySelector('input[type=password]'))throw Error('Sign in');
+    const customer=record(url)?.kind==='Customer';
+    const extract=d=>{
+      const info=captureContact(url,d);
+      if(customer&&!d.querySelector('.customer-profile-basic-info,.customer-profile-name,.customer-info,[data-customer-id],a[href^="tel:"]'))return;
+      if(info?.phones.length||info?.email||(!customer&&info?.url)||info?.name)return info;
+    };
+    let info=extract(doc);
+    if(!info&&customer)info=await withPage(path,signal,d=>waitFor(()=>extract(d),signal,'Customer'));
+    if(!customer&&record(info?.url)?.kind==='Customer')return lookupRecord(info.url);
+    return info;
+  }
+  function pumpContacts(){
+    while(readingContacts<2&&pendingContacts.length&&!contactRequests.signal.aborted&&sharing.ready()){
+      const url=pendingContacts.shift();
+      readingContacts++;
+      lookupRecord(url).catch(()=>null).then(contact=>{
+        if(contactRequests.signal.aborted||!sharing.ready())return;
+        contacts.set(url,{contact,until:Date.now()+(contact?5:1)*MIN});
+        render();
+      }).finally(()=>{readingContacts--;pumpContacts();});
+    }
+  }
+  function displayItem(item,now) {
+    if(!item.shared||item.manualContact||!sharing.ready())return item;
+    const url=item.contact?.url||item.link;
+    if(!record(url))return item;
+    const visible=(!el('panel').hidden&&history===!!item.done&&(!scope||record(item.link)?.key===scope)&&
+      (!todayView||item.due<new Date(now).setHours(24,0,0,0)))||
+      (!item.done&&item.due<=now+10*MIN&&item.dismissedDue!==item.due);
+    let cached=contacts.get(url);
+    if(visible&&(!cached||cached.until<=now)){
+      const here=record(location.href)?.key===record(url)?.key&&captureContact(url);
+      if(here&&(here.phones.length||here.email)){
+        cached={contact:here,until:now+MIN};contacts.set(url,cached);
+      }else{
+        contacts.set(url,{until:Infinity,contact:cached?.contact});
+        pendingContacts.push(url);pumpContacts();
+      }
+    }
+    return cached?.contact?{...item,contact:cached.contact}:item;
+  }
   function render() {
     host.toggleAttribute('data-vendor-page', /^\/integrated_vendors(?:\/|$)/.test(location.pathname));
     const state = read(), now = Date.now();
+    if (sharing) {
+      renderSharing(state);
+      state.items=state.items.map(i=>displayItem(i,now));
+    }
     const open = state.items.filter(i => !i.done).sort((a,b) => a.due - b.due);
 
     const currentKey = record(location.href)?.key || '';
@@ -7675,7 +8047,7 @@ follow:function(WT){
     el('scope').hidden = el('all').hidden = !scope;
     if (scope) el('scope').textContent = captureLabel(location.href);
     const late = open.filter(i => i.due <= now).length;
-    el('launch').textContent = late ? 'Follow-ups · ' + late + ' overdue' : 'Follow-ups';
+    el('launch').textContent = (late ? 'Follow-ups · ' + late + ' overdue' : 'Follow-ups')+(el('launch').dataset.message||'');
     el('launch').classList.toggle('late', !!late);
     el('desktop').checked = state.desktop;
     const list = el('list');
@@ -7716,7 +8088,7 @@ follow:function(WT){
       groups.get(group).push(item);
     }
     if (todayView) el('callbackTitle').textContent = 'Follow-ups · ' + late + ' overdue';
-    const key = JSON.stringify([todayView, history, scope, currentKey, query, filter, [...groups]]);
+    const key = JSON.stringify([todayView, history, scope, currentKey, query, filter, [...groups]],(k,v)=>k==='shared'&&v?{pending:!!v.pending,conflict:v.conflict}:v);
     if (key !== fingerprint) {
       fingerprint = key;
       list.replaceChildren();
@@ -7728,6 +8100,8 @@ follow:function(WT){
         for (const item of items) {
           const card = node(list, 'article', '');
           card.dataset.item = item.id;
+          if(sharing&&!item.shared)node(card,'small','Only on this computer');
+          if(sharing&&item.shared?.pending)node(card,'small','Waiting to sync');
           contactDetails(card, item);
           node(card, 'strong', item.task);
           const time = node(card, 'p', 'Due ' + stamp(item.due));
@@ -7778,10 +8152,10 @@ follow:function(WT){
   function drawAlerts(open) {
     const now = Date.now();
     alerts = alerts.filter(a => open.some(i => i.id === a.id && i.due === a.due && i.due > now));
-    const visible = open.filter(i => i.due <= now ? i.dismissedDue !== i.due : alerts.some(a => a.id === i.id));
+    const visible = open.filter(i => i.due <= now ? i.dismissedDue !== i.due : i.dismissedWarning !== i.due && alerts.some(a => a.id === i.id));
     const box = el('notice');
     box.hidden = !visible.length;
-    const key = JSON.stringify([visible, visible.filter(i => i.due <= now).length]);
+    const key = JSON.stringify([visible, visible.filter(i => i.due <= now).length],(k,v)=>k==='shared'&&v?{conflict:v.conflict}:v);
     if (box.dataset.key === key) return;
     box.dataset.key = key;
     box.replaceChildren();
@@ -7795,7 +8169,10 @@ follow:function(WT){
       row.className = 'row';
       button(row, '✓ Dismiss', async () => {
         if (overdue) await update(item, current => { current.dismissedDue = item.due; });
-        else alerts = alerts.filter(a => a.id !== item.id);
+        else {
+          if (sharing && item.shared) await update(item,current=>{current.dismissedWarning=item.due;});
+          alerts = alerts.filter(a => a.id !== item.id);
+        }
         render();
       });
       actions(row, item);
@@ -7830,8 +8207,8 @@ follow:function(WT){
         }
       } }));
   }
-  const stage = (i, now) => i.done ? null : i.due <= now ? (i.alerted ? null : 'alerted') :
-    i.due <= now + 10 * MIN && !i.warned ? 'warned' : null;
+  const stage = (i, now) => i.done ? null : i.due <= now ? (i.alerted || i.dismissedDue === i.due ? null : 'alerted') :
+    i.due <= now + 10 * MIN && !i.warned && i.dismissedWarning !== i.due ? 'warned' : null;
   let checking = false;
   async function check() {
     render();
@@ -7841,8 +8218,8 @@ follow:function(WT){
     const matches = currentKey ? snapshot.items.filter(i => record(i.link)?.key === currentKey) : [];
     const contact = matches.length ? captureContact(location.href) : null;
     const pageLabel = matches.length ? captureLabel(location.href) : '';
-    const needsLabel = i => pageLabel && pageLabel !== recordLabel(i.link) && (!i.label || i.label === recordLabel(i.link));
-    const needsContact = i => !i.contactEdited && JSON.stringify(i.contact) !== JSON.stringify(mergeContact(i.contact, contact));
+    const needsLabel = i => !i.shared && pageLabel && pageLabel !== recordLabel(i.link) && (!i.label || i.label === recordLabel(i.link));
+    const needsContact = i => !i.shared && !i.contactEdited && JSON.stringify(i.contact) !== JSON.stringify(mergeContact(i.contact, contact));
     if (!matches.some(i => needsContact(i) || needsLabel(i)) && ((document.hidden && !snapshot.desktop) ||
         !snapshot.items.some(i => stage(i, Date.now())))) return;
     checking = true;
@@ -7869,7 +8246,7 @@ follow:function(WT){
       });
       alerts.push(...claimed.filter(i => i.stage === 'warned'));
       render();
-      if (read().desktop) for (const item of claimed) desktopNotice(item);
+      if (read().desktop) for (const item of claimed) desktopNotice(sharing?displayItem(item,Date.now()):item);
     } finally { checking = false; }
   }
   // Dashboard readers operate on the same Shop-Ware screens available to the advisor.
@@ -8710,6 +9087,7 @@ follow:function(WT){
             (current.attempts ??= []).push(attempt);
             schedule(current, due);
           } else {
+            if (editing.contactEdited) current.manualContact = !!contact && !contact.url;
             Object.assign(current, { task, link, label: link ? current.label || editing.label : '',
               contact: editing.contactEdited ? contact : current.contact || contact,
               contactEdited: !!(editing.contactEdited || current.contactEdited) });
@@ -8718,6 +9096,7 @@ follow:function(WT){
         });
         else await change(s => {
           const item = { id: crypto.randomUUID(), task, link, label: link ? editing.label : '', contact, contactEdited: !!editing.contactEdited, version: 1 };
+          item.manualContact = !!(editing.contactEdited && contact && !contact.url);
           schedule(item, due); s.items.push(item); return true;
         });
         queue(false, !editing.id && !link ? '' : editing.queueScope ?? scope); poll();
@@ -8766,8 +9145,600 @@ follow:function(WT){
   window.addEventListener('pageshow',WT.guard(scheduleMenuSync));
   scheduleMenuSync();
   document.addEventListener('visibilitychange', WT.guard(() => { if (!document.hidden) poll(); }));
+  if (typeof WT !== 'undefined' && WT.followSync) {
+    sharing=WT.followSync({KEY,read,record,render,poll,onStop:WT.onStop});
+    WT.onStop('follow',()=>{contactRequests.abort();contacts.clear();host.remove();});
+    sharing.startSync();
+  }
   setInterval(WT.guard(poll), 15000);
   poll();
+})();
+
+},
+messenger:function(WT){
+// Shared browser state contains summaries and a sealed outbox. History and room keys
+// stay in memory. Web Locks serialize both tab polling and durable outbox changes.
+function startMessenger(api,update){
+  const prefix='woody-tools.v1.messenger.',scope=prefix+api.shopId,outKey=prefix+'out.'+api.shopId;
+  const pollKey=scope+'.sync',fastKey=scope+'.fast';
+  const now=()=>Date.now(),active=()=>WT.active()&&api.ready();
+  const state=()=>GM_getValue(scope,null)||{rooms:[],users:[],presence:{},cursor:''};
+  const out=()=>GM_getValue(outKey,null)||[];
+  const find=id=>state().rooms.find(r=>r.id===id);
+  const serial=(fn)=>navigator.locks.request(scope,()=>active()?fn():undefined);
+  const encode=new TextEncoder(),decode=new TextDecoder();
+  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const cipher=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt']);
+  const local=api.localKey().then(cipher),keys=new Map();
+  const aad=(id,epoch,op,author)=>encode.encode(JSON.stringify([api.shopId,id,epoch,op,author]));
+  async function seal(key,extra,value){
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:extra},await key,encode.encode(JSON.stringify(value)));
+    return 'v1.'+btoa(String.fromCharCode(...iv,...new Uint8Array(box)));
+  }
+  async function unseal(key,extra,box){
+    const b=bytes(box.slice(3));
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:extra},await key,b.slice(12));
+    return JSON.parse(decode.decode(raw));
+  }
+  const keyId=(id,epoch)=>id+'/'+epoch;
+  let timer,stopped=false,busy=false,again=false,lastInput=0;
+  function fast(){
+    if(active()&&GM_getValue(fastKey,0)<now()+89000)(WT.active() && GM_setValue(fastKey,now()+90000));
+  }
+  function roomUpdate(room){
+    const s=state();
+    if(!s.me||!room.members.includes(s.me))return;
+    const i=s.rooms.findIndex(r=>r.id===room.id),prev=s.rooms[i];
+    if(prev&&(prev.count>room.count||prev.epoch>room.epoch||prev.read>room.read))return;
+    if(JSON.stringify(prev)===JSON.stringify(room))return;
+    if(i<0)s.rooms.push(room);else s.rooms[i]=room;
+    s.cursor='';(WT.active() && GM_setValue(scope,s));
+  }
+  function clean(s){
+    const allowed=new Set(s.rooms.map(r=>r.id));
+    for(const id of keys.keys())if(!allowed.has(id.split('/')[0]))keys.delete(id);
+    const q=out(),keep=q.filter(m=>m.me===s.me&&allowed.has(m.id));
+    if(q.length!==keep.length)(WT.active() && GM_setValue(outKey,keep));
+  }
+  async function history(id,before=0,after=0){
+    const r=await api.request({cmd:'history',id,before,after});
+    if(r.removed){wake(true);throw Error('Conversation unavailable');}
+    if(!active())throw Error('Unavailable');
+    for(const [epoch,k] of Object.entries(r.keys))keys.set(keyId(id,epoch),cipher(bytes(k)));
+    const messages=await Promise.all(r.messages.map(async m=>{
+      try{
+        const data=await unseal(keys.get(keyId(id,m.epoch)),aad(id,m.epoch,m.id,m.sender),m.box);
+        return {...m,text:typeof data.text==='string'?data.text:'',ro:/^\d+$/.test(data.ro)?data.ro:''};
+      }catch{return {...m,text:'Unable to decrypt this message.'};}
+    }));
+    return {messages,room:r.room};
+  }
+  const pendingText=m=>unseal(local,aad(m.id,0,m.op,m.me),m.draft);
+  async function enqueue(id,text,ro){
+    const me=state().me,room=find(id),op=crypto.randomUUID();
+    if(!me||!room||!active())throw Error('Unavailable');
+    const draft=await seal(local,aad(id,0,op,me),{text,ro});
+    await navigator.locks.request(outKey,()=>{
+      if(!active()||me!==state().me||!find(id))throw Error('Unavailable');
+      (WT.active() && GM_setValue(outKey,[...out(),{id,me,op,epoch:room.epoch,draft}]));
+    });
+    fast();wake(true);
+  }
+  async function changeOut(op,patch){
+    return navigator.locks.request(outKey,()=>{
+      if(!active())return;
+      const q=out(),i=q.findIndex(m=>m.op===op);
+      if(i<0)return;
+      if(patch)Object.assign(q[i],patch);else q.splice(i,1);
+      (WT.active() && GM_setValue(outKey,q));
+      return true;
+    });
+  }
+  async function sendOne(m){
+    const room=find(m.id);
+    if(!room||m.me!==state().me){await changeOut(m.op,null);return;}
+    if(!m.box){
+      if(room.epoch!==m.epoch){await changeOut(m.op,{review:true});return;}
+      const k=keyId(m.id,m.epoch);
+      if(!keys.has(k)){
+        const page=await history(m.id,0,room.count);
+        if(page.room.epoch!==m.epoch){await changeOut(m.op,{review:true});return;}
+      }
+      m.box=await seal(keys.get(k),aad(m.id,m.epoch,m.op,m.me),await pendingText(m));
+      m.base=room.count;
+      if(!await changeOut(m.op,{box:m.box,base:m.base}))return;
+    }
+    const {id,epoch,op,base,box}=m;
+    const r=await api.request({cmd:'send',id,epoch,op,base,box});
+    if(r.removed){await changeOut(op,null);return;}
+    roomUpdate(r.room);
+    if(r.ack===op)await changeOut(op,null);
+    else if(r.conflict)await changeOut(op,r.room.epoch===epoch?{base:r.room.count}:{review:true});
+    else throw Error('Send failed');
+  }
+  function lockUI(command){
+    return serial(async()=>{
+      const r=await api.request(command);
+      if(r.removed||r.conflict){wake(true);throw Error('Conversation changed. Reopen and try again.');}
+      roomUpdate(r.room);return r.room;
+    });
+  }
+  function nextDelay(){
+    if(document.hidden)return 60000;
+    return now()<GM_getValue(fastKey,0)?3000:10000;
+  }
+  async function poll(force=false){
+    if(busy){again=again||force;return;}
+    if(!active()||stopped)return;
+    busy=true;
+    try{
+      await serial(async()=>{
+        const s=state(),p=GM_getValue(pollKey,{}),t=now();
+        const pending=out().find(m=>!m.review);
+        if(!force&&p.retry>t)return;
+        if(!pending&&t-(p.last||0)<(force?1250:nextDelay())-30)return;
+        try{
+          if(pending){
+            await sendOne(pending);
+            if(!active())return;
+            (WT.active() && GM_setValue(pollKey,{last:p.last||0}));
+            again=out().some(m=>!m.review);
+            return;
+          }
+          const r=await api.request({cmd:'sync',cursor:s.cursor,
+            active:document.hasFocus()&&!document.hidden&&t-lastInput<120000});
+          if(!active())return;
+          if(!r.rooms&&r.cursor!==s.cursor)throw Error('Invalid cursor');
+          if(r.rooms){
+            const old=new Map(s.rooms.map(x=>[x.id,x.count]));
+            if(s.me&&r.rooms.some(x=>x.count>(old.get(x.id)||0)&&x.count>x.read))fast();
+            s.rooms=r.rooms;s.users=r.users;s.me=r.me;s.cursor=r.cursor;
+            await navigator.locks.request(outKey,()=>{if(active())clean(s);});
+          }
+          const changed=!!r.rooms||JSON.stringify(s.presence)!==JSON.stringify(r.presence);
+          s.presence=r.presence;
+          if(changed)(WT.active() && GM_setValue(scope,s));
+          (WT.active() && GM_setValue(pollKey,{last:t}));
+        }catch{
+          if(!active())return;
+          const failures=(p.failures||0)+1;
+          (WT.active() && GM_setValue(pollKey,{last:t,failures,retry:now()+Math.min(120000,3000*2**Math.min(6,failures-1))}));
+        }
+      });
+    }finally{
+      busy=false;
+      if(again){again=false;wake(true);}
+      else schedule();
+    }
+  }
+  function schedule(){
+    if(stopped||!active())return;
+    clearTimeout(timer);
+    const p=GM_getValue(pollKey,{});
+    const delay=p.retry?p.retry-now():(p.last||0)+nextDelay()-now();
+    timer=setTimeout(WT.guard(()=>poll()),Math.max(140,delay));
+  }
+  function wake(force=false){
+    if(stopped||!active())return;
+    clearTimeout(timer);timer=setTimeout(WT.guard(()=>poll(force)),35);
+  }
+  const listeners=[scope,outKey,pollKey,fastKey].map(k=>GM_addValueChangeListener(k,WT.guard((_k,a,b,remote)=>{
+    if(!active()||stopped)return;
+    if(k===scope&&remote&&b){
+      const allowed=new Set(b.rooms.map(r=>r.id));
+      for(const id of keys.keys())if(!allowed.has(id.split('/')[0]))keys.delete(id);
+    }
+    if(k===scope||k===outKey||k===pollKey&&!!a?.failures!==!!b?.failures)update();
+    if(k===outKey&&remote&&b?.some(m=>!m.review)&&!a?.some(m=>!m.review))wake(true);
+    if(k===fastKey||k===pollKey)schedule();
+  })));
+  const opened=now();
+  function resume(event){
+    if(document.hidden){schedule();return;}
+    update();
+    // Loading a second page should reuse the poll that just ran in its sibling.
+    wake(event.type==='online'||event.persisted||now()-opened>1000);
+  }
+  function input(){lastInput=now();}
+  const events=[[window,'focus',resume],[window,'online',resume],[window,'pageshow',resume],[document,'visibilitychange',resume],
+    ...['keydown','pointerdown','wheel','pointermove'].map(type=>[document,type,input])];
+  for(const [target,type,fn] of events)target.addEventListener(type,WT.guard(fn),{passive:true,capture:true});
+  WT.onStop('messenger',()=>{
+    stopped=true;clearTimeout(timer);keys.clear();
+    for(const l of listeners)GM_removeValueChangeListener(l);
+    for(const [target,type,fn] of events)target.removeEventListener(type,WT.guard(fn),true);
+  });
+  wake();
+  return {state,find,history,enqueue,out,pendingText,fast,wake,discard:op=>changeOut(op,null),
+    offline:()=>!!GM_getValue(pollKey,{}).failures,
+    direct:peer=>lockUI({cmd:'direct',peer}),group:fields=>lockUI({cmd:'group',...fields}),
+    read:(id,through)=>lockUI({cmd:'read',id,through})};
+}
+
+
+
+(()=>{
+  const api=WT.messenger;
+  if(!api?.ready())return;
+  const host=document.createElement('div');
+  host.id='woodys-messenger';
+  document.documentElement.append(host);
+  const root=host.attachShadow({mode:'closed'});
+  function el(parent,tag,cls='',label=''){
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(label)n.textContent=label;
+    parent.append(n);return n;
+  }
+  function button(parent,text,title,fn,cls=''){
+    const b=el(parent,'button',cls,text);
+    b.type='button';b.title=title;b.setAttribute('aria-label',title);
+    b.onclick=WT.guard(fn);return b;
+  }
+  el(root,'style','',":host{all:initial;font:14px/1.4 system-ui,sans-serif;color:#172e36;color-scheme:light;position:fixed;inset:0;z-index:2147483647;pointer-events:none}\n*{box-sizing:border-box} [hidden],:host([hidden]),.error:empty,.status:empty{display:none!important}\n.anchor,.chat,.panel{position:fixed;pointer-events:auto}\nbutton,input,textarea{color:inherit;font:inherit}\nbutton{cursor:pointer;border:none;background:none;border-radius:7px;padding:6px 10px}\nbutton:disabled{cursor:default;opacity:.55}\nbutton:hover{background:#eaf3f2} :focus-visible{outline:2px solid #2283bc;outline-offset:-2px}\n.anchor{right:16px;bottom:min(72px,10vh);z-index:11000}\n.friends{display:flex;align-items:center;gap:6px;border-radius:22px;padding:10px 15px;color:white;background:#105854;font-weight:650}\n.friends:hover,.primary:hover,.send:hover{background:#0c4541}\n.panel,.chat{display:flex;flex-direction:column;width:min(332px,100vw - 16px);box-shadow:0 8px 32px #092f3940,0 1px 4px #092f3926;background:white;border:1px solid #bacdcc;border-radius:14px;overflow:hidden}\n.panel{z-index:12000;width:min(306px,100vw - 16px)}\nheader{flex:none;display:flex;align-items:center;gap:3px;background:#105854;color:white;padding:7px 8px 7px 15px}\nheader strong{font-weight:650;font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\nheader button{padding:2px 4px;width:30px;height:30px;font-size:20px;line-height:1}\nheader button:hover{background:#ffffff21}\nheader :focus-visible{outline-color:white}\n.info,.hint,.error,.empty,.status{color:#52696f;font-size:12px;padding:10px 14px 0;margin:0}\n.error,.status{color:#953810;padding:8px 14px}\n.status{background:#fff3db}\n.search{display:block;border:1px solid #c2d2d4;border-radius:9px;padding:8px 10px;margin:9px 12px;min-width:0;background:#f6f9f9}\n.list,.log,.choices,.editor{overflow:auto;overscroll-behavior:contain;min-height:0}\n.list{max-height:380px;padding:0 6px 6px}\n.entry{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:8px}\n.avatar{position:relative;display:grid;place-items:center;flex:none;background:#e2f0ed;color:#105854;font-weight:700;font-size:15px;width:36px;height:36px;border-radius:50%}\n.avatar i{position:absolute;right:-2px;bottom:-1px;width:13px;height:13px;background:#899c9f;border-radius:50%;border:2px solid white}\n.avatar .active{background:#16a361}.avatar .away{background:#efaa2e}\n.col{display:flex;flex:1;min-width:0;flex-direction:column}\n.col strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}\nsmall{font-size:12px;color:#5a7075}\n.badge,.friends b{color:white;background:#b74323;border-radius:15px;padding:2px 7px;font-size:12px}\nheader .badge,.friends b{color:#922e15;background:white}\nh3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#597177;margin:12px 8px 4px}\n.new{border-top:1px solid #dce7e8;border-radius:0;color:#105854;padding:12px;font-weight:650}\n.actions{display:flex;gap:6px;align-items:center;justify-content:flex-end}\n.editor{padding:14px}.editor .search{margin:8px 0;width:100%}.hint{padding:0}\n.choices{max-height:230px;margin:10px 0}.choices label{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}\n.primary,.send{color:white;background:#105854;font-weight:600}\n.chat{height:min(432px,74vh)}.chat header{cursor:grab;user-select:none;touch-action:none}\n.chat header:active{cursor:grabbing}\n.chat.mini{height:auto;width:min(234px,100vw - 16px)}.mini>:not(header){display:none}\n.log{flex:1;display:block;padding:12px;background:#f9fbfb;overflow-anchor:none}\n.earlier{display:block;font-size:12px;color:#105854;margin:auto;text-decoration:underline}\n.empty{text-align:center;padding:16px 0}\narticle{margin:0 0 12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}\narticle.mine{align-items:flex-end}\narticle small{font-size:11px;margin:0 4px}\n.bubble{padding:8px 12px;border-radius:14px 14px 14px 3px;background:#e5eeee;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}\n.mine .bubble{background:#105854;color:white;border-radius:14px 14px 3px 14px}\n.bubble a{display:block;color:inherit;font-weight:650;padding:2px 0}\n.compose{padding:8px 10px;border-top:1px solid #dce7e8}\ntextarea{resize:none;flex:1;min-width:0;border:1px solid #c3d2d2;border-radius:16px;padding:8px 12px;line-height:20px}\n.send{border-radius:50%;width:36px;height:36px;flex:none}\n.attach{color:#105854;font-size:12px;padding:4px 6px;margin-bottom:6px}\n.attach.selected{background:#e2f0ed;font-weight:650}\n");
+  const anchor=el(root,'div','anchor');
+  const toggle=button(anchor,'','Friends',()=>showList(panel.hidden),'friends');
+  toggle.id='friends';
+  toggle.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2c0-7 14-7 14 0v2M15 5a3.5 3.5 0 0 1 0 7m2 2q5 0 5 6"/></svg><span>Friends</span>';
+  const total=el(toggle,'b');
+  const panel=el(root,'aside','panel');
+  panel.hidden=true;panel.setAttribute('aria-label','Friends');
+  const head=el(panel,'header');
+  el(head,'strong','','Friends');
+  button(head,'×','Close friends',()=>showList(false));
+  const info=el(panel,'div','info');
+  const search=el(panel,'input','search');
+  search.placeholder='Search people and groups';search.type='search';search.setAttribute('aria-label',search.placeholder);
+  const list=el(panel,'div','list');
+  const addGroup=button(panel,'＋  New group','New group',()=>editGroup(),'new');
+  const editor=el(panel,'form','editor');editor.hidden=true;
+  const error=el(panel,'div','error');error.setAttribute('role','alert');
+  const windows=new Map(),storage='woody-tools.v1.chat-layout.'+api.shopId;
+  let z=2,renderQueued=false,watch,lastList='',lastState=null;
+  const sync=startMessenger(api,queueUpdate);
+  const getName=(s,id)=>s.users.find(u=>u.id===id)?.label||'Former coworker';
+  const other=(s,r)=>r.members.find(id=>id!==s.me);
+  const title=(s,r)=>r.name||getName(s,other(s,r));
+  const clamp=(x,end)=>Math.max(8,Math.min(x,end-8));
+  const unread=r=>Math.max(0,r.count-r.read);
+  function queueUpdate(){
+    if(renderQueued)return;
+    renderQueued=true;queueMicrotask(WT.guard(()=>{renderQueued=false;update();}));
+  }
+  function layout(){
+    const dock=api.dock(),attached=dock&&dock.isConnected&&dock.getBoundingClientRect().height;
+    const parent=attached?dock:anchor;
+    if(toggle.parentElement!==parent)parent.append(toggle);
+    const box=toggle.getBoundingClientRect();
+    const up=box.top>innerHeight-box.bottom;
+    const space=up?box.top:innerHeight-box.bottom;
+    panel.style.left=clamp(box.right-panel.offsetWidth,innerWidth-panel.offsetWidth)+'px';
+    panel.style.maxHeight=Math.max(130,space-16)+'px';
+    panel.style.top=up?'auto':(box.bottom+7)+'px';
+    panel.style.bottom=up?(innerHeight-box.top+7)+'px':'auto';
+    let edge=innerWidth-10;
+    const rect=parent.getBoundingClientRect();
+    const bottom=Math.min(72,innerHeight*.1);
+    if(rect.right>innerWidth/2&&rect.bottom>innerHeight-bottom-405)edge=rect.left-10;
+    if(!panel.hidden&&box.right>innerWidth/2)edge=Math.min(edge,panel.offsetLeft-10);
+    for(const w of windows.values()){
+      const width=w.card.offsetWidth;
+      if(edge<width+8)edge=innerWidth-10;
+      const x=clamp(w.x??edge-width,innerWidth-width);
+      const over=x<rect.right&&x+width>rect.left&&rect.bottom>innerHeight-bottom-405;
+      const gap=over&&rect.top>innerHeight/2?Math.max(bottom,innerHeight-rect.top+8):bottom;
+      w.card.style.left=x+'px';w.card.style.bottom=gap+'px';
+      w.card.style.maxHeight=Math.max(110,innerHeight-gap-8)+'px';
+      edge=x-10;
+    }
+  }
+  const resize=WT.track(new ResizeObserver(WT.guard(layout)));
+  api.watchDock(()=>{
+    resize.disconnect();watch?.disconnect();
+    const d=api.dock();
+    if(d){
+      resize.observe(d);
+      watch=WT.track(new MutationObserver(WT.guard(layout)));
+      watch.observe(d.getRootNode().host,{attributes:true,attributeFilter:['style','data-position','data-today']});
+    }
+    layout();
+  });
+  window.addEventListener('resize',WT.guard(layout));
+  function showList(show){
+    panel.hidden=!show;
+    toggle.setAttribute('aria-expanded',String(show));
+    editor.hidden=true;search.hidden=list.hidden=addGroup.hidden=false;
+    error.textContent='';search.value='';lastList='';
+    if(show){renderList(sync.state());layout();search.focus();sync.wake(true);}
+  }
+  function renderList(s){
+    if(panel.hidden)return;
+    info.textContent=sync.offline()?'Offline · Retrying automatically':s.me?'Signed in as '+getName(s,s.me):'Connecting…';
+    addGroup.disabled=!s.me||s.users.length<2;
+    if(!editor.hidden)return;
+    const q=search.value.trim().toLowerCase();
+    const fingerprint=JSON.stringify([q,s.users,s.presence,s.rooms]);
+    if(fingerprint===lastList)return;
+    lastList=fingerprint;
+    const scroll=list.scrollTop;
+    list.replaceChildren();
+    function row(label,r,peer){
+      if(!label.toLowerCase().includes(q))return;
+      const b=button(list,'',label,async()=>{
+        error.textContent='';b.disabled=true;
+        try{
+          const room=r||await sync.direct(peer);
+          if(!room)return;
+          showList(false);openChat(room,true);
+        }catch{error.textContent='Could not start chat. Check your connection.';}
+        finally{b.disabled=false;}
+      },'entry');
+      const av=el(b,'span','avatar',peer?label[0].toUpperCase():r.id==='all'?'W':'#');
+      const col=el(b,'div','col');
+      el(col,'strong','',label);
+      if(peer){
+        const presence=sync.offline()?'unknown':s.presence[peer]||'inactive';
+        el(av,'i',presence);
+        el(col,'small','',({active:'Active now',away:'Away',inactive:'Inactive',unknown:'Status unavailable'})[presence]);
+      }else el(col,'small','',r.members.length+' members');
+      if(r&&unread(r))el(b,'b','badge',String(unread(r)));
+    }
+    const all=s.rooms.find(r=>r.id==='all');
+    if(all)row('All Shop',all);
+    const groups=s.rooms.filter(r=>r.id.startsWith('g:')).sort((a,b)=>b.last-a.last);
+    for(const r of groups)row(r.name,r);
+    const people=s.users.filter(u=>u.id!==s.me).map(u=>({...u,room:s.rooms.find(r=>r.id.startsWith('d:')&&r.members.includes(u.id))}));
+    if(people.some(u=>u.label.toLowerCase().includes(q)))el(list,'h3','','Coworkers');
+    for(const u of people.sort((a,b)=>(b.room?.last||0)-(a.room?.last||0)||a.label.localeCompare(b.label)))row(u.label,u.room,u.id);
+    if(!list.childElementCount&&s.me)el(list,'p','empty','No matching conversations');
+    list.scrollTop=scroll;
+  }
+  search.oninput=WT.guard(()=>renderList(sync.state()));
+  function editGroup(r){
+    const s=sync.state();
+    showList(true);search.hidden=list.hidden=addGroup.hidden=true;editor.hidden=false;editor.replaceChildren();
+    el(editor,'strong','',r?'Edit group':'New group');
+    const name=el(editor,'input','search');
+    name.placeholder='Group name';name.setAttribute('aria-label','Group name');name.required=true;name.maxLength=48;name.value=r?.name||'';
+    el(editor,'p','hint','You’re included. New members see only future messages.');
+    const fields=el(editor,'div','choices');
+    for(const u of s.users.filter(u=>u.id!==s.me)){
+      const l=el(fields,'label'),box=el(l,'input');
+      box.type='checkbox';box.value=u.id;box.checked=!!r?.members.includes(u.id);l.append(u.label);
+    }
+    const actions=el(editor,'div','actions');
+    button(actions,'Cancel','Cancel',()=>showList(true));
+    const submit=el(actions,'button','primary',r?'Save changes':'Create group');
+    const op=crypto.randomUUID();
+    editor.onsubmit=WT.guard(async e=>{
+      e.preventDefault();
+      const members=[s.me,...Array.from(fields.querySelectorAll(':checked'),c=>c.value)];
+      if(!name.value.trim()||members.length<2){error.textContent='Enter a name and select at least one coworker.';return;}
+      submit.disabled=true;error.textContent='';
+      try{
+        const room=await sync.group({id:r?.id,epoch:r?.epoch,op,members,name:name.value.trim()});
+        if(room){showList(false);openChat(room,true);}
+      }catch{error.textContent='Could not save. Check your connection and reopen the group.';}
+      finally{submit.disabled=false;}
+    });
+    name.focus();layout();
+  }
+  function saveLayout(w){
+    const prefs=GM_getValue(storage,{});
+    prefs[w.id]={x:w.x??null,min:w.min};(WT.active() && GM_setValue(storage,prefs));
+  }
+  function drag(w,bar){
+    let start=null;
+    bar.onpointerdown=WT.guard(e=>{
+      if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+      start={id:e.pointerId,left:w.card.offsetLeft,x:e.clientX};
+      bar.setPointerCapture(e.pointerId);
+    });
+    bar.onpointermove=WT.guard(e=>{
+      if(start?.id!==e.pointerId||Math.abs(e.clientX-start.x)<4&&!start.dragging)return;
+      start.dragging=true;w.x=clamp(start.left+e.clientX-start.x,innerWidth-w.card.offsetWidth);layout();
+    });
+    bar.onpointerup=WT.guard(e=>{
+      if(start?.id!==e.pointerId)return;
+      if(start.dragging)saveLayout(w);else if(w.min)minimize(w,false);
+      start=null;
+    });
+    bar.onlostpointercapture=WT.guard(()=>{start=null;});
+    bar.onkeydown=WT.guard(e=>{
+      if(e.target!==bar||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();w.x=w.card.offsetLeft+(e.key==='ArrowLeft'?-32:32);layout();saveLayout(w);
+    });
+  }
+  function minimize(w,min){
+    w.min=min;w.card.classList.toggle('mini',min);
+    w.fold.textContent=min?'□':'−';
+    w.fold.setAttribute('aria-label',min?'Restore chat':'Minimize chat');
+    w.fold.title=min?'Restore chat':'Minimize chat';
+    saveLayout(w);layout();
+    if(!min){w.input.focus();refresh(w);mark(w);}
+  }
+  function close(w){
+    w.card.remove();windows.delete(w.id);layout();
+  }
+  function bottom(w){return w.log.scrollHeight-w.log.scrollTop-w.log.clientHeight<30;}
+  function mark(w){
+    const r=sync.find(w.id);
+    if(!r||w.min||!w.card.isConnected||!document.hasFocus()||document.hidden||w.reading||
+      !bottom(w)||!unread(r)||w.latest!==r.count||!w.card.matches(':focus-within'))return;
+    w.reading=true;
+    sync.read(w.id,w.latest).catch(()=>{}).finally(()=>{w.reading=false;});
+  }
+  function paint(w,prepend=false){
+    const s=sync.state(),delta=w.log.scrollHeight-w.log.scrollTop,stick=bottom(w);
+    w.log.replaceChildren();
+    const first=w.items[0]?.seq;
+    if(first>sync.find(w.id)?.from)button(w.log,'Load earlier messages','Load earlier messages',()=>refresh(w,true),'earlier');
+    if(!w.items.length&&!w.pending.length)el(w.log,'p','empty','Start the conversation');
+    const seen=new Set(w.items.map(m=>m.id));
+    for(const m of [...w.items,...w.pending.filter(m=>!seen.has(m.id))]){
+      const mine=m.sender===s.me;
+      const article=el(w.log,'article',mine?'mine':'');
+      const stamp=m.pending?m.review?'Membership changed':'Sending…':new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+      el(article,'small','',(mine?'You':m.label)+' · '+stamp);
+      const body=el(article,'div','bubble',m.text);
+      if(m.ro){
+        const a=el(body,'a','','Open repair order ↗');a.href=location.origin+'/work_orders/'+m.ro;a.target='_blank';a.rel='noopener noreferrer';
+      }
+      if(m.review){
+        button(article,'Review draft','Review draft',async()=>{
+          if(w.input.value||w.ro){w.status.textContent='Finish your current draft first.';return;}
+          w.input.value=m.text;w.ro=m.ro;attachment(w);await sync.discard(m.id);w.input.focus();
+        },'earlier');
+      }
+    }
+    if(prepend)w.log.scrollTop=w.log.scrollHeight-delta;
+    else if(stick||w.stick){w.log.scrollTop=w.log.scrollHeight;w.stick=false;}
+    mark(w);
+  }
+  async function pending(w){
+    const drafts=sync.out().filter(m=>m.id===w.id);
+    const sig=JSON.stringify(drafts.map(m=>[m.op,!!m.review]));
+    if(w.sig===sig)return;
+    w.sig=sig;
+    const messages=await Promise.all(drafts.map(async m=>({
+      ...await sync.pendingText(m),sender:m.me,id:m.op,review:m.review,pending:true
+    })));
+    if(w.sig===sig&&w.card.isConnected){w.pending=messages;paint(w);}
+  }
+  async function refresh(w,older=false){
+    const r=sync.find(w.id);
+    if(!r||w.min||w.loading||!w.card.isConnected)return;
+    if(!older&&w.latest===r.count&&w.epoch===r.epoch&&!w.failed)return;
+    w.loading=true;w.status.textContent=w.latest==null?'Loading…':'';
+    try{
+      const before=older?w.items[0]?.seq:0;
+      const page=await sync.history(w.id,before,older?0:w.latest||0);
+      if(!w.card.isConnected||!api.ready())return;
+      if(older)w.items=[...page.messages,...w.items];
+      else{
+        if(page.messages[0]?.seq>w.latest+1||page.room.from>w.items[0]?.seq)w.items=[];
+        w.items.push(...page.messages);
+        w.latest=page.room.count;w.epoch=page.room.epoch;
+      }
+      w.failed=false;w.status.textContent='';paint(w,older);
+    }catch{
+      w.failed=true;w.status.textContent='Can’t load chat. Click to retry.';
+    }finally{
+      w.loading=false;
+      if(!w.failed&&sync.find(w.id)?.count>w.latest)queueMicrotask(WT.guard(()=>refresh(w)));
+    }
+  }
+  function attachment(w){
+    w.attach.textContent=w.ro?'Remove RO ×':'＋ Attach current RO';
+    w.attach.hidden=!w.ro&&!/^\/work_orders\/\d+\/?$/.test(location.pathname);
+    w.attach.setAttribute('aria-label',w.ro?'Remove RO':'Attach current RO');
+    w.attach.classList.toggle('selected',!!w.ro);
+  }
+  function openChat(r,manual){
+    let w=windows.get(r.id);
+    if(w){
+      if(manual){minimize(w,false);w.card.style.zIndex=++z;}
+      return;
+    }
+    const prefs=GM_getValue(storage,{})[r.id]||{};
+    const card=el(root,'section','chat');
+    w={id:r.id,card,min:!manual&&!!prefs.min,x:prefs.x,items:[],pending:[],sig:'[]',ro:'',stick:true};
+    windows.set(r.id,w);
+    card.style.zIndex=++z;card.classList.toggle('mini',w.min);
+    const bar=el(card,'header');bar.tabIndex=0;bar.title='Drag horizontally or use the arrow keys';
+    w.title=el(bar,'strong');
+    w.badge=el(bar,'b','badge');
+    w.edit=button(bar,'⋯','Edit group',()=>editGroup(sync.find(w.id)));
+    w.fold=button(bar,w.min?'□':'−',w.min?'Restore chat':'Minimize chat',()=>minimize(w,!w.min));
+    button(bar,'×','Close chat',()=>close(w));
+    drag(w,bar);
+    w.log=el(card,'div','log');w.log.setAttribute('role','log');
+    w.status=button(card,'','Retry loading',()=>refresh(w),'status');
+    const compose=el(card,'form','compose');
+    w.attach=button(compose,'','Attach current RO',()=>{
+      w.ro=w.ro?'':/^\/work_orders\/(\d+)\/?$/.exec(location.pathname)?.[1]||'';
+      attachment(w);w.input.focus();
+    },'attach');
+    attachment(w);
+    const line=el(compose,'div','actions');
+    w.input=el(line,'textarea');w.input.rows=1;w.input.maxLength=2000;
+    w.input.placeholder='Write a message…';w.input.setAttribute('aria-label','Message');
+    const send=el(line,'button','send','➤');send.setAttribute('aria-label','Send message');
+    compose.onsubmit=WT.guard(async e=>{
+      e.preventDefault();
+      const text=w.input.value.trim(),ro=w.ro;
+      if(send.disabled||!text&&!ro)return;
+      send.disabled=true;w.input.value='';w.input.style.height='';w.ro='';attachment(w);w.stick=true;
+      try{await sync.enqueue(w.id,text,ro);w.input.focus();}
+      catch{w.input.value=text;w.ro=ro;attachment(w);w.status.textContent='Could not queue. Please retry.';}
+      finally{send.disabled=false;}
+    });
+    w.input.onkeydown=WT.guard(e=>{
+      if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){
+        e.preventDefault();(WT.active() && compose.requestSubmit());
+      }
+      e.stopPropagation();
+    });
+    w.input.oninput=WT.guard(()=>{
+      w.input.style.height='auto';w.input.style.height=Math.min(w.input.scrollHeight+2,94)+'px';
+      sync.fast();mark(w);
+    });
+    w.log.onscroll=WT.guard(()=>{
+      if(w.log.scrollTop<=1&&w.items[0]?.seq>sync.find(w.id)?.from&&!w.failed)refresh(w,true);
+      mark(w);
+    });
+    card.onpointerdown=WT.guard(()=>{card.style.zIndex=++z;});
+    card.addEventListener('focusin',WT.guard(()=>queueMicrotask(WT.guard(()=>mark(w)))));
+    renderChat(w,r,sync.state());layout();
+    if(manual){w.input.focus();sync.fast();sync.wake();}
+  }
+  function renderChat(w,r,s){
+    w.title.textContent=title(s,r);w.card.setAttribute('aria-label',w.title.textContent);
+    w.edit.hidden=r.owner!==s.me;
+    w.badge.hidden=!unread(r);w.badge.textContent=String(unread(r));
+    attachment(w);
+    pending(w).catch(()=>{w.status.textContent='Draft unavailable.';});
+    refresh(w);
+    mark(w);
+  }
+  function update(){
+    if(!api.ready()){host.hidden=true;toggle.hidden=true;return;}
+    const s=sync.state();
+    const count=s.rooms.reduce((sum,r)=>sum+unread(r),0);
+    total.hidden=!count;total.textContent=String(count);
+    toggle.setAttribute('aria-label',count?'Friends, '+count+' unread':'Friends');
+    toggle.title=sync.offline()?'Friends · Offline, retrying':'Friends';
+    renderList(s);
+    for(const w of windows.values()){
+      const room=s.rooms.find(r=>r.id===w.id);
+      if(!room||lastState?.me!==s.me&&lastState?.me)close(w);
+      else renderChat(w,room,s);
+    }
+    // Only the foreground tab claims incoming windows. Keep unread counts until
+    // the recipient actually focuses a conversation at its latest message.
+    if(s.me&&document.hasFocus()&&!document.hidden){
+      const ticket=storage+'.announced',announced=GM_getValue(ticket,{});
+      let changed=false;
+      for(const r of s.rooms){
+        if(!unread(r)||r.count<=(announced[r.id]||0))continue;
+        announced[r.id]=r.count;changed=true;
+        if(r.sender!==s.me)openChat(r,false);
+      }
+      if(changed)(WT.active() && GM_setValue(ticket,announced));
+    }
+    lastState=s;layout();
+  }
+  root.addEventListener('keydown',WT.guard(e=>{
+    if(e.key==='Escape'&&!panel.hidden)showList(false);
+    e.stopPropagation();
+  }));
+  GM_registerMenuCommand('Open Woody’s Messenger',WT.guard(()=>showList(true)));
+  WT.onStop('messenger',()=>{
+    window.removeEventListener('resize',WT.guard(layout));
+    resize.disconnect();watch?.disconnect();toggle.remove();host.remove();windows.clear();
+  });
+  update();
 })();
 
 },
@@ -9407,7 +10378,7 @@ fluids:function(WT){
       // both are absent so Fluid Specs can also run as a standalone userscript.
       if (result) {
         for (const note of all('.service-item .inspection-note .note-text')) {
-          if (note.isContentEditable || $('textarea,input,[contenteditable="true"]', note)) continue;
+          if (note.hasAttribute('data-woodys-quick-lines') || note.isContentEditable || $('textarea,input,[contenteditable="true"]', note)) continue;
           for (const node of Array.from(note.childNodes)) {
             if (node.nodeType !== Node.TEXT_NODE) continue;
             const parts = node.textContent.split(/(\r\n|\r|\n)/);
@@ -11751,6 +12722,285 @@ function importLegacy(values){
   return values[queue]?.items.length||0;
 }
 
+// Manager only. The standalone script keeps its original browser-local queue.
+// The GM record and its unsent edits are committed together under the tab lock.
+function makeFollowSync({KEY,read,record,render,poll,onStop}){
+  const {shopId,label,token}=initial;
+  const current=()=>get('station',null);
+  const allowed=()=>enabled('follow')&&shopPage&&currentShopId()===shopId&&
+    current()?.token===token&&current()?.shopId===shopId&&current()?.approved;
+  const ready=()=>allowed()&&current().follow;
+  const paths={'Customer':'customers','Repair order':'work_orders','Estimate':'estimates'};
+  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const guid=s=>typeof s==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(s);
+  const ref=url=>{
+    const r=record(url);
+    return r?{kind:r.kind,id:r.id}:null;
+  };
+  const link=r=>r&&Object.hasOwn(paths,r.kind)&&/^\d+$/.test(r.id)?location.origin+'/'+paths[r.kind]+'/'+r.id:'';
+  // Explicit allowlist. A page title, arbitrary URL, automatic contact
+  // enrichment, search result or local notification preference must never travel.
+  function pack(item){
+    const target=ref(item.link),customer=ref(item.contact?.url);
+    const customerId=customer?.kind==='Customer'?customer.id:target?.kind==='Customer'?target.id:null;
+    const c=item.contact;
+    const manual=!customerId&&c&&(!target||item.manualContact)?{
+      name:c.name||'',email:c.email||'',phones:(c.phones||[]).map(p=>({
+        display:p.display,dial:p.dial,label:p.label||'',preferred:!!p.preferred
+      }))
+    }:null;
+    return {task:item.task,target,customerId,manual,due:item.due,done:item.done||0,
+      claim:item.claim||'',dismissedDue:item.dismissedDue||null,dismissedWarning:item.dismissedWarning||null,
+      attempts:(item.attempts||[]).map(a=>({id:a.id,at:a.at,task:a.task||item.task,target:ref(a.link),
+        outcome:a.outcome,note:a.note||'',next:a.next,posted:!!a.posted}))};
+  }
+  function unpack(data){
+    const {target,customerId,manual,attempts,...fields}=data;
+    const url=link({kind:'Customer',id:customerId});
+    if(typeof data.task!=='string'||!Number.isFinite(data.due)||!Number.isFinite(data.done)||
+      (target&&!link(target))||(customerId&&!url)||(manual&&(url||!Array.isArray(manual.phones)))||!Array.isArray(attempts))
+      throw Error('Invalid callback');
+    return {...fields,link:link(target),label:'',contact:url?{url,phones:[]}:manual,
+      contactEdited:!!(url||manual),manualContact:!!manual,
+      attempts:attempts.map(({target,...a})=>({...a,link:link(target)}))};
+  }
+  function resetLocal(item,data){
+    const same=item.due===data.due&&!!item.done===!!data.done;
+    Object.assign(item,unpack(data));
+    if(!same){item.warned=false;item.alerted=false;}
+  }
+  function queueEdit(item){
+    const meta=item.shared;
+    const data=pack(item);
+    resetLocal(item,data);
+    meta.pending=crypto.randomUUID();
+    delete meta.blocked;
+  }
+  function attach(item,id=item.id){
+    item.shared={id,rev:0,base:null};
+    queueEdit(item);
+  }
+  async function importId(item){
+    if(guid(item.id))return item.id;
+    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([shopId,item.id,item.task,item.due])));
+    return hex(new Uint8Array(hash)).slice(0,32).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');
+  }
+  function track(state,before){
+    if(!allowed()||(state.sync&&state.sync.shopId!==shopId))throw Error('Return to the registered shop first.');
+    const old=new Map(before.items.map(i=>[i.id,i]));
+    let send=false;
+    for(const item of state.items){
+      const previous=old.get(item.id);
+      if(!previous&&!item.shared)attach(item);
+      else if(item.shared&&previous?.shared&&!equal(pack(previous),pack(item))){
+        if(previous.shared.conflict&&item.shared.conflict)throw Error('Review the two versions before editing this callback.');
+        if(!previous.shared.conflict)queueEdit(item);
+      }
+      if(item.shared?.pending&&item.shared.pending!==previous?.shared?.pending)send=true;
+    }
+    if(send)defer();
+  }
+
+  // Three-way merge. Independent edits commute, attempts are identified by
+  // UUID, and two competing dispositions for the same call need a decision.
+  function merge(base,mine,theirs){
+    if(!base){
+      const attempts=new Map(theirs.attempts.map(a=>[a.id,a]));
+      for(const a of mine.attempts)if(!attempts.has(a.id)||a.posted)attempts.set(a.id,a);
+      return {data:{...mine,attempts:[...attempts.values()].sort((a,b)=>a.at-b.at)},conflict:!equal(mine,theirs)};
+    }
+    const data={...theirs};
+    let conflict=false;
+    for(const fields of [['task'],['target','customerId','manual'],['due','done']]){
+      const group=o=>fields.map(k=>o[k]);
+      if(equal(group(base),group(mine)))continue;
+      if(!equal(group(base),group(theirs))&&!equal(group(mine),group(theirs)))conflict=true;
+      for(const k of fields)data[k]=mine[k];
+    }
+    const moved=data.due!==base.due||data.done!==base.done;
+    if(moved){
+      const source=mine.due===data.due&&mine.done===data.done?mine:theirs;
+      for(const k of ['claim','dismissedDue','dismissedWarning'])data[k]=source[k];
+    }else{
+      // First acknowledged claim wins. Dismissals apply to one stage only.
+      if(theirs.claim===base.claim)data.claim=mine.claim;
+      data.dismissedDue=theirs.dismissedDue||mine.dismissedDue;
+      data.dismissedWarning=theirs.dismissedWarning||mine.dismissedWarning;
+    }
+    const attempts=new Map(theirs.attempts.map(a=>[a.id,a]));
+    for(const a of mine.attempts){
+      const remote=attempts.get(a.id);
+      if(!remote||a.posted)attempts.set(a.id,a);
+    }
+    data.attempts=[...attempts.values()].sort((a,b)=>a.at-b.at);
+    return {data,conflict};
+  }
+  function integrate(state,row,sent){
+    const item=state.items.find(i=>i.shared?.id===row.id||(!i.shared&&i.id===row.id));
+    if(!item){
+      if(!row.expired)state.items.push({id:row.id,version:1,...unpack(row.data),
+        shared:{id:row.id,rev:row.rev,base:row.data}});
+      return;
+    }
+    const meta=item.shared;
+    if(meta&&row.rev<=meta.rev)return;
+    if(row.expired){
+      if(!meta)return;
+      if(meta.pending||meta.conflict){
+        meta.conflict='expired';meta.rev=row.rev;meta.base=null;delete meta.pending;
+      }else state.items.splice(state.items.indexOf(item),1);
+      return;
+    }
+    const mine=pack(item);
+    const ack=sent&&sent.op===row.op&&sent.id===row.id;
+    const result=(!meta||meta.pending||meta.conflict)?
+      merge(ack?sent.data:meta?.base,mine,row.data):{data:row.data};
+    item.shared={id:row.id,rev:row.rev,base:row.data};
+    if((result.conflict||meta?.conflict)&&!equal(mine,row.data))item.shared.conflict='changed';
+    else if(!equal(result.data,row.data))item.shared.pending=crypto.randomUUID();
+    if(!equal(mine,result.data))item.version++;
+    resetLocal(item,result.data);
+  }
+  function resolve(state,item,local){
+    const i=state.items.find(i=>i.id===item.id);
+    if(!i?.shared?.conflict||i.version!==item.version||i.shared.rev!==item.shared.rev)throw Error('Review the latest change.');
+    if(!i.shared.base){
+      if(local){i.id=crypto.randomUUID();attach(i);}
+      else state.items.splice(state.items.indexOf(i),1);
+    }else{
+      delete i.shared.conflict;
+      if(local)queueEdit(i);
+      else{
+        const merged=merge(i.shared.base,pack(i),i.shared.base).data;
+        const data={...i.shared.base,attempts:merged.attempts};
+        resetLocal(i,data);
+        if(!equal(data,i.shared.base))queueEdit(i);
+        else delete i.shared.pending;
+      }
+    }
+    i.version++;
+    defer();
+    return true;
+  }
+
+  const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+  let cipher=null,stopped=false,timer;
+  const encoder=new TextEncoder();
+  const params=(id,iv)=>({name:'AES-GCM',iv,additionalData:encoder.encode('woodys-follow-v1/'+shopId+'/'+id)});
+  async function encrypt(id,data){
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const bytes=new Uint8Array(await crypto.subtle.encrypt(params(id,iv),cipher,encoder.encode(JSON.stringify(data))));
+    let raw=String.fromCharCode(...iv);
+    for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    return 'v1.'+btoa(raw);
+  }
+  async function decrypt(row){
+    if(!row.box?.startsWith('v1.'))throw Error('Unknown format');
+    const bytes=Uint8Array.from(atob(row.box.slice(3)),c=>c.charCodeAt(0));
+    const plain=await crypto.subtle.decrypt(params(row.id,bytes.slice(0,12)),cipher,bytes.slice(12));
+    const data=JSON.parse(new TextDecoder().decode(plain));
+    if(!!data.done!==row.done||!equal(pack(unpack(data)),data))throw Error('Invalid payload');
+    return data;
+  }
+
+  const status=()=>get('followStatus',{}),waiting=i=>i.shared?.pending&&!i.shared.conflict&&!i.shared.blocked;
+  const active=()=>!stopped&&ready();
+  function defer(){clearTimeout(timer);timer=setTimeout(()=>sync(true),80);}
+  async function exchange(){
+    const snapshot=read();
+    if(snapshot.sync&&snapshot.sync.shopId!==shopId)throw Error('Location mismatch');
+    const request={action:'follow',version,channel,shopId,token,since:snapshot.sync?.since||0};
+    let sent;
+    const pending=snapshot.items.find(waiting);
+    if(!cipher)request.seed=hex(crypto.getRandomValues(new Uint8Array(32)));
+    else if(pending){
+      const {id,rev:base,pending:op}=pending.shared;
+      sent={id,op,data:pack(pending)};
+      const box=await encrypt(id,sent.data);
+      if(box.length>400000){
+        await navigator.locks.request(KEY,()=>{
+          if(!active())return;
+          const q=read(),item=q.items.find(i=>i.shared?.pending===op);
+          if(item){item.shared.blocked=true;GM_setValue(KEY,q);}
+        });
+        return true;
+      }
+      request.write={id,base,op,done:!!pending.done,box};
+    }
+    if(!active())return false;
+    const result=await jsonRequest(registrationURL,request);
+    if(!active())return false;
+    if(result.revoked){revokeStation(initial);return false;}
+    if(!result.ok||result.shopId!==shopId||!Array.isArray(result.changed)||
+      !Number.isSafeInteger(result.revision)||result.revision<request.since||
+      (sent&&!result.changed.some(r=>r.id===sent.id&&(r.op===sent.op||result.conflict))))throw Error('Sync unavailable');
+    if(request.seed){
+      if(!/^[a-f0-9]{64}$/.test(result.secret))throw Error('Key unavailable');
+      cipher=await crypto.subtle.importKey('raw',Uint8Array.from(result.secret.match(/../g),b=>parseInt(b,16)),
+        'AES-GCM',false,['encrypt','decrypt']);
+    }
+    for(const r of result.changed){
+      if(!guid(r.id)||!Number.isSafeInteger(r.rev)||r.rev>result.revision||r.rev<1)throw Error('Invalid revision');
+      if(!r.expired)r.data=await decrypt(r);
+    }
+    return navigator.locks.request(KEY,()=>{
+      if(!active())return false;
+      const state=read();
+      if((state.sync?.since||0)!==request.since)return true;
+      if(!state.sync||result.changed.length){
+        for(const row of result.changed)integrate(state,row,sent);
+        state.sync={since:result.revision,shopId};
+        GM_setValue(KEY,state);
+      }
+      save('followStatus',{last:Date.now(),failures:0});
+      render();
+      if(result.changed.length)poll();
+      return state.items.some(waiting);
+    });
+  }
+  async function sync(force=false){
+    if(!active())return;
+    try{
+      await lock('follow-sync',async()=>{
+        if(!active())return;
+        const s=status();
+        if(!force&&(Date.now()<(s.retry||0)||(!read().items.some(waiting)&&Date.now()-(s.last||0)<44500)))return;
+        let more=true;
+        for(let n=0;n<8&&more&&active();n++)more=await exchange();
+        if(more&&active())defer();
+      });
+    }catch{
+      if(!active())return;
+      const s=status(),failures=(s.failures||0)+1;
+      save('followStatus',{last:s.last,failures,retry:Date.now()+Math.min(120000,5000*2**Math.min(failures-1,5))});
+      render();
+    }
+  }
+  const resume=()=>{if(!document.hidden&&Date.now()-(status().last||0)>2000)sync(true);};
+  const online=()=>sync(true);
+  function startSync(){
+    const interval=setInterval(()=>sync(),5000);
+    const listeners=[['followStatus',()=>{if(active())render();}],['station',()=>{if(active())defer();}]]
+      .map(([name,fn])=>GM_addValueChangeListener(key(name),fn));
+    const queueListener=GM_addValueChangeListener(KEY,(_k,_a,q,remote)=>{
+      if(remote&&active()&&q?.items?.some(waiting))defer();
+    });
+    window.addEventListener('online',online);
+    window.addEventListener('focus',resume);
+    document.addEventListener('visibilitychange',resume);
+    onStop('follow',()=>{
+      stopped=true;cipher=null;clearInterval(interval);clearTimeout(timer);
+      for(const id of [...listeners,queueListener])GM_removeValueChangeListener(id);
+      window.removeEventListener('online',online);window.removeEventListener('focus',resume);
+      document.removeEventListener('visibilitychange',resume);
+    });
+    // A new tab can immediately use the local queue from a sibling tab.
+    // A pending write will acquire a key for this tab on its first exchange.
+    sync();
+  }
+  return {track,attach,importId,resolve,unpack,ready,status,sync,startSync,label};
+}
+
 function node(tag,parent,text,cls){
   const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;
 }
@@ -11818,7 +13068,7 @@ function stateOf(f){
   if(!station?.approved)return station?.token?'Awaiting approval':'Not registered';
   if(!activeStation())return dirty?'Pending reload':'Different shop';
   if(policy.disabled.includes(f.id))return 'Paused by admin';
-  if(requiresShop(f.id))return 'Needs shop settings';
+  if(requiresShop(f.id))return f.id==='messenger'?'Needs Messenger setup and check-in':'Needs shop settings';
   if(f.parent&&!wanted(f.parent))return 'Requires '+names.get(f.parent).label;
   if(errors.has(f.id))return 'Startup or runtime error';
   if(!wanted(f.id))return 'Off';
@@ -11984,10 +13234,17 @@ const matches=f=>f.matches?.some(m=>{
 let prefs=get('prefs',{}),policy=get('policy',{revision:0,disabled:[]}),station=get('station',null);
 let initial=station;
 let shop=null;
+let followDock=null;
+function setFollowDock(dock){
+  followDock=dock;
+  onDockChange?.();
+}
+let onDockChange=null;
 const onSite=()=>location.hostname==='dashboard.bgprod.com'||(validId(initial?.shopId)&&initial.shopId===currentShopId());
 const activeStation=()=>!!(initial?.approved&&station?.approved&&initial.token===station.token&&initial.shopId===station.shopId&&onSite());
 const started=get('started',false);
-const requiresShop=id=>(id==='today'&&!shop?.hours)||(id==='hazard'&&!shop?.price);
+const requiresShop=id=>(id==='today'&&!shop?.hours)||(id==='hazard'&&!shop?.price)||
+  (id==='messenger'&&(!station?.messenger||station.endpoint!==registrationURL));
 const locked=id=>!activeStation()||policy.disabled.includes(id)||requiresShop(id);
 const wanted=id=>!locked(id)&&prefs[id]!==false&&(!names.get(id)?.parent||wanted(names.get(id).parent));
 const stopped=new Set(),running=new Map(),errors=new Set(),cleanup=new Map();
@@ -12016,7 +13273,23 @@ function start(f){
   };
   function track(o){onStop(id,()=>o.disconnect?o.disconnect():o.close());return o;}
   running.set(id,true);
-  try{modules[id]({page,shop,profileKey,mapping,canEdit,active,enabled,onStop,guard,track});}
+  try{modules[id]({page,shop,profileKey,mapping,canEdit,active,enabled,onStop,guard,track,
+    setFollowDock:id==='follow'?setFollowDock:null,
+    messenger:id==='messenger'&&initial.endpoint===registrationURL?{
+      ready:()=>activeStation()&&station.messenger,shopId:initial.shopId,
+      watchDock(fn){onDockChange=fn;onStop(id,()=>{onDockChange=null;});fn();},
+      dock:()=>followDock,
+      localKey:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode('messenger:v1:'+initial.token)),
+      async request(payload){
+        if(!active()||!activeStation()||!station.messenger)throw Error('Unavailable');
+        const res=await jsonRequest(registrationURL,{...payload,action:'messenger',token:initial.token,shopId:initial.shopId,channel,version});
+        if(!active()||!activeStation()||!station.messenger)throw Error('Unavailable');
+        if(res.revoked)revokeStation(initial);
+        if(!res.ok||res.shopId!==initial.shopId)throw Error('Unavailable');
+        return res;
+      }
+    }:null,
+    followSync:id==='follow'&&initial.endpoint===registrationURL?makeFollowSync:null});}
   catch{errors.add(id);stopped.add(id);console.warn('Woody’s Tools could not start '+f.label);}
 }
 function jsonRequest(url,body){
@@ -12058,8 +13331,8 @@ function storeRegistration(device,result){
   if(result.approved&&(!p||!Number.isSafeInteger(p.rev)||!p.jobs||!p.fluids||!Array.isArray(result.rights)||
     (p.goals&&!goalNames.every(k=>Number.isFinite(p.goals[k])&&p.goals[k]>0))||
     (p.rates&&!(p.rates.price>=p.rates.cost&&p.rates.cost>0&&p.rates.price<=100))))throw Error('Invalid shop settings.');
-  const next={token:device.token,endpoint:device.endpoint,label:result.label,shopId:result.shopId,
-    approved:result.approved,rights:result.approved?result.rights:[],shop:p?{...p.goals,...p.rates}:null,
+  const next={token:device.token,endpoint:device.endpoint,label:result.label,shopId:result.shopId,messenger:result.approved&&result.messenger===true,
+    approved:result.approved,follow:result.approved&&result.follow===true,rights:result.approved?result.rights:[],shop:p?{...p.goals,...p.rates}:null,
     rev:p?.rev||0,revisions:p?.revisions||{},jobs:p?.jobs||{},fluids:p?.fluids||{}};
   const prev=get('station',null);
   if(next.approved&&!get('registeredShop',null))save('registeredShop',next.shopId);
@@ -12071,7 +13344,8 @@ function storeRegistration(device,result){
       dirty=true;notice='Shop settings received. Save your work and reload Shop-Ware.';
     }else if(!next.approved)notice='Registered. Waiting for your administrator to approve this workstation.';
     if(dialog?.open&&section==='Settings')render();
-    if(!next.approved)stopChanged();
+    if(!next.approved||prev?.messenger&&!next.messenger)stopChanged();
+    if(!prev?.messenger&&next.messenger)startMessengerAfterCheck();
   }
   save('reported',Date.now());save('reportFailed',false);
 }
@@ -12086,13 +13360,26 @@ async function report(force=false){
       const result=await jsonRequest(registrationURL,{action:'check',token:device.token,version,channel});
       if(get('station',null)?.token!==device.token)return;
       if(result.revoked){
-        save('station',null);station=null;save('started',false);dirty=true;stopChanged();
+        revokeStation(device);
         notice='Access revoked. Register again to request approval.';if(dialog?.open)render();return;
       }
       storeRegistration(device,result);
       if(force)notice=station.approved?(dirty?'Approved. Save your work and reload Shop-Ware.':'Checked in successfully.'):'Waiting for administrator approval.';
     }catch{save('reportFailed',true);if(force)notice='Check-in failed. Try again in a moment.';}
     finally{showStatus();}
+  });
+}
+function revokeStation(device){
+  if(get('station',null)?.token!==device.token)return;
+  GM_setValue(key('messenger.'+device.shopId),null);
+  GM_setValue(key('messenger.out.'+device.shopId),null);
+  save('station',null);station=null;save('started',false);dirty=true;stopChanged();
+  navigator.locks.request('woodys.frontdesk.v1',()=>{
+    const q=GM_getValue('woodys.frontdesk.v1',null);
+    if(!q?.sync||get('station',null)?.approved)return;
+    q.items=q.items.filter(i=>!i.shared||i.shared.pending||i.shared.conflict);
+    delete q.sync;
+    GM_setValue('woodys.frontdesk.v1',q);
   });
 }
 async function enroll(name){
@@ -12169,10 +13456,22 @@ async function shareSettings(areas,values){
   storeRegistration(device,result);
   notice='Published for Shop '+id+'. Reload after saving your work.';
 }
+function startMessengerAfterCheck(){
+  // First check-in on an upgraded installation. Do not restart a stopped feature.
+  if(!started||!activeStation()||running.has('messenger')||!wanted('messenger'))return;
+  stopped.delete('messenger');
+  start(names.get('messenger'));
+}
 function receive(name,fn){GM_addValueChangeListener(key(name),(_k,_a,b,remote)=>{if(remote)fn(b);});}
 receive('policy',p=>{if(p&&p.revision>=policy.revision){policy=p;stopChanged();}});
 receive('prefs',p=>{prefs=p;dirty=true;stopChanged();});
-receive('station',s=>{station=s;dirty=true;if(!s?.approved)stopChanged();if(dialog?.open&&section==='Settings'&&!busy)render();showStatus();});
+receive('station',s=>{
+  const prev=station;station=s;
+  if(!s?.approved||!prev?.approved||prev.rev!==s.rev||prev.token!==s.token||JSON.stringify(prev.rights)!==JSON.stringify(s.rights))dirty=true;
+  if(!s?.approved||!s.messenger||!activeStation())stopChanged();
+  if(!prev?.messenger&&s?.messenger)startMessengerAfterCheck();
+  if(dialog?.open&&section==='Settings'&&!busy)render();showStatus();
+});
 receive('started',()=>{dirty=true;showStatus();});
 if(activeStation())for(const f of features)if(f.early)start(f);
 function activate(){
