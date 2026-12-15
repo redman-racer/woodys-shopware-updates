@@ -4,8 +4,13 @@ const read=p=>fs.readFileSync(p,'utf8');
 const write=(p,data)=>fs.writeFileSync(p,typeof data==='string'?data:JSON.stringify(data,null,2)+'\n');
 const load=p=>JSON.parse(read(p));
 const pattern=/^\d+\.\d+\.\d+$/;
-function next(version){
- if(!pattern.test(version))throw Error('Invalid current version');
+function compare(a,b){
+ if(!pattern.test(a)||!pattern.test(b))throw Error('Invalid current version');
+ return a.localeCompare(b,'en',{numeric:true});
+}
+// New builds and rollbacks must not reuse a number already tested on either channel.
+function next(stable,development=stable){
+ const version=compare(stable,development)>=0?stable:development;
  const [major,minor,patch]=version.split('.');return major+'.'+minor+'.'+(+patch+1);
 }
 function convert(text,from,to,oldVersion,version){
@@ -32,13 +37,16 @@ function release(op,target,note){
  }
  if(!['promote','rollback'].includes(op)||!pattern.test(target)||!note?.trim()||note.length>500||/[\r\n<>]/.test(note))
   throw Error('Specify the exact version and a short public change note.');
- const stable=load('releases/stable.json'),version=next(stable.version);
- let js;
+ const stable=load('releases/stable.json'),development=load('releases/development.json');
+ let js,version;
  if(op==='promote'){
-  if(load('releases/development.json').version!==target)throw Error('Development version changed. Review it first.');
+  if(development.version!==target)throw Error('Development version changed. Review it first.');
+  if(compare(target,stable.version)<=0)throw Error('Development must be newer than stable. Stage a new build first.');
+  version=target;
   js=read('releases/development.user.js');
  }else{
   if(!stable.history.some(h=>h.version===target)||target===stable.version)throw Error('Choose a previous stable release');
+  version=next(stable.version,development.version);
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:8*1024*1024});
   const commits=git('log','--format=%H','--','releases/stable.json').trim().split('\n');
   for(const sha of commits){

@@ -1,5 +1,9 @@
 # Stable updates
 
+## 1.0.6 · 2026-12-15
+
+Approved releases now keep their development version number. Stable 1.0.6 has the same features as stable 1.0.2 and development 1.0.5. Existing workstations keep their settings and registration.
+
 ## 1.0.2 · 2026-12-15
 
 Tech Findings is back to full-width, color-coded rows in the original inspection order. All photo thumbnails are visible. Detect Auto reminders stay out of tech review.

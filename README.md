@@ -13,6 +13,12 @@
 
 After setup, use **Features** to personalize this computer. Check **Updates** and **What’s new** for published versions. Do not edit the installed script directly. To apply an update early, select **Check for userscript updates** in Tampermonkey, then reload Shop-Ware.
 
+## Version numbers and registration
+
+Starting with 1.0.6, an approved release keeps its development version number. Stable computers can skip intermediate test versions. For example, stable 1.0.2 updates directly to 1.0.6. Keep using the same stable installer.
+
+Updates preserve your workstation registration. If **Settings** shows **Register this computer**, complete step 5 on the Open Jobs page. Your administrator can then see the computer in the Workstations sheet and approve it.
+
 ## Location settings
 
 Approved computers receive settings for their shop. Use **Settings → Check in now**, then reload after saving your work to get changes early. Your administrator can grant several people editing permissions independently for canned jobs, fluid mappings, goals and Road Hazard rates. Editors save Quick Add changes locally and use **Settings → Publish shop settings** to publish selected groups to that shop. Check in and reload before editing to start with the latest version.
