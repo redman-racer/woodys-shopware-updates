@@ -1,7 +1,12 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.1",
+      "note": "Register by name without a pairing code. Administrators can approve workstations and let multiple editors share canned jobs, fluid mappings, goals and Road Hazard rates at their location.",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.0.0",
       "note": "All 13 existing tools in one installation. Includes per-feature settings, local reminder migration, update status, emergency pauses and optional workstation pairing.",

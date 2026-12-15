@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.0
+// @version      1.0.1
 // @description  Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/stable.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/stable.user.js
@@ -32,7 +32,7 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"stable","version":"1.0.0","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const BUILD={"channel":"stable","version":"1.0.1","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
 const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.19.0","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
@@ -3536,7 +3536,7 @@ quick:function(WT){
   const keyOf = s => clean(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const visible = el => !!el && !!el.getClientRects().length;
   const shop = $('a[href^="/shops/"]')?.getAttribute('href') || location.host;
-  const storeKey = 'woodys.quick-add.v1.' + shop;
+  const storeKey = WT.profileKey('woodys.quick-add.v1.' + shop);
   const attemptKey = () => storeKey + '.unverified.' + location.pathname;
   const statusRE = /^(.*?)\s+is\s+(not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?!\s+(?:in|soon|at)\b))\b/i;
   const defaults = ['Wheel Alignment', 'Fuel Induction Service', 'Brake Fluid Service',
@@ -3545,7 +3545,7 @@ quick:function(WT){
     'Engine Air Filter Replacement', 'Spark Plugs Replacement', 'Synthetic Oil Change',
     'Drive Belt Replacement', 'Coolant Hoses Replacement',
     'Front Shocks / Struts Replacement', 'Rear Shocks / Struts Replacement'];
-  let mappings = read(localStorage, storeKey);
+  let mappings = WT.mapping('jobs',storeKey);
   let operation = null, settings = null, queued = false;
   const watchedRoots = new WeakSet();
 
@@ -3558,7 +3558,7 @@ quick:function(WT){
     }
   }
 
-  function saveMapping(key, value) {
+  function saveMapping(key, value) { if(!WT.canEdit('jobs'))throw Error('Canned job editing requires permission for this shop.');
     const next = { ...mappings };
     if (value) next[key] = value;
     else delete next[key];
@@ -4739,7 +4739,7 @@ quick:function(WT){
     }
   }
 
-  const fluidKey = storeKey + '.bg-fluids';
+  const fluidKey = WT.profileKey('woodys.quick-add.v1.' + shop,'fluids') + '.bg-fluids';
   // US liquid measures, in milliliters.
   const ml = {qt:946.352946, gal:3785.411784, pt:473.176473, 'fl oz':29.5735295625, L:1000, mL:1};
   const unitNames = {qt:'qt', quart:'qt', gal:'gal', gallon:'gal', pt:'pt', pint:'pt',
@@ -4790,7 +4790,7 @@ quick:function(WT){
   }
 
   function fluidMappings() {
-    const saved = read(localStorage, fluidKey);
+    const saved = WT.mapping('fluids',fluidKey);
     for (const name of Object.keys(saved)) {
       if (name !== pg02 && productName(name) === pg02) {
         saved[pg02] ??= saved[name];
@@ -4868,7 +4868,7 @@ quick:function(WT){
     return String(item?.id ?? item?.part_id ?? item?.inventory_id ?? item?.part?.id ?? '');
   }
 
-  function fluidSettings(entries, draft) {
+  function fluidSettings(entries, draft) { if(!WT.canEdit('fluids'))return node('p','Fluid mapping changes require an editor at this shop.');
     const panel = node('details');
     panel.append(node('summary', 'BG fluids'));
     const names = new Set([...Object.keys(fluidMappings()), pg02]);
@@ -4947,12 +4947,12 @@ quick:function(WT){
       if (!chosen || !(Number(size.value) > 0) || !Number.isFinite(Number(size.value))) {
         status.textContent = 'Select an inventory item and enter a positive selling-unit volume.'; return;
       }
-      const next = fluidMappings();
+      if(!WT.canEdit('fluids'))return; const next = fluidMappings();
       next[product.value] = {...chosen, size:Number(size.value), unit:unit.value};
       localStorage.setItem(fluidKey, JSON.stringify(next)); load();
       draft?.apply();
     }), button('Clear mapping', () => {
-      const next = fluidMappings(); delete next[product.value];
+      if(!WT.canEdit('fluids'))return; const next = fluidMappings(); delete next[product.value];
       localStorage.setItem(fluidKey, JSON.stringify(next)); load();
     }), status);
     product.onchange = WT.guard(load); load();
@@ -5121,7 +5121,7 @@ quick:function(WT){
       h,
       node(
         'p',
-        'Choose a job beside any recommendation. The Shop-Ware Canned Jobs picker shows current jobs, search, and vehicle filters. Assignments are saved in this browser for this shop.'
+        'Editors can save changes here, then publish them in Woody’s Tools → Settings. Editing permissions apply to this location.'
       )
     );
 
@@ -5158,10 +5158,10 @@ quick:function(WT){
         () => openJobSearch(entry, 'choose')
       );
 
-      pick.disabled = !(entry.trigger || entry.source);
+      pick.disabled = !WT.canEdit('jobs') || !(entry.trigger || entry.source);
       row.append(info, pick);
 
-      if (job) {
+      if (job && WT.canEdit('jobs')) {
         row.append(button('Clear', () => {
           try {
             saveMapping(key, null);
@@ -6206,7 +6206,7 @@ quick:function(WT){
       schedule();
     }
     if (event.key === storeKey) {
-      mappings = read(localStorage, storeKey);
+      mappings = WT.mapping('jobs',storeKey);
       schedule();
     }
   }));
@@ -8295,7 +8295,7 @@ follow:function(WT){
     else if (!due.length) node(box,'p','No ROs due today.');
   }
   const goalFields = Object.entries({hours:'Daily labor hours',align:'Daily alignments',pm:'Daily BG services',sales:'Weekly sales ($)',aro:'Average RO ($)',margin:'Parts margin (%)',discount:'Discount limit (%)'}).map(([key,label])=>[key,label,WT.shop?.[key]]);
-  const goalsKey = () => 'woodys.shop.goals.' + (document.querySelector('a[href^="/shops/"]')?.pathname || location.hostname);
+  const goalsKey = () => WT.profileKey('woodys.shop.goals.' + (document.querySelector('a[href^="/shops/"]')?.pathname || location.hostname));
   function shopGoals() {
     let saved;
     try { saved = JSON.parse(localStorage.getItem(goalsKey())); } catch {}
@@ -8317,13 +8317,14 @@ follow:function(WT){
   el('goalSettings').addEventListener('toggle',WT.guard(() => {
     if (el('goalSettings').open) { fillGoalForm(); el('goalMessage').textContent = ''; }
   }));
-  el('goalForm').addEventListener('submit',WT.guard(event => {
+  el('goalSettings').hidden=!WT.canEdit('goals');
+  el('goalForm').addEventListener('submit',WT.guard(event => { if(!WT.canEdit('goals')){event.preventDefault();return;}
     event.preventDefault();
     const values = Object.fromEntries(goalFields.map(([key]) => [key,el('goalForm').elements[key].valueAsNumber]));
     try { localStorage.setItem(goalsKey(),JSON.stringify(values)); }
     catch { el('goalMessage').textContent = 'Could not save goals in this browser.'; return; }
     redrawPipeline?.();
-    el('goalMessage').textContent = 'Goals saved for this shop in this browser.';
+    el('goalMessage').textContent = 'Saved locally. Use Woody’s Tools → Settings to publish these goals.';
   }));
 
   function drawGoals(finance,days,now,orders,expected,pipeline) {
@@ -10123,7 +10124,7 @@ workflow:function(WT){
     const meter = labor.querySelector('progress');
     const laborStatus = labor.querySelector('span');
     const laborRefresh = labor.querySelector('button');
-    const goalsKey = () => 'woodys.shop.goals.' + (document.querySelector('a[href^="/shops/"]')?.pathname || location.hostname);
+    const goalsKey = () => WT.profileKey('woodys.shop.goals.' + (document.querySelector('a[href^="/shops/"]')?.pathname || location.hostname));
     const fmtHours = new Intl.NumberFormat(undefined,{maximumFractionDigits:2});
     const dateKey = date => [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
     let laborDate = '', laborRequest, laborResult, lastRead = 0, laborEngine, laborTimer;
@@ -11719,7 +11720,7 @@ function mount(){
   }
   content=node('main',dialog);
   alertBox=node('footer',dialog);alertBox.setAttribute('role','status');
-  const open=(page)=>{section=page||(!get('started',false)?'Settings':'Features');notice='';render();if(!dialog.open)dialog.showModal();};
+  const open=(page)=>{section=page||(!station?.approved||dirty?'Settings':'Features');notice='';render();if(!dialog.open)dialog.showModal();};
   GM_registerMenuCommand('Open Woody’s Tools',()=>open());
   const launcher=button(shadow,'Woody’s Tools',()=>open(),'launch');
   function attach(){
@@ -11738,15 +11739,15 @@ function mount(){
   let frame=0;
   new MutationObserver(()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;attach();});}).observe(document.body,{childList:true,subtree:true});
   attach();showStatus();
-  if(!started)open('Settings');
+  if(!started||!station?.approved)open('Settings');
 }
 function showStatus(){
   if(!status)return;
   const latest=get('release',{}).version;
-  status.textContent=(!get('started',false)?'Setup required':dirty?'Save your work and reload to apply changes':checking?'Checking for updates…':
+  status.textContent=(!station?.token?'Register this computer':station.approved===false?'Pending approval':station.approved===undefined?'Updating registration':!onSite()&&!dirty?'Check your Shop-Ware location':dirty?'Save your work and reload to apply changes':checking?'Checking for updates…':
     get('checkFailed',false)?'Update check unavailable':newer(latest,version)?'Version '+latest+' available':
     latest===version?'Up to date':latest?'Checking published version':'Waiting for the first update check')+
-    '   ·   '+(station?.label||'Unpaired')+(policy.disabled.length?'   ·   '+policy.disabled.length+' paused by admin':'');
+    '   ·   '+(station?.label||'Not registered')+(policy.disabled.length?'   ·   '+policy.disabled.length+' paused by admin':'');
   alertBox.textContent=notice||'Preferences are stored in this browser profile.';
   if(nav)for(const b of nav.children)b.setAttribute('aria-pressed',String(section===b.textContent));
   if(content)for(const box of content.querySelectorAll('input[data-id]')){
@@ -11756,8 +11757,10 @@ function showStatus(){
   }
 }
 function stateOf(f){
+  if(!station?.approved)return station?.token?'Awaiting approval':'Not registered';
+  if(!activeStation())return dirty?'Pending reload':'Different shop';
   if(policy.disabled.includes(f.id))return 'Paused by admin';
-  if(requiresShop(f.id)&&!shop)return 'Needs shop settings';
+  if(requiresShop(f.id))return 'Needs shop settings';
   if(f.parent&&!wanted(f.parent))return 'Requires '+names.get(f.parent).label;
   if(errors.has(f.id))return 'Startup or runtime error';
   if(!wanted(f.id))return 'Off';
@@ -11781,27 +11784,63 @@ function upload(label,accept,fn){
     finally{busy=false;showStatus();}
   };
 }
-function settings(){
-  if(!get('started',false)){
-    node('h3',content,'Set up this computer');
-    node('p',content,'Save your work, export the old scripts with script storage, then disable the old entries. Import that backup below before enabling the tools. A new computer can skip the import.');
-    button(content,'Enable tools on this profile',()=>{
-      if(!confirm('Have you disabled the old scripts and transferred any existing follow-ups?'))return;
-      save('started',true);dirty=true;notice='Setup saved. Reload Shop-Ware when ready.';render();
-    },'primary');
+function publisher(){
+  const group=node('details',content);
+  node('summary',group,'Publish shop settings');
+  node('p',group,'Select what to share with approved computers here. Save job and fluid edits in Quick Add first. Publish before another editor changes this shop. Unselected groups stay unchanged.');
+  const defs={hours:'Daily labor hours',align:'Daily alignments',pm:'Daily BG services',sales:'Weekly sales ($)',aro:'Average RO ($)',margin:'Parts margin (%)',discount:'Discount limit (%)',cost:'Road Hazard cost (%)',price:'Road Hazard price (%)'};
+  let custom={};try{custom=localMap(profileKey(goalsBase(station.shopId)));}catch{}
+  const inputs={},boxes={};
+  for(const [area,label] of Object.entries(areaLabels)){
+    if(!canEdit(area))continue;
+    const row=node('label',group,null,'row'),caption=node('span',row,label);
+    const toggle=boxes[area]=node('input',row);toggle.type='checkbox';toggle.setAttribute('aria-label',label);
+    if(area==='jobs'||area==='fluids'){
+      try{node('small',caption,Object.keys(collectMappings(area,station.shopId)).length+' local mappings');}
+      catch{node('small',caption,'Check Quick Add settings');}
+      continue;
+    }
+    const fields=node('div',group);fields.hidden=true;
+    toggle.onchange=()=>{fields.hidden=!toggle.checked;};
+    for(const k of area==='goals'?goalNames:['cost','price']){
+      const line=node('label',fields,null,'row child');node('span',line,defs[k]);
+      const field=inputs[k]=node('input',line);field.type='number';field.step='any';field.min='0.01';
+      field.value=(area==='goals'?custom[k]:null)??station.shop?.[k]??'';
+    }
   }
+  button(group,'Publish selected settings',async()=>{
+    const chosen=Object.keys(boxes).filter(k=>boxes[k].checked);
+    await shareSettings(chosen,Object.fromEntries(Object.entries(inputs).map(([k,n])=>[k,n.valueAsNumber])));
+  },'primary');
+}
+function settings(){
+  const id=currentShopId();
   node('h3',content,'Workstation');
-  node('p',content,'Pair with your shop’s private dashboard. Only your workstation label, release version, channel and check-in time are recorded. Sign-in and customer information stay out of reports.');
-  if(station)line('Computer',station.label);
-  const input=node('input',content);input.type='password';input.placeholder='One-time pairing code';input.autocomplete='off';input.setAttribute('aria-label',input.placeholder);
-  button(content,station?'Pair again':'Pair computer',async()=>{await enroll(input.value);input.value='';render();},'primary');
-  node('p',content,'Today and Road Hazard need private shop settings. If reporting is unavailable, your administrator can provide a local setup file.');
-  upload('Load private shop settings','.json',async file=>{
-    const v=JSON.parse(await file.text());
-    if(!isShop(v?.shop)||v.format!=='woodys-shop-v1')throw Error('Invalid settings file.');
-    if(!confirm('Apply these private goals and Road Hazard pricing settings to this computer?'))return;
-    station={...station,label:station?.label||'Local setup',shop:v.shop};save('station',station);dirty=true;notice='Settings saved. Reload after saving your work.';render();
-  });
+  if(!station?.token){
+    node('p',content,'Enter a name your administrator will recognize. Registration sends this label, your Shop-Ware shop ID, version and channel to the private dashboard. Each check-in records the time.');
+    if(!started)node('p',content,'Upgrading from individual scripts? Disable the old entries and import your backup below first. New computers can skip the import.');
+    line('Shop ID',id||'Open a page with your shop in the navigation');
+    const input=node('input',content);input.type='text';input.placeholder='Workstation name';input.maxLength=31;input.autocomplete='off';input.setAttribute('aria-label',input.placeholder);
+    const register=button(content,'Register',()=>enroll(input.value),'primary');
+    input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();register.click();}};
+  }else{
+    line('Computer',station.label);
+    line('Shop ID',station.shopId||'Checking…');
+    if(station.approved===false){
+      node('p',content,'Waiting for your administrator to approve this computer in the Workstations sheet. This page checks every minute. Reload after approval.');
+    }else if(station.approved===undefined){
+      node('p',content,'Updating this computer’s registration. Check in to finish setup.');
+    }else if(station.shopId!==id){
+      node('p',content,'This workstation belongs to a different shop. Switch back to the registered shop or use a separate browser profile.');
+    }else{
+      line('Access','Approved');
+      line('Can edit',station.rights.map(k=>areaLabels[k]).join(', ')||'Use only');
+      line('Shared mappings',Object.keys(station.jobs||{}).length+' jobs · '+Object.keys(station.fluids||{}).length+' fluids');
+      if(!station.shop?.hours||!station.shop?.price)node('p',content,'Today requires published goals. Road Hazard requires published rates.');
+      if(station.rights.some(canEdit))publisher();
+    }
+    button(content,station.approved?'Check in now':'Check approval',async()=>{await report(true);render();},'primary');
+  }
   node('h3',content,'Move existing follow-ups');
   node('p',content,'Read a local Tampermonkey ZIP. This transfers reminders, history, button position and saved BG results without uploading the file.');
   upload('Import Tampermonkey backup','.zip',async file=>{
@@ -11851,7 +11890,7 @@ function render(){
     if(release.history?.length)save('seen',version);
   }else{
     line('Emergency settings',when(get('policyTime')));line('Configuration revision',String(policy.revision));
-    line('Workstation reporting',station?.token?get('reportFailed')?'Retry pending':when(get('reported')):'Not paired');
+    line('Workstation reporting',station?.token?get('reportFailed')?'Retry pending':when(get('reported')):'Not registered');
     line('Saved follow-ups',String(GM_getValue('woodys.frontdesk.v1',{})?.items?.length||0));
     if(station?.token)button(content,'Check in now',async()=>{await report(true);render();});
     button(content,'Copy support info',()=>{GM_setClipboard(JSON.stringify(support(),null,2),'text');notice='Copied without shop data or workstation credentials.';});
@@ -11859,10 +11898,18 @@ function render(){
   }
   showStatus();
 }
-const STYLE=":host {all:initial;color-scheme:light}\n*{box-sizing:border-box}\ndialog{border:0;border-radius:16px;padding:0;background:#fff;color:#172838;font:14px/1.45 system-ui,sans-serif;width:min(650px,94vw);max-height:91vh;box-shadow:0 18px 70px #05142c55;overflow:hidden}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#0e203878}\nheader,.row,nav{display:flex;align-items:center;gap:12px}\nheader{background:#122d44;color:#fff;padding:17px 21px;flex-shrink:0}\n.logo{display:grid;place-items:center;background:#ffbf56;color:#122d44;border-radius:10px;font:900 23px system-ui;width:42px;height:42px}\nstrong{font-size:20px;letter-spacing:-.5px}\nsmall{display:block;font-size:12px;color:#51667b;margin-top:2px;font-weight:400}\nheader small{color:#c7e0e9;text-transform:capitalize}\n.status,footer{padding:10px 22px;background:#e8f5f2;color:#0d594f;font-size:13px;font-weight:600}\nnav{gap:3px;padding:6px 12px 0;overflow:auto;border-bottom:1px solid #d8e0e8;flex-shrink:0}\nbutton,input,a{font:600 13px system-ui;cursor:pointer;border:1px solid #c6d4df;border-radius:7px;background:white;padding:9px 12px;color:#183e57;margin:3px}\nbutton:hover,a:hover{background:#edf5fa}\nbutton:disabled,input:disabled{cursor:default;opacity:.5}\nbutton.primary,.launch{background:#09695e;color:#fff;border-color:#09695e}\nbutton.primary:hover,.launch:hover{background:#075048}\n.close{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff66}\n.close:hover{background:#ffffff20}\nnav button{border-radius:0;border:0;border-bottom:3px solid transparent;margin:0;white-space:nowrap;padding:10px}\nnav button[aria-pressed=true]{color:#08695b;border-color:#08695b}\nmain{overflow:auto;min-height:150px;padding:6px 22px 19px;overscroll-behavior:contain}\n.row{justify-content:space-between;border-bottom:1px solid #e5ebf1;padding:10px 2px;font-weight:600}\n.row.child{padding-left:24px;font-weight:500}\n.row b{text-align:right;font-size:13px}\nlabel{cursor:pointer}\ninput[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:22px;background:#a4b2c0;border:0;padding:3px}\ninput[type=checkbox]:checked{background:#087764}\ninput[type=checkbox]::before{content:\"\";display:block;background:white;width:16px;height:16px;border-radius:100%}\ninput[type=checkbox]:checked::before{transform:translateX(16px)}\ninput[type=password]{cursor:text;width:min(280px,93%);font-weight:400}\nh3{font-size:15px;margin:18px 0 6px}\np{color:#475e72;margin:8px 0 13px}\nfooter{background:#f1f5f9;color:#344b60}\n.launch{position:fixed;bottom:12px;left:12px;z-index:2147483000;box-shadow:0 3px 9px #10243230}\n";
+const STYLE=":host {all:initial;color-scheme:light}\n*{box-sizing:border-box}\ndialog{border:0;border-radius:16px;padding:0;background:#fff;color:#172838;font:14px/1.45 system-ui,sans-serif;width:min(650px,94vw);max-height:91vh;box-shadow:0 18px 70px #05142c55;overflow:hidden}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#0e203878}\nheader,.row,nav{display:flex;align-items:center;gap:12px}\nheader{background:#122d44;color:#fff;padding:17px 21px;flex-shrink:0}\n.logo{display:grid;place-items:center;background:#ffbf56;color:#122d44;border-radius:10px;font:900 23px system-ui;width:42px;height:42px}\nstrong{font-size:20px;letter-spacing:-.5px}\nsmall{display:block;font-size:12px;color:#51667b;margin-top:2px;font-weight:400}\nheader small{color:#c7e0e9;text-transform:capitalize}\n.status,footer{padding:10px 22px;background:#e8f5f2;color:#0d594f;font-size:13px;font-weight:600}\nnav{gap:3px;padding:6px 12px 0;overflow:auto;border-bottom:1px solid #d8e0e8;flex-shrink:0}\nbutton,input,a{font:600 13px system-ui;cursor:pointer;border:1px solid #c6d4df;border-radius:7px;background:white;padding:9px 12px;color:#183e57;margin:3px}\nbutton:hover,a:hover{background:#edf5fa}\nbutton:disabled,input:disabled{cursor:default;opacity:.5}\nbutton.primary,.launch{background:#09695e;color:#fff;border-color:#09695e}\nbutton.primary:hover,.launch:hover{background:#075048}\n.close{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff66}\n.close:hover{background:#ffffff20}\nnav button{border-radius:0;border:0;border-bottom:3px solid transparent;margin:0;white-space:nowrap;padding:10px}\nnav button[aria-pressed=true]{color:#08695b;border-color:#08695b}\nmain{overflow:auto;min-height:150px;padding:6px 22px 19px;overscroll-behavior:contain}\n.row{justify-content:space-between;border-bottom:1px solid #e5ebf1;padding:10px 2px;font-weight:600}\n.row.child{padding-left:24px;font-weight:500}\n.row b{text-align:right;font-size:13px}\nlabel{cursor:pointer}\ninput[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:22px;background:#a4b2c0;border:0;padding:3px}\ninput[type=checkbox]:checked{background:#087764}\ninput[type=checkbox]::before{content:\"\";display:block;background:white;width:16px;height:16px;border-radius:100%}\ninput[type=checkbox]:checked::before{transform:translateX(16px)}\nsummary{cursor:pointer;font-weight:600;padding:12px 0;color:#09695e}\ninput[type=number]{width:125px;cursor:text;font-weight:400}\ninput[type=text]{cursor:text;width:min(280px,93%);font-weight:400}\nh3{font-size:15px;margin:18px 0 6px}\np{color:#475e72;margin:8px 0 13px}\nfooter{background:#f1f5f9;color:#344b60}\n.launch{position:fixed;bottom:12px;left:12px;z-index:2147483000;box-shadow:0 3px 9px #10243230}\n";
 
 const topFrame=window.top===window,shopHost='woody-s-automotive.shop-ware.com';
-const shopPage=topFrame && [shopHost,'app.shop-ware.com'].includes(location.hostname);
+const registrationURL='https://script.google.com/macros/s/AKfycbxuqUwvU1_Lhle9ePdaI6OqAiuR2yDLFz_A1Tkchud10SatUrDz8sh5LrBbg0gv6mNP/exec';
+const shopPage=topFrame && location.hostname.endsWith('.shop-ware.com');
+const validId=id=>typeof id==='string'&&/^[1-9]\d{0,11}$/.test(id);
+function currentShopId(){
+  try{
+    const doc=topFrame?document:window.top.document;
+    return doc.querySelector('a[href^="/shops/"]')?.pathname.match(/^\/shops\/([1-9]\d{0,11})\/?$/)?.[1]||'';
+  }catch{return '';}
+}
 const idKey='woody-tools.v1.',key=name=>idKey+name;
 const get=(name,fallback)=>GM_getValue(key(name),fallback);
 const save=(name,value)=>GM_setValue(key(name),value);
@@ -11871,18 +11918,19 @@ const names=new Map(features.map(f=>[f.id,f]));
 const validVersion=v=>typeof v==='string'&&/^\d+\.\d+\.\d+$/.test(v);
 const newer=(a,b)=>{if(!validVersion(a)||!validVersion(b))return false;
   const x=a.split('.'),y=b.split('.');for(let i=0;i<3;i++)if(+x[i]!==+y[i])return +x[i]>+y[i];return false;};
-const isShop=v=>v&&['hours','align','pm','sales','aro','discount','margin','cost','price'].every(k=>
- Number.isFinite(v[k])&&v[k]>0&&(!['discount','margin','cost','price'].includes(k)||v[k]<=100))&&v.cost<=v.price;
 const matches=f=>f.matches?.some(m=>{
  const u=new URL(m), host=u.hostname;
- return location.protocol===u.protocol && (host===location.hostname || host.startsWith('*.') && location.hostname.endsWith(host.slice(1))) &&
+ return location.protocol===u.protocol && (host===location.hostname || host===shopHost&&location.hostname.endsWith('.shop-ware.com') || host.startsWith('*.') && location.hostname.endsWith(host.slice(1))) &&
    location.pathname.startsWith(u.pathname.replace(/\*$/,'')) && (!f.top||topFrame);
 });
 let prefs=get('prefs',{}),policy=get('policy',{revision:0,disabled:[]}),station=get('station',null);
-const shop=isShop(station?.shop)?station.shop:null;
+let initial=station;
+let shop=null;
+const onSite=()=>location.hostname==='dashboard.bgprod.com'||(validId(initial?.shopId)&&initial.shopId===currentShopId());
+const activeStation=()=>!!(initial?.approved&&station?.approved&&initial.token===station.token&&initial.shopId===station.shopId&&onSite());
 const started=get('started',false);
-const requiresShop=id=>['today','hazard'].includes(id);
-const locked=id=>policy.disabled.includes(id)||(requiresShop(id)&&!shop);
+const requiresShop=id=>(id==='today'&&!shop?.hours)||(id==='hazard'&&!shop?.price);
+const locked=id=>!activeStation()||policy.disabled.includes(id)||requiresShop(id);
 const wanted=id=>!locked(id)&&prefs[id]!==false&&(!names.get(id)?.parent||wanted(names.get(id).parent));
 const stopped=new Set(),running=new Map(),errors=new Set(),cleanup=new Map();
 const enabled=id=>started && !stopped.has(id)&&wanted(id);
@@ -11910,7 +11958,7 @@ function start(f){
   };
   function track(o){onStop(id,()=>o.disconnect?o.disconnect():o.close());return o;}
   running.set(id,true);
-  try{modules[id]({page,shop,active,enabled,onStop,guard,track});}
+  try{modules[id]({page,shop,profileKey,mapping,canEdit,active,enabled,onStop,guard,track});}
   catch{errors.add(id);stopped.add(id);console.warn('Woody’s Tools could not start '+f.label);}
 }
 function jsonRequest(url,body){
@@ -11945,46 +11993,145 @@ async function check(force=false){
   }catch{save('checkFailed',true);if(force)notice='Check failed. The last verified settings remain in effect.';}
   finally{checking=false;showStatus();if(force&&dialog?.open)render();}
 }
+function storeRegistration(device,result){
+  if(!result.ok||typeof result.approved!=='boolean'||!validId(result.shopId)||typeof result.label!=='string'||
+    (device.shopId&&device.shopId!==result.shopId))throw Error('Unexpected workstation response.');
+  const p=result.approved?result.profile:null;
+  if(result.approved&&(!p||!Number.isSafeInteger(p.rev)||!p.jobs||!p.fluids||!Array.isArray(result.rights)||
+    (p.goals&&!goalNames.every(k=>Number.isFinite(p.goals[k])&&p.goals[k]>0))||
+    (p.rates&&!(p.rates.price>=p.rates.cost&&p.rates.cost>0&&p.rates.price<=100))))throw Error('Invalid shop settings.');
+  const next={token:device.token,endpoint:device.endpoint,label:result.label,shopId:result.shopId,
+    approved:result.approved,rights:result.approved?result.rights:[],shop:p?{...p.goals,...p.rates}:null,
+    rev:p?.rev||0,revisions:p?.revisions||{},jobs:p?.jobs||{},fluids:p?.fluids||{}};
+  const prev=get('station',null);
+  if(next.approved&&!get('registeredShop',null))save('registeredShop',next.shopId);
+  if(JSON.stringify(prev)!==JSON.stringify(next)){
+    save('station',next);station=next;
+    if(next.approved&&initial?.token===next.token&&initial?.approved===undefined&&started&&currentShopId()===next.shopId){
+      initial=next;stopped.clear();activate();notice='Registration updated.';
+    }else if(next.approved&&(!prev?.approved||next.rev!==prev.rev||JSON.stringify(next.rights)!==JSON.stringify(prev.rights))){
+      dirty=true;notice='Shop settings received. Save your work and reload Shop-Ware.';
+    }else if(!next.approved)notice='Registered. Waiting for your administrator to approve this workstation.';
+    if(dialog?.open&&section==='Settings')render();
+    if(!next.approved)stopChanged();
+  }
+  save('reported',Date.now());save('reportFailed',false);
+}
 async function report(force=false){
   const device=get('station',null);
-  if(!device?.token||!device.endpoint)return;
+  if(!device?.token||device.endpoint!==registrationURL)return;
   await lock('heartbeat',async()=>{
-    if(!force&&Date.now()-get('attempt',0)<(get('reportFailed',false)?300000:1800000))return;
-    save('attempt',Date.now());
+    const delay=device.approved===false?60000:get('reportFailed',false)?300000:1800000;
+    if(!force&&device.approved!==undefined&&get('reportedVersion')===version&&Date.now()-get('attempt',0)<delay)return;
+    save('attempt',Date.now());save('reportedVersion',version);
     try{
-      const result=await jsonRequest(device.endpoint,{action:'check',token:device.token,version,channel});
+      const result=await jsonRequest(registrationURL,{action:'check',token:device.token,version,channel});
       if(get('station',null)?.token!==device.token)return;
-      if(result.revoked){save('station',null);station=null;dirty=true;policy={...policy};
-        for(const id of ['hazard','today']){stopped.add(id);for(const fn of cleanup.get(id)||[])fn();}
-        notice='This workstation was revoked. Pair it again.';return;}
-      if(!result.ok)throw Error();
-      save('reported',Date.now());save('reportFailed',false);
-    }catch{save('reportFailed',true);}
+      if(result.revoked){
+        save('station',null);station=null;save('started',false);dirty=true;stopChanged();
+        notice='Access revoked. Register again to request approval.';if(dialog?.open)render();return;
+      }
+      storeRegistration(device,result);
+      if(force)notice=station.approved?(dirty?'Approved. Save your work and reload Shop-Ware.':'Checked in successfully.'):'Waiting for administrator approval.';
+    }catch{save('reportFailed',true);if(force)notice='Check-in failed. Try again in a moment.';}
     finally{showStatus();}
   });
 }
-async function enroll(code){
-  const [deployment,once,...extra]=code.trim().split('.');
-  if(extra.length||!/^AKfy[\w-]{35,160}$/.test(deployment)||!/^[\da-f]{64}$/.test(once))throw Error('Paste the complete pairing code from your private dashboard.');
-  const endpoint='https://script.google.com/macros/s/'+deployment+'/exec';
-  const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
-  const result=await jsonRequest(endpoint,{action:'pair',code:once,token,version,channel});
-  if(!result.ok||!isShop(result.shop)||typeof result.label!=='string')throw Error('Pairing failed. Request a fresh code from your dashboard.');
-  station={label:result.label,token,endpoint,shop:result.shop};save('station',station);
-  save('reported',Date.now());save('attempt',Date.now());save('reportFailed',false);dirty=true;
-  notice='Paired. Reload after saving your work to apply shop settings.';
+async function enroll(name){
+  const label=name.trim(),shopId=currentShopId();
+  if(!validId(shopId))throw Error('Open a Shop-Ware page with your current shop in the navigation first.');
+  if(!/^[\w][\w .-]{0,30}$/.test(label))throw Error('Enter a workstation name of up to 31 letters, numbers, spaces, periods, underscores or dashes.');
+  if(get('registeredShop',shopId)!==shopId)throw Error('Use a separate Chrome profile for another shop to keep follow-ups and local records separate.');
+  if(get('station',null)?.token)throw Error('Already registered. Reload this tab.');
+  if(!get('started',false)&&!confirm('Ready to set up this profile? If you had old scripts, make sure they are disabled and your follow-ups have been imported.'))return;
+  const token=get('registrationToken',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+  save('registrationToken',token);
+  const result=await jsonRequest(registrationURL,{action:'register',label,shopId,token,version,channel});
+  if(result.duplicate)throw Error('That name is already registered at this shop. Choose another name or ask the administrator to revoke the old entry.');
+  if(result.full)throw Error('The dashboard is full. Ask your administrator to remove old entries.');
+  if(!result.ok)throw Error('Registration failed. Check the name and try again.');
+  storeRegistration({shopId,token,endpoint:registrationURL},result);
+  GM_deleteValue(key('registrationToken'));
+  save('started',true);save('attempt',Date.now());save('reportedVersion',version);render();
+}
+function localMap(k){
+  const raw=localStorage.getItem(k);if(!raw)return {};
+  const v=JSON.parse(raw);if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid local settings.');
+  return v;
+}
+const goalsBase=id=>'woodys.shop.goals./shops/'+id;
+const quickBase=id=>'woodys.quick-add.v1./shops/'+id;
+const areaLabels={jobs:'Canned jobs',fluids:'Fluid mappings',goals:'Goals',rates:'Road Hazard rates'};
+const goalNames=['hours','align','pm','sales','aro','margin','discount'];
+function canEdit(area){
+  return !!(activeStation()&&initial.rev===station.rev&&initial.rights?.includes(area)&&station.rights?.includes(area));
+}
+function profileKey(base,area=base.startsWith('woodys.shop.goals.')?'goals':'jobs'){
+  if(area==='goals'&&!canEdit('goals'))return base+'.managed';
+  const rev=initial?.revisions?.[area]||0;
+  return rev?base+'.shared.'+rev:base;
+}
+function mapping(kind,key){
+  if(canEdit(kind)&&localStorage.getItem(key)!==null)return localMap(key);
+  return JSON.parse(JSON.stringify(initial?.[kind]||{}));
+}
+function collectMappings(kind,id){
+  const base=profileKey(quickBase(id),kind);
+  const raw=mapping(kind,base+(kind==='fluids'?'.bg-fluids':''));
+  const fields=kind==='jobs'?['title','scope','label']:['label','query','id','size','unit'];
+  return Object.fromEntries(Object.entries(raw).map(([k,value])=>
+    [k,Object.fromEntries(fields.map(f=>[f,value[f]]))]));
+}
+async function shareSettings(areas,values){
+  const device=get('station',null),id=currentShopId();
+  if(!areas.length)throw Error('Select at least one group to publish.');
+  if(!device?.approved||device.shopId!==id||device.token!==station?.token||device.rev!==station.rev||
+    !areas.every(k=>canEdit(k)&&device.rights.includes(k)))throw Error('Check in and reload to use the latest permissions and settings.');
+  const profile={},summary=[];
+  for(const area of areas){
+    if(area==='jobs'||area==='fluids'){
+      profile[area]=collectMappings(area,id);
+      summary.push(Object.keys(profile[area]).length+' '+area);
+    }else{
+      const names=area==='goals'?goalNames:['cost','price'];
+      if(!names.every(k=>Number.isFinite(values[k])&&values[k]>0&&values[k]<=100000000)||
+        names.some(k=>['margin','discount','cost','price'].includes(k)&&values[k]>100)||
+        (area==='rates'&&values.cost>values.price))throw Error('Check the positive values in '+areaLabels[area]+'. Rates must be at most 100% and cost cannot exceed price.');
+      profile[area]=Object.fromEntries(names.map(k=>[k,values[k]]));
+      summary.push(areaLabels[area]);
+    }
+  }
+  if(!confirm('Publish '+summary.join(', ')+' to all approved computers in Shop '+id+'? This replaces the selected groups for this location.'))return;
+  const body={action:'publish',shopId:id,token:device.token,version,channel,profile,revision:device.rev};
+  if(JSON.stringify(body).length>=60000)throw Error('The mapping lists are too large to publish.');
+  const result=await jsonRequest(registrationURL,body);
+  if(result.stale)throw Error('Another editor published first. Check in, reload and review your changes before publishing.');
+  if(!result.ok)throw Error('Could not publish. Review the mappings and check your editing permissions.');
+  if(get('station',null)?.token!==device.token)return;
+  storeRegistration(device,result);
+  notice='Published for Shop '+id+'. Reload after saving your work.';
 }
 function receive(name,fn){GM_addValueChangeListener(key(name),(_k,_a,b,remote)=>{if(remote)fn(b);});}
 receive('policy',p=>{if(p&&p.revision>=policy.revision){policy=p;stopChanged();}});
 receive('prefs',p=>{prefs=p;dirty=true;stopChanged();});
-receive('station',s=>{station=s;dirty=true;if(!s){stopped.add('hazard');stopped.add('today');}showStatus();});
+receive('station',s=>{station=s;dirty=true;if(!s?.approved)stopChanged();if(dialog?.open&&section==='Settings'&&!busy)render();showStatus();});
 receive('started',()=>{dirty=true;showStatus();});
-for(const f of features)if(f.early)start(f);
+if(activeStation())for(const f of features)if(f.early)start(f);
+function activate(){
+  if(!activeStation())return;
+  shop=initial.shop;
+  for(const f of features)start(f);
+}
 function ready(){
-  for(const f of features)if(!f.early)start(f);
+  activate();
   if(!shopPage)return;
   mount();
   check();report();
+  if(initial?.approved&&!currentShopId()){
+    const wait=new MutationObserver(()=>{if(currentShopId()){wait.disconnect();activate();showStatus();}});
+    wait.observe(document.body,{childList:true,subtree:true});setTimeout(()=>wait.disconnect(),20000);
+  }
+  setInterval(()=>{if(!document.hidden&&get('station',null)?.approved===false)report();},60000);
   setInterval(()=>{if(!document.hidden){check();report();}},300000);
   const resume=()=>{if(!document.hidden){check();report();}};
   document.addEventListener('visibilitychange',resume);window.addEventListener('focus',resume);
