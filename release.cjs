@@ -14,7 +14,7 @@ function convert(text,from,to,oldVersion,version){
  const header=text.slice(0,end);
  if(!header.includes('@version      '+oldVersion+'\n')||!header.includes('/releases/'+from+'.meta.js')||
  !header.includes('/releases/'+from+'.user.js'))throw Error('Unexpected release header');
- const head=header.replace(' (Development)','').replace('@version      '+oldVersion+'\n','@version      '+version+'\n')
+ const head=header.replace(' (Development)','').replace('@description  Development build. ','@description  ').replace('@version      '+oldVersion+'\n','@version      '+version+'\n')
     .replaceAll('/releases/'+from+'.','/releases/'+to+'.')+marker+'\n';
  const before='const BUILD={"channel":"'+from+'","version":"'+oldVersion+'",';
  const after='const BUILD={"channel":"'+to+'","version":"'+version+'",';

@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Woody's Shop-Ware Tools (Development)
+// @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.1
-// @description  Manage Woody’s Shop-Ware features, updates and workstation preferences.
+// @version      1.0.2
+// @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
 // @run-at       document-start

@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Woody's Shop-Ware Tools (Development)
+// @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.1
-// @description  Manage Woody’s Shop-Ware features, updates and workstation preferences.
+// @version      1.0.2
+// @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
 // @run-at       document-start
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.1","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.19.0","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.2","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.19.1","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.20.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.4","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -4994,10 +4994,7 @@ quick:function(WT){
         const qty = fluidQuantity(choice, mapping);
         if (!qty) throw new Error('BG has no usable capacity for ' + choice.product + '. Enter the quantity manually.');
         op.fluidStarted = true;
-        if (picker) {
-          picker.open = false;
-          for (const card of $$('button', picker)) card.disabled = true;
-        }
+        if (picker) picker.disabled = true;
         status.textContent = 'Adding ' + mapping.label + ' × ' + qty + '…';
         const scope = $('.parts-items-body', modal);
         const input = scope && $('.part-item-name-input', scope);
@@ -5058,40 +5055,23 @@ quick:function(WT){
     }
     if (choices.length === 1) { void apply(choices[0]); return; }
     if (!choices.length) { status.textContent = 'No BG fluid is listed for this service. Review the parts manually.'; return; }
-    picker = node('details', '', 'wqa-applications');
-    picker.open = true;
-    const summary = node('summary', 'Choose BG fluid and capacity (' + choices.length + ')');
-    const list = node('div', '', 'wqa-options');
-    for (const c of choices) {
-      const name = c.component || op.entry.label;
-      const card = button('', () => {
-        for (const option of list.children) option.setAttribute('aria-pressed', String(option === card));
-        summary.textContent = [name, c.variant, c.product, c.capacity].filter(Boolean).join(' · ');
-        picker.open = false;
-        summary.focus();
-        void apply(c);
-      });
-      card.className = 'wqa-option';
-      card.setAttribute('aria-pressed', 'false');
-      const component = node('strong', name);
-      if (c.variant) component.append(node('span', c.variant));
-      card.append(component);
-      for (const [label, value] of [['OEM fluid', c.oem], ['BG fluid', c.product], ['Capacity', c.capacity]]) {
-        const cell = node('span');
-        cell.append(node('small', label));
-        if (label === 'Capacity') {
-          for (const part of (value || '—').split(' / ')) {
-            const line = node('span', part);
-            const amount = /^[\d.,]+/.exec(part)?.[0];
-            if (amount) line.replaceChildren(node('b', amount), part.slice(amount.length));
-            cell.append(line);
-          }
-        } else cell.append(value || '—');
-        card.append(cell);
-      }
-      list.append(card);
-    }
-    picker.append(summary, list);
+    panel.classList.add('wqa-applications');
+    picker = node('select');
+    picker.setAttribute('aria-label', 'BG fluid and capacity');
+    const prompt = new Option('Choose BG fluid and capacity (' + choices.length + ')', '', true, true);
+    prompt.disabled = true;
+    prompt.hidden = true;
+    picker.add(prompt);
+    choices.forEach((c, index) => {
+      const label = [c.product, c.variant, c.capacity || 'Capacity unavailable', c.component, c.oem && 'OEM ' + c.oem]
+        .filter(Boolean).join(' · ');
+      picker.add(new Option(label, String(index)));
+    });
+    picker.addEventListener('change', WT.guard(() => {
+      if (!picker.value) return;
+      picker.title = picker.selectedOptions[0].text;
+      void apply(choices[Number(picker.value)]);
+    }));
     panel.prepend(picker);
   }
 
@@ -6158,19 +6138,12 @@ quick:function(WT){
     .wqa-detail{color:#5b6b79;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .wqa-unverified{margin:12px 0;padding:10px;background:#fff5d9}
     .wqa-picker-message{background:#eaf3fb;color:#203247;padding:8px;font-size:14px;line-height:20px;margin-top:8px}
-    .wqa-applications{container-type:inline-size}
-    .wqa-applications summary{display:list-item;cursor:pointer;font-weight:650;color:#174c72;padding:4px}
-    .wqa-options{display:grid;gap:6px;max-height:32vh;overflow:auto;padding:4px;overscroll-behavior:contain}
-    .wqa-option{display:grid;grid-template-columns:1fr 1.6fr 1fr 1fr;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #74b0ef;border-radius:10px;background:#eff6fd;color:#203247;text-align:left;white-space:normal;overflow-wrap:anywhere;font:14px/1.35 system-ui;cursor:pointer}
-    .wqa-option:enabled:hover,.wqa-option:focus-visible,.wqa-option[aria-pressed=true]{background:#dceeff;outline:2px solid #0967b8}
-    .wqa-option:disabled{cursor:default}
-    .wqa-option strong span,.wqa-option small{display:block;color:#405d7b}
-    .wqa-option small{font-size:10px;text-transform:uppercase;font-weight:700;margin-bottom:3px}
-    .wqa-option>span{border-left:1px solid #ccd9ea;padding-left:10px}
-    .wqa-option>span:nth-child(3),.wqa-option b{color:#0967b8;font-weight:700}
-    .wqa-option>span:last-child{background:white;border:1px solid #dce8f5;border-radius:9px;padding:6px 8px}
-    .wqa-option>span:last-child span{display:block}.wqa-option b{font-size:18px}
-    @container(max-width:650px){.wqa-option{grid-template-columns:1fr 1fr}.wqa-option>span{border:0;padding:0}}
+    .wqa-applications{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 8px;overflow-wrap:anywhere}
+    .wqa-applications>select{appearance:auto;flex:1 1 360px;min-width:0;box-sizing:border-box;height:32px;margin:0;padding:4px 8px;border:1px solid #84add1;border-radius:4px;background:white;color:#174c72;font:600 14px/20px system-ui;text-overflow:ellipsis;cursor:pointer}
+    .wqa-applications>select:focus-visible{outline:2px solid #0967b8}
+    .wqa-applications>select:disabled{opacity:1;cursor:default}
+    .wqa-applications>span:empty{display:none}
+    .wqa-applications>details{width:100%}
     .wqa-picking .action .js-action-btn{font-size:0}
     .wqa-picking .action .js-action-btn::after{content:'Use this job';font-size:14px}
     .wqa-picking .blank-service-btn,.wqa-picking .canned-job-preview-icon,
@@ -11986,7 +11959,7 @@ async function check(force=false){
       const release=await jsonRequest(root+'releases/'+channel+'.json?t='+Math.floor(Date.now()/60000));
       if(release.channel!==channel||!validVersion(release.version)||!Array.isArray(release.history)||
         !release.history.every(h=>validVersion(h.version)&&typeof h.note==='string'))throw Error('Invalid release');
-      if(!newer(get('release',{}).version,release.version))save('release',release);
+      if(get('release',{}).channel!==channel||!newer(get('release',{}).version,release.version))save('release',release);
       save('checked',Date.now());save('checkFailed',false);
       if(force)notice='Checked the published release and emergency settings.';
     });
@@ -12022,8 +11995,8 @@ async function report(force=false){
   if(!device?.token||device.endpoint!==registrationURL)return;
   await lock('heartbeat',async()=>{
     const delay=device.approved===false?60000:get('reportFailed',false)?300000:1800000;
-    if(!force&&device.approved!==undefined&&get('reportedVersion')===version&&Date.now()-get('attempt',0)<delay)return;
-    save('attempt',Date.now());save('reportedVersion',version);
+    if(!force&&device.approved!==undefined&&get('reportedVersion')===version&&get('reportedChannel')===channel&&Date.now()-get('attempt',0)<delay)return;
+    save('attempt',Date.now());save('reportedVersion',version);save('reportedChannel',channel);
     try{
       const result=await jsonRequest(registrationURL,{action:'check',token:device.token,version,channel});
       if(get('station',null)?.token!==device.token)return;

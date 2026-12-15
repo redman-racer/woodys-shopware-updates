@@ -1,7 +1,12 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.2",
+      "note": "BG fluid choices now use a compact dropdown in Edit Recommendation.",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.0.1",
       "note": "Register by name without a pairing code. Administrators can approve workstations and let multiple editors share canned jobs, fluid mappings, goals and Road Hazard rates at their location.",
@@ -12,5 +17,9 @@
       "note": "All 13 existing tools in one installation. Includes per-feature settings, local reminder migration, update status, emergency pauses and optional workstation pairing.",
       "date": "2026-12-14"
     }
-  ]
+  ],
+  "candidate": {
+    "base": "1.0.1",
+    "sha256": "11c66a91fce75572c5a0aada2706623cfe0fe24d9c0e4499e5126cdef997f112"
+  }
 }
