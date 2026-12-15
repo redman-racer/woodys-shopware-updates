@@ -1,0 +1,22 @@
+{
+  "revision": 1,
+  "disabled": [],
+  "features": [
+    "due",
+    "titles",
+    "notes",
+    "colors",
+    "oil",
+    "quick",
+    "sections",
+    "follow",
+    "today",
+    "fluids",
+    "workflow",
+    "boards",
+    "badges",
+    "hazard",
+    "tabs",
+    "counts"
+  ]
+}

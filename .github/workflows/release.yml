@@ -1,0 +1,42 @@
+name: Release and emergency controls
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        description: Choose an operation
+        options: [promote, rollback, pause, restore]
+        required: true
+      target:
+        description: Development version to promote, older stable version to restore, or feature ID to pause or resume
+        type: string
+        required: true
+      notes:
+        description: Public release notes for promotion or rollback
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: woodys-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Validate, version and publish
+        env:
+          OPERATION: ${{ inputs.action }}
+          TARGET: ${{ inputs.target }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          node release.cjs
+          git config user.name "Woody's releases"
+          git config user.email "redman-racer@users.noreply.github.com"
+          git add -- config/features.json releases/stable.* CHANGELOG.md
+          git commit -m "Woody's Tools $OPERATION $TARGET"
+          git push origin HEAD:main
