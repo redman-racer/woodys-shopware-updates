@@ -1,7 +1,12 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.11",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.11",
+      "note": "View findings opens collapsed sections. A failed background refresh keeps displayed findings reviewed. Hover over photos for a larger preview. OEM service intervals stay in Maintenance Recommendations. Close RO still checks for new findings.",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.0.8",
       "note": "Share follow-ups across approved workstations at your shop. Claim a call, dismiss team reminders, and see changes within a minute. Review existing open callbacks once. Offline changes retry automatically.",
@@ -50,6 +55,6 @@
   ],
   "candidate": {
     "base": "1.0.6",
-    "sha256": "a1d1143d2a869d31a9826c8c7d134e5fa87190cb5207774c372c95c81caf1b85"
+    "sha256": "b4fd1afefa4d03fe245c8fa41df3bc68f1368cc11c48042deb494c8d7a06a6c4"
   }
 }

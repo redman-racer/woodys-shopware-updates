@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.8
+// @version      1.0.11
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.8","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.2","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.5","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.11","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.5","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -3701,9 +3701,13 @@ quick:function(WT){
   const reminderStatus = /\s+(?:is|are)\s+(not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?:\s+(?:soon|now|today))?)\b(?!\s+to\b)/gi;
   const duration = String.raw`\d[\d,.]*\s*(?:miles?|mi|kms?|days?|weeks?|months?|mos?|years?|yrs?)\b\.?`;
   const reminderInterval = new RegExp(String.raw`^(?:(?:by|in|for|at)\s+)?${duration}`, 'i');
-  const historyPrefix = String.raw`(?:(?:no\s+history|last\s+serviced\b[^()]*)\s*[–—-]\s*)?`;
-  const frequency = String.raw`recommended\s+(?:every\s+)?${duration}(?:\s*(?:or|and|,|/)\s*${duration})?`;
-  const reminderHistory = new RegExp(String.raw`^\(\s*(?:no\s+history|${historyPrefix}${frequency})\s*\)`, 'i');
+  // Detect Auto sometimes attributes its interval to the OEM. Require a numeric
+  // schedule so a technician's own recommendation stays in Tech Findings.
+  const historyPrefix = String.raw`(?:(?<history>no\s+history|last\s+serviced\b[^()]*?)\s*[–—-]\s*)?`;
+  const frequency = String.raw`recommended\s+(?:by\s+OEM\s+)?(?:every\s+)?(?<interval>${duration}(?:\s*(?:or|and|,|/)\s*${duration})?)`;
+  const serviceSchedule = new RegExp(String.raw`\(\s*${historyPrefix}${frequency}\s*\)`, 'i');
+  const reminderHistory = new RegExp(String.raw`^(?:\(\s*no\s+history\s*\)|${serviceSchedule.source})`, 'i');
+  const inlineSchedule = new RegExp(serviceSchedule, 'gi');
   const reminderSeparator = /^(?:[\s:;|–—-]|\.(?!\d))+/;
 
   // Only consume the matched service and schedule. A preceding sentence or a
@@ -3771,7 +3775,9 @@ quick:function(WT){
     }
     const tail = value.slice(cursor);
     comments.push(cursor ? tail.replace(reminderSeparator, '') : tail);
-    return comments.filter(Boolean).join(' ');
+    // A detached interval can also follow a real comment in the same note.
+    const comment = comments.filter(Boolean).join(' ');
+    return serviceSchedule.test(comment) ? clean(comment.replace(inlineSchedule, ' ')) : comment;
   }
 
   function technicianText(text) {
@@ -3925,6 +3931,52 @@ quick:function(WT){
   function isExpanded(control, target) {
     const expanded = control.getAttribute('aria-expanded');
     return expanded === null ? target && !target.hidden && getComputedStyle(target).display !== 'none' : expanded === 'true';
+  }
+
+  // Open only the ancestors that hide this inspection, outside in. Shop-Ware
+  // can animate or replace a body after a click. Recheck it before going deeper.
+  function revealParents(element, requested) {
+    const closed = el => el.hidden || el.matches('details:not([open]),.wqa-folded-list,[aria-hidden="true"]') ||
+      getComputedStyle(el).display === 'none';
+    const parents = [];
+    for (let el = element; el; el = el.parentElement) {
+      if (el.matches('.collapsing')) return false;
+      if (closed(el)) parents.unshift(el);
+    }
+    if (!parents.length) return true;
+    const controls = $$(detailControls, element.ownerDocument);
+    for (const parent of parents) {
+      if (!closed(parent)) continue;
+      if (parent.matches('details')) parent.open = true;
+      else {
+        const control = controls.find(c => !parent.contains(c) && !c.disabled &&
+          !c.closest('.wqa-board,.modal,.dropdown-menu') && detailTarget(c) === parent);
+        if (!control || requested.has(control)) return false;
+        requested.add(control);
+        (WT.active() && control.click());
+      }
+      if (!element.isConnected || parent.matches('.collapsing') || closed(parent)) return false;
+    }
+    return true;
+  }
+
+  function readerSections(frame, path, requested) {
+    const doc = frame.contentDocument;
+    if (!doc || doc.location.pathname !== path || doc.readyState !== 'complete') return null;
+    const sections = [];
+    for (const job of inspectionJobs(doc)) {
+      const mounted = $$('.inspections-section', job);
+      // A freshly loaded job may not create its inspection until first expanded.
+      if (!mounted.length) {
+        const header = $('.service-header:is(' + detailControls + ')', job);
+        const body = header && detailTarget(header);
+        if (body && job.contains(body)) revealParents(body, requested);
+      }
+      sections.push(...mounted);
+    }
+    if (!sections.every(section => revealParents(section, requested))) return null;
+    prepareInspectionLists(sections, doc);
+    return sections;
   }
 
   function trackInspectionRows(section, registry = inspectionsByControl) {
@@ -4108,6 +4160,7 @@ quick:function(WT){
     const path = location.pathname;
     frame.src = location.href;
     const deadline = Date.now() + 30000;
+    const requested = new WeakSet();
 
     function poll() {
       if (location.pathname !== path) { stopReader(); schedule(); return; }
@@ -4115,11 +4168,9 @@ quick:function(WT){
         for (const state of pending.values()) state.unread = !state.readLive;
         stopReader(); schedule(); return;
       }
-      const doc = frame.contentDocument;
-      if (!doc || doc.location.pathname !== path || doc.readyState !== 'complete') return;
+      const sections = readerSections(frame, path, requested);
+      if (!sections) return;
       const controls = [];
-      const sections = inspectionSections(doc);
-      prepareInspectionLists(sections, doc);
       for (const section of sections) {
         prepareLines(section);
         controls.push(...$$(detailControls, section));
@@ -5412,6 +5463,7 @@ quick:function(WT){
 
   function verificationMessage() {
     const names = unreadNames();
+    if (names.length > 3) return 'Quick Add could not verify ' + names.length + ' inspection rows.';
     return names.length ? 'Quick Add could not verify ' + names.join(' · ') + '.' :
       'Quick Add could not verify the full inspection. The inspection page did not finish loading.';
   }
@@ -5420,6 +5472,7 @@ quick:function(WT){
   const localGroups = () => findingGroups(inspectionSections(), inspectionsByControl);
 
   function switchPanel(tech, hide = false) {
+    hidePhotoPreview();
     techOpen = tech;
     collapsed = hide;
     try { sessionStorage.setItem(reviewKey() + '.collapsed', String(hide)); } catch {}
@@ -5435,20 +5488,37 @@ quick:function(WT){
   }
 
   // Acknowledge only the notes rendered at the time of an intentional visit.
+  function findingsVisible(panel) {
+    return visible(panel) && !panel.closest('.collapsing,[aria-hidden="true"]') &&
+      panel.checkVisibility?.({visibilityProperty:true, opacityProperty:true}) !== false;
+  }
+
   function reviewDisplayed() {
     const panel = $('.wqa-findings', dashboard);
-    if (!pendingCount || !panel?.reviewKeys?.length || !visible(panel) ||
+    if (!pendingCount || !panel?.reviewKeys?.length || !findingsVisible(panel) ||
         dashboardRO !== location.pathname || closeNotice || scan?.close) return;
     reviewed = Object.fromEntries(panel.reviewKeys.map(key => [key,true]));
     try { localStorage.setItem(reviewKey(), JSON.stringify(reviewed)); } catch {}
     render();
   }
 
+  let revealTimer;
   function showFindings(acknowledge = false) {
+    clearTimeout(revealTimer);
+    const path = location.pathname;
+    if (!dashboard?.isConnected || dashboardRO !== path) return;
     switchPanel(true);
-    if (acknowledge) reviewDisplayed();
-    $('#wqa-tech-tab', dashboard).focus({preventScroll:true});
-    dashboard.scrollIntoView({block:'start'});
+    const requested = new WeakSet();
+    const deadline = Date.now() + 4000;
+    function reveal() {
+      if (path !== location.pathname || !techOpen || collapsed) return;
+      if (dashboard?.isConnected && revealParents(dashboard, requested) && findingsVisible($('#wqa-tech', dashboard))) {
+        if (acknowledge) reviewDisplayed();
+        $('#wqa-tech-tab', dashboard).focus({preventScroll:true});
+        dashboard.scrollIntoView({block:'start'});
+      } else if (Date.now() < deadline) revealTimer = setTimeout(WT.guard(reveal), 60);
+    }
+    reveal();
   }
 
   // Release the modal before returning focus to Shop-Ware or the findings tab.
@@ -5542,7 +5612,70 @@ quick:function(WT){
     return (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36);
   }
 
+  let photoPreview;
+  function hidePhotoPreview() {
+    if (!photoPreview) return;
+    clearTimeout(photoPreview.timer);
+    photoPreview.remove();
+    photoPreview = null;
+  }
+
+  function previewPhoto(open, photo) {
+    hidePhotoPreview();
+    const preview = photoPreview = node('div', '', 'wqa-photo-preview');
+    preview.setAttribute('aria-hidden','true');
+    const thumb = $('img', open);
+    function display(img) {
+      // A previous download can finish after the pointer has moved on.
+      if (photoPreview !== preview || !img.naturalWidth || !img.naturalHeight) return;
+      if (!visible(open)) { hidePhotoPreview(); return; }
+      const box = open.getBoundingClientRect();
+      const gap = 16, edge = 12, ratio = img.naturalWidth / img.naturalHeight;
+      const width = document.documentElement.clientWidth, height = innerHeight;
+      const left = box.left, right = width - box.right, above = box.top, below = height - box.bottom;
+      // Prefer a side preview. Use the space above or below on narrow screens.
+      const limit = Math.min(640, width - edge*2, height * 0.75 * ratio);
+      const side = Math.min(limit, Math.max(left,right) - gap - edge);
+      const vertical = Math.min(limit, (Math.max(above,below) - gap - edge) * ratio);
+      const w = Math.max(side,vertical), h = w / ratio;
+      if (w <= 0) return;
+      const fit = (center, size, space) => Math.max(edge, Math.min(center - size/2, space - size - edge));
+      let x = fit(left + box.width/2,w,width), y = fit(above + box.height/2,h,height);
+      if (side >= vertical) {
+        // Leave neighboring photos in view when the whole strip fits beside the preview.
+        const strip = open.parentElement.getBoundingClientRect();
+        if (strip.right + gap + w <= width - edge) x = strip.right + gap;
+        else x = right >= left ? box.right + gap : left - gap - w;
+      } else {
+        y = below >= above ? box.bottom + gap : above - gap - h;
+      }
+      Object.assign(preview.style, {left:x+'px', top:y+'px', width:w+'px', height:h+'px'});
+      preview.replaceChildren(img === thumb ? img.cloneNode() : img);
+      if (!preview.isConnected) document.body.append(preview);
+    }
+    preview.timer = setTimeout(WT.guard(() => {
+      if (thumb?.naturalWidth) {
+        display(thumb);
+        if (thumb.currentSrc === photo.full) return;
+      }
+      const full = node('img');
+      full.onload = WT.guard(() => display(full));
+      full.onerror = WT.guard(() => {
+        if (photoPreview !== preview || preview.isConnected) return;
+        if (thumb?.naturalWidth) display(thumb);
+        else hidePhotoPreview();
+      });
+      full.src = photo.full;
+    }), 140);
+  }
+
+  window.addEventListener('scroll', WT.guard(hidePhotoPreview), true);
+  window.addEventListener('resize', WT.guard(hidePhotoPreview));
+  window.addEventListener('blur', WT.guard(hidePhotoPreview));
+  document.addEventListener('keydown', WT.guard(event => { if (event.key === 'Escape') hidePhotoPreview(); }));
+
   function viewPhoto(label, photos, index) {
+    hidePhotoPreview();
     const dialog = node('dialog', '', 'wqa-gallery');
     dialog.setAttribute('aria-label',label + ' photos');
     const heading = node('strong');
@@ -5592,7 +5725,11 @@ quick:function(WT){
       groups = snapshot.groups.filter(row => !changed.has(row.id)).concat(local.filter(row => changed.has(row.id)));
     }
     const busy = !!scan || !!reader || listLoading;
-    const failed = scanFailed || (!snapshot && unread);
+    // A missed background update doesn't undo a review. Keep the warning for
+    // an empty result or an explicit check that couldn't finish before Close RO.
+    const incomplete = scanFailed || (!snapshot && unread);
+    const failed = incomplete && (closePaused || !groups.length);
+    const problem = failed && !busy && !manualCheck ? verificationMessage() : '';
     const seen = {}, keys = [];
     const annotated = groups.map(({id,label,findings,photos,color}) => ({
       id, label, photos, color, notes:(findings.length ? findings : ['']).map((text,index) => {
@@ -5620,12 +5757,13 @@ quick:function(WT){
     const panel = $('.wqa-findings', dashboard);
     panel.reviewKeys = keys;
     const cached = [...inspectionsByControl.values()].some(state => state.cached);
-    const version = JSON.stringify([annotated, busy, failed, unreadNames(), manualCheck, cached, closed, !!operation, !!scan?.close]);
-    if (panel.lastRender === version) return;
+    const version = JSON.stringify([annotated, busy, incomplete, problem, manualCheck, cached, closed, !!operation, !!scan?.close]);
+    if (panel.lastRender === version) return problem;
     panel.lastRender = version;
+    hidePhotoPreview();
     panel.replaceChildren();
-    if (busy || failed || !count) panel.append(node('p', busy ? (cached ? 'Showing saved findings while checking for updates…' : 'Checking inspection findings…') :
-      failed ? verificationMessage() + ' Retry or check the inspection manually before closing.' : 'No written findings.'));
+    if (busy || problem || (!count && !manualCheck)) panel.append(node('p', busy ? (cached ? 'Showing saved findings while checking for updates…' : 'Checking inspection findings…') :
+      problem ? problem + ' Retry or check the inspection manually before closing.' : 'No written findings.'));
     const list = node('dl');
     for (const {id, label, notes, color, photos} of annotated) {
       const heading = node('dt');
@@ -5668,6 +5806,11 @@ quick:function(WT){
         photos.forEach((photo,index) => {
           const open = button('', () => viewPhoto(label,photos,index));
           open.setAttribute('aria-label','View ' + label + ' photo ' + (index+1));
+          open.addEventListener('pointerenter', WT.guard(event => {
+            if (event.pointerType !== 'touch' && !event.buttons) previewPhoto(open, photo);
+          }));
+          open.addEventListener('pointerleave', WT.guard(hidePhotoPreview));
+          open.addEventListener('pointercancel', WT.guard(hidePhotoPreview));
           const img = node('img');
           img.loading = 'lazy';
           img.alt = 'Photo ' + (index+1);
@@ -5691,8 +5834,9 @@ quick:function(WT){
       actions.append(mark, node('strong', warning));
     } else if (count) actions.append(node('strong','✓ Displayed findings reviewed','wqa-reviewed'));
     if (busy) actions.append(button('Stop check', () => { dismissNotice(); pauseCheck(); render(); }));
-    if (failed && !busy && !manualCheck) {
-      actions.append(button('Retry', () => { dismissNotice(); closePaused = false; refreshFindings(); }));
+    if (incomplete && !failed && !busy) actions.append(button('Refresh findings', () => refreshFindings()));
+    if (problem) {
+      actions.append(button('Retry', () => { dismissNotice(); refreshFindings(); }));
       if (!pendingCount) actions.append(button('I checked the inspection manually', () => {
         dismissNotice();
         manualCheck = location.pathname;
@@ -5701,6 +5845,7 @@ quick:function(WT){
     }
     if (manualCheck) actions.append(node('span','Manual check confirmed for the next Close RO.'));
     if (actions.childElementCount) panel.prepend(actions);
+    return problem;
   }
 
   function pauseCheck() {
@@ -5744,7 +5889,7 @@ quick:function(WT){
       failedRows = groups ? [] : scan.missing;
       cancelScan();
       scanFailed = !groups;
-      closePaused = !!close && scanFailed;
+      closePaused = (!!close || closePaused) && scanFailed;
       if (groups) {
         const byId = new Map();
         for (const [copy,state] of registry) {
@@ -5778,11 +5923,8 @@ quick:function(WT){
     function poll() {
       if (path !== location.pathname || !dashboard?.isConnected) { cancelScan(); return; }
       if (Date.now() >= deadline) { finish(null); return; }
-      const doc = frame.contentDocument;
-      if (!doc || doc.readyState !== 'complete' || doc.location.pathname !== path) return;
-      const sections = inspectionSections(doc);
-      prepareInspectionLists(sections, doc);
-      if (!sections.length || reader || sections.length < inspectionSections().length) return;
+      const sections = readerSections(frame, path, requested);
+      if (!sections?.length || reader || sections.length < inspectionSections().length) return;
       if (!sections.some(section => section.matches('.service-item') || section.querySelector('.service-item,.inspection-wrapper,.inspection-note'))) return;
       const registry = new Map();
       for (const section of sections) {
@@ -5818,7 +5960,7 @@ quick:function(WT){
       if (signature === previous) finish(groups, registry);
       else previous = signature;
     }
-    scan = {frame, close, missing:[...inspectionsByControl].map(([c,s]) => rowName(c,s)), timer:setInterval(WT.guard(poll), 300),
+    scan = {frame, close, missing:[], timer:setInterval(WT.guard(poll), 300),
       watchdog:setTimeout(WT.guard(() => finish(null)), timeout)};
     document.body.append(frame);
     render();
@@ -6008,7 +6150,7 @@ quick:function(WT){
     const count = $('.wqa-count', dashboard);
     const total = visibleItems.length;
     const unread = [...inspectionsByControl.values()].some(state => state.unread && !state.readLive);
-    updateFindings(sections, unread);
+    const problem = updateFindings(sections, unread);
     const load = $('.wqa-load-findings', dashboard);
     load.hidden = listLoading || (items.length > 0 && !unread) || !expandFindingButtons().length;
     const loading = $('.wqa-loading', dashboard);
@@ -6016,7 +6158,7 @@ quick:function(WT){
       'Showing saved results · Checking for updates' : 'Loading recommendations';
     if (loading.textContent !== loadingText) loading.textContent = loadingText;
     loading.hidden = !reader && !listLoading;
-    const suffix = !reader && !scan && (scanFailed || unreadNames().length) ? ' · ' + verificationMessage() : '';
+    const suffix = problem ? ' · ' + problem : '';
     const countText = listLoading && !total ? '' : total + (total === 1 ? ' item' : ' items') + suffix;
     if (count.textContent !== countText) count.textContent = countText;
     const groups = $$('tbody', dashboard), positions = [1, 1], keep = new Set();
@@ -6047,9 +6189,9 @@ quick:function(WT){
         const service = row.insertCell(), title = node('span',e.label);
         title.title = e.label;
         service.append(title,...detailsButton(e,spec,oilFilters));
-        const interval = e.detail.match(/\(recommended\s+(?:every\s+)?([^)]*)\)/i);
-        const timing = e.detail.replace(interval?.[0] || '', '').replace(/^is\s+/i,'').trim();
-        for (const value of [interval?.[1], timing]) {
+        const {history, interval} = e.detail.match(serviceSchedule)?.groups || {};
+        const timing = e.detail.replace(serviceSchedule, history ? '(' + history + ')' : '').replace(/^is\s+/i,'').trim();
+        for (const value of [interval, timing]) {
           const cell = row.insertCell();
           cell.textContent = value || '—';
           cell.title = value || '';
@@ -6129,6 +6271,7 @@ quick:function(WT){
     const sections = inspectionSections();
     sections.forEach(prepareLines);
     if (scanPath !== location.pathname) {
+      hidePhotoPreview();
       $('.wqa-gallery')?.close();
       dismissNotice();
       cancelScan();
@@ -6162,6 +6305,7 @@ quick:function(WT){
     } else {
       stopReader();
       cancelScan();
+      hidePhotoPreview();
       $('.wqa-gallery')?.close();
       dismissNotice();
       alertButton?.remove();
@@ -6219,10 +6363,12 @@ quick:function(WT){
     .wqa-findings dt[data-color=yellow]::before{color:#604600}
     .wqa-findings dd{white-space:pre-wrap;padding:9px 12px 12px 41px;font-size:14px}
     .wqa-findings .wqa-tech-add{margin-left:auto;min-width:62px;flex-shrink:0}
-    .wqa-photos{display:flex;gap:8px;flex-wrap:wrap}
+    .wqa-photos{display:flex;gap:8px;flex-wrap:wrap;width:fit-content;max-width:100%}
     .wqa-board .wqa-photos .wqa-button{width:122px;height:88px;overflow:hidden;padding:0;border-radius:6px;background:#eef3f7}
     .wqa-photos img{display:block;width:100%;height:100%;object-fit:cover}
-    .wqa-photos button:hover{outline:2px solid #135b92}
+    .wqa-photos button:hover{outline:2px solid #135b92;cursor:zoom-in}
+    .wqa-photo-preview{position:fixed;z-index:2147483646;pointer-events:none;overflow:hidden;border-radius:8px;background:white;box-shadow:0 0 0 4px white,0 8px 32px #10243b55}
+    .wqa-photo-preview img{display:block;width:100%;height:100%;object-fit:contain}
     dialog.wqa-gallery{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:fit-content;max-width:94vw;max-height:94dvh;padding:14px;border:0;border-radius:12px;color:#17283b;background:white;font:15px/1.4 system-ui;overflow:auto}
     .wqa-gallery::backdrop{background:rgb(10 24 39 / 70%);backdrop-filter:blur(5px)}
     .wqa-gallery img:not([hidden]){display:block;margin:12px auto;max-width:88vw;max-height:72dvh;object-fit:contain}
