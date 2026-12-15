@@ -1,7 +1,12 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.5",
+      "note": "Tech Findings is back to full-width, color-coded rows in the original inspection order. All photo thumbnails are visible. Detect Auto reminders stay out of tech review.",
+      "date": "2026-12-15"
+    },
     {
       "version": "1.0.4",
       "note": "Tech Findings now shows urgent, monitor and passed totals, a two-column layout and photo galleries. Detect Auto maintenance reminders stay out of tech review while technician comments remain visible.",
@@ -30,6 +35,6 @@
   ],
   "candidate": {
     "base": "1.0.1",
-    "sha256": "1437599e85f0ebe8387ef2052971b257f044929cafcaa39cd938f1810d16f424"
+    "sha256": "2b5d259c97996251ec7fd55d80029662a9f1cd88465dd50dd6b942e002f57f4e"
   }
 }
