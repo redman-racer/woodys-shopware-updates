@@ -1,0 +1,16 @@
+{
+  "edition": "tech",
+  "version": "1.0.0",
+  "channel": "development",
+  "history": [
+    {
+      "version": "1.0.0",
+      "note": "Technician pilot with 102 inspection Quick Adds for Create and Edit Finding, PIN switching, personal and shared technician follow-ups, and Messages across locations.",
+      "date": "2026-12-16"
+    }
+  ],
+  "candidate": {
+    "base": "0.0.0",
+    "sha256": "583006962dbc052bbe50386c9a2cdf40dc697c23aec64dbaa128c53c4bbc727a"
+  }
+}
