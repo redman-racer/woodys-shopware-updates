@@ -1,7 +1,12 @@
 {
-  "version": "1.0.16",
+  "version": "1.0.17",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.17",
+      "note": "The designated Office development tester can try inspection Quick Adds in Create Finding and Edit Finding without switching roles or losing Office tools.",
+      "date": "2026-12-16"
+    },
     {
       "version": "1.0.16",
       "note": "Technician PINs now accept 4 or more digits with no fixed maximum. Tap Unlock or press Enter when finished. Existing six-digit PINs still work.",
@@ -80,6 +85,6 @@
   ],
   "candidate": {
     "base": "1.0.14",
-    "sha256": "6a0604d6c4f1f61c26873e723c8fdb1e51c9e1948c0282450343f21e8dd1f20c"
+    "sha256": "0efc52c670c2548c30ebc75607541a84b45b79765bfb2be622a7d8ca8ea73888"
   }
 }

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.16
+// @version      1.0.17
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -36,8 +36,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.16","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
-const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.0","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.17","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
+const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.1","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.0","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 inspection:function(WT){
 
@@ -70,7 +70,8 @@ inspection:function(WT){
     el(root,'style',':host{display:block;margin:-6px 0 16px;color:#17363b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}section{padding:12px;background:#f3f8f7;border:1px solid #d1e3df;border-radius:9px}header,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}header{justify-content:space-between;margin-bottom:7px}.step{max-height:min(36vh,320px);overflow:auto;overscroll-behavior:contain}.row+div,.step:not(:empty){margin-top:9px}button,summary{font:inherit;font-weight:550;cursor:pointer;padding:9px 12px;background:white;color:#115b56;border:1px solid #aacbc6;border-radius:7px;min-height:40px;touch-action:manipulation}button:hover,summary:hover{border-color:#11685f;background:#dff2ef}button:focus-visible,summary:focus-visible{outline:2px solid #1476b7;outline-offset:-2px}.chosen,.main{background:#11655e;color:white;border-color:#11655e}.chosen:hover,.main:hover{background:#094e49}button:disabled{opacity:.45}.sub{background:transparent;border-color:transparent;font-size:13px;padding:5px;min-height:26px}.guide{margin:8px 0;font-weight:600}details{margin:8px 0}summary{padding:6px;min-height:32px;border:none;background:transparent}.status{color:#705115;margin-top:6px}.status:empty,[hidden]{display:none}output{font-size:19px;font-weight:600}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:300px}.exact{margin:6px 0}.readings button{min-width:50px;flex:1 0 auto}@media(max-width:560px){button{font-size:13px;padding:10px;min-height:44px}section{padding:8px}}');
     const wrap=el(root,'section'),head=el(wrap,'header');
     el(head,'strong','Quick Add');
-    const person=btn(head,'',()=>WT.switchOperator(),'sub');
+    const person=WT.inspectionPreview?null:btn(head,'',()=>WT.switchOperator(),'sub');
+    if(WT.inspectionPreview)el(head,'small','Office preview');
     const picks=el(wrap,'div','','row'),more=el(wrap,'div','','row'),step=el(wrap,'div','','step'),status=el(wrap,'div','','status');
     status.setAttribute('role','status');
     more.hidden=true;
@@ -170,7 +171,7 @@ inspection:function(WT){
       toggle.setAttribute('aria-expanded','false');
     }
     if(cat.id===23)el(wrap,'small','Add in priority order. Match the inspection color to the first item.');
-    return {host,ta,cat,update(){person.textContent=WT.operatorName();}};
+    return {host,ta,cat,update(){if(person)person.textContent=WT.operatorName();}};
   }
   // Shop-Ware retains the custom element while replacing the Ant dialog.
   let current,observed;
@@ -13766,7 +13767,8 @@ const sameRole=()=>(initial?.role||'office')===(station?.role||'office')&&(initi
 const activeStation=()=>!!(sameRole()&&initial?.approved&&station?.approved&&initial.token===station.token&&initial.shopId===station.shopId&&onSite());
 const started=get('started',false);
 const isTech=()=>station?.role==='tech';
-const available=id=>isTech()?['inspection','follow','messenger'].includes(id):id!=='inspection';
+const officePreview=()=>edition==='office'&&channel==='development'&&station?.approved&&station.role==='office'&&station.inspectionPreview===true;
+const available=id=>isTech()?['inspection','follow','messenger'].includes(id):id!=='inspection'||officePreview();
 const requiresShop=id=>!available(id)||(isTech()&&id!=='inspection'&&!operatorValid())||(id==='today'&&!shop?.hours)||(id==='hazard'&&!shop?.price)||
   (id==='messenger'&&(!station?.messenger||station.endpoint!==registrationURL));
 const paused=id=>policy.disabled.includes(id)||policy.disabled.includes(edition+'.'+id);
@@ -13803,7 +13805,7 @@ function start(f){
   function track(o){onStop(id,()=>o.disconnect?o.disconnect():o.close());return o;}
   running.set(id,true);
   try{modules[id]({page,shop,shopPath:'/shops/'+initial.shopId,profileKey,mapping,canEdit,active,enabled,onStop,guard,track,
-    person:who?.id,operatorName,switchOperator,
+    person:who?.id,operatorName,switchOperator,inspectionPreview:id==='inspection'&&officePreview(),
     setFollowDock:id==='follow'?setFollowDock:null,
     messenger:id==='messenger'&&initial.endpoint===registrationURL?{
       ready:()=>active()&&station.messenger,shopId:initial.shopId,scope,
@@ -13864,6 +13866,7 @@ function storeRegistration(device,result){
     (p.rates&&!(p.rates.price>=p.rates.cost&&p.rates.cost>0&&p.rates.price<=100))))throw Error('Invalid shop settings.');
   if(edition==='tech'&&!result.role)throw Error('Technician setup requires the updated dashboard.');
   const next={role:result.role||device.role||'office',mode:result.mode||device.mode||'shared',owner:result.owner??device.owner??'',
+    inspectionPreview:result.inspectionPreview===true,
     network:result.network||device.network,people:result.people||[],token:device.token,endpoint:device.endpoint,label:result.label,shopId:result.shopId,messenger:result.approved&&result.messenger===true,
     approved:result.approved,follow:result.approved&&result.follow===true,rights:result.approved?result.rights:[],shop:p?{...p.goals,...p.rates}:null,
     rev:p?.rev||0,revisions:p?.revisions||{},jobs:p?.jobs||{},fluids:p?.fluids||{}};
@@ -13880,6 +13883,7 @@ function storeRegistration(device,result){
     if(dialog?.open&&section==='Settings')render();
     if(!next.approved||prev?.messenger&&!next.messenger)stopChanged();
     operatorUI?.refresh();
+    syncInspectionPreview(prev);
     if(!prev?.messenger&&next.messenger)startMessengerAfterCheck();
   }
   save('reported',Date.now());save('reportFailed',false);
@@ -13995,6 +13999,12 @@ async function shareSettings(areas,values){
   storeRegistration(device,result);
   notice='Published for Shop '+id+'. Reload after saving your work.';
 }
+function syncInspectionPreview(prev){
+  if(prev?.inspectionPreview===station?.inspectionPreview||isTech())return;
+  if(officePreview()&&activeStation())start(names.get('inspection'));
+  else if(running.has('inspection'))stopChanged();
+  if(dialog?.open&&section==='Features')render();
+}
 function startMessengerAfterCheck(){
   // First check-in on an upgraded installation. Do not restart a stopped feature.
   if(!started||!activeStation()||running.has('messenger')||!wanted('messenger'))return;
@@ -14010,6 +14020,7 @@ receive('station',s=>{
   else operatorUI?.refresh();
   if(!s?.approved||!prev?.approved||prev.rev!==s.rev||prev.token!==s.token||JSON.stringify(prev.rights)!==JSON.stringify(s.rights))dirty=true;
   if(!s?.approved||!s.messenger||!activeStation())stopChanged();
+  syncInspectionPreview(prev);
   if(!prev?.messenger&&s?.messenger)startMessengerAfterCheck();
   if(dialog?.open&&section==='Settings'&&!busy)render();showStatus();
 });
