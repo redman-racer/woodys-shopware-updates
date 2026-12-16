@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.13
+// @version      1.0.14
 // @description  Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/stable.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/stable.user.js
@@ -32,7 +32,7 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"stable","version":"1.0.13","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const BUILD={"channel":"stable","version":"1.0.14","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
 const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
@@ -3537,7 +3537,7 @@ quick:function(WT){
   const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
   const keyOf = s => clean(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const visible = el => !!el && !!el.getClientRects().length;
-  const shop = $('a[href^="/shops/"]')?.getAttribute('href') || location.host;
+  const shop = WT.shopPath;
   const storeKey = WT.profileKey('woodys.quick-add.v1.' + shop);
   const attemptKey = () => storeKey + '.unverified.' + location.pathname;
   const defaults = ['Wheel Alignment', 'Fuel Induction Service', 'Brake Fluid Service',
@@ -8730,7 +8730,7 @@ follow:function(WT){
     else if (!due.length) node(box,'p','No ROs due today.');
   }
   const goalFields = Object.entries({hours:'Daily labor hours',align:'Daily alignments',pm:'Daily BG services',sales:'Weekly sales ($)',aro:'Average RO ($)',margin:'Parts margin (%)',discount:'Discount limit (%)'}).map(([key,label])=>[key,label,WT.shop?.[key]]);
-  const goalsKey = () => WT.profileKey('woodys.shop.goals.' + (document.querySelector('a[href^="/shops/"]')?.pathname || location.hostname));
+  const goalsKey = () => WT.profileKey('woodys.shop.goals.' + WT.shopPath);
   function shopGoals() {
     let saved;
     try { saved = JSON.parse(localStorage.getItem(goalsKey())); } catch {}
@@ -8837,7 +8837,7 @@ follow:function(WT){
   async function refreshDashboard(force = false) { if(!WT.enabled('today')) return;
     if (dashboardRun || !todayView) return;
     const now = new Date(), today = dayKey(now);
-    const shop = document.querySelector('nav a[href^="/shops/"]')?.pathname || location.hostname;
+    const shop = WT.shopPath;
     const legacyKey = 'woodys.today.v3.' + shop;
     const key = 'woodys.today.v4.' + location.host + '.' + shop;
     const start = new Date(now);
@@ -10878,7 +10878,7 @@ workflow:function(WT){
     document.head.append(style);
 
     const read = (node, selector) => node.querySelector(selector)?.textContent.trim() || '';
-    const shopPath = document.querySelector('a[href^="/shops/"]')?.pathname || location.hostname;
+    const shopPath = WT.shopPath;
     const settingsKey = 'woodys.workflow.hours.' + shopPath;
     const catalogKey = settingsKey + '.statuses';
     const defaults = ['Checked In', 'In Queue - Diag/Inspect', 'In Queue - Approved',
@@ -11208,7 +11208,7 @@ workflow:function(WT){
     const meter = labor.querySelector('progress');
     const laborStatus = labor.querySelector('span');
     const laborRefresh = labor.querySelector('button');
-    const goalsKey = () => WT.profileKey('woodys.shop.goals.' + (document.querySelector('a[href^="/shops/"]')?.pathname || location.hostname));
+    const goalsKey = () => WT.profileKey('woodys.shop.goals.' + WT.shopPath);
     const fmtHours = new Intl.NumberFormat(undefined,{maximumFractionDigits:2});
     const dateKey = date => [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
     let laborDate = '', laborRequest, laborResult, lastRead = 0, laborEngine, laborTimer;
@@ -11216,7 +11216,7 @@ workflow:function(WT){
     let laborPhase = 'loading';
     const hourSnapshots = new Map();
     function snapshotPrefix() {
-        const shop = document.querySelector('a[href^="/shops/"]')?.pathname;
+        const shop = WT.shopPath;
         return shop && 'woodys.schedule.hours.v1.'+shop+'.';
     }
     function getSnapshot(key) {
@@ -13176,16 +13176,40 @@ function publisher(){
     await shareSettings(chosen,Object.fromEntries(Object.entries(inputs).map(([k,n])=>[k,n.valueAsNumber])));
   },'primary');
 }
+function registration(){
+  const idField=line('Shop ID','').lastElementChild;
+  const help=node('p',content,'Waiting for Shop-Ware to identify this location. If no number appears, go to ','registration-help');
+  const jobs=node('a',help,'Open Jobs');jobs.href='/work_orders/open_jobs';jobs.target='_blank';jobs.rel='noopener noreferrer';
+  help.append(' (new tab), check your location and register there.');
+  const input=node('input',content);input.type='text';input.placeholder='Workstation name';input.maxLength=31;input.autocomplete='off';input.setAttribute('aria-label',input.placeholder);
+  const register=button(content,'Register',async()=>{
+    error.textContent='';input.disabled=true;register.textContent='Registering…';
+    try{await enroll(input.value,idField.textContent);}
+    catch(e){error.textContent=e.message||'Registration failed. Try again.';}
+    finally{input.disabled=false;register.textContent='Register';}
+  },'primary');
+  const error=node('p',content,'','registration-error');error.setAttribute('role','alert');
+  input.oninput=()=>{error.textContent='';};
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();register.click();}};
+  function updateShop(){
+    const id=currentShopId();
+    const label=id||'Not detected';
+    if(idField.textContent!==label)idField.textContent=label;
+    help.hidden=!!id;register.disabled=!id;
+  }
+  updateShop();
+  // Keep the typed name when Shop-Ware supplies its location after the dialog opens.
+  const timer=setInterval(()=>{
+    if(!dialog.open||!input.isConnected)clearInterval(timer);
+    else if(!busy)updateShop();
+  },500);
+}
 function settings(){
-  const id=currentShopId();
   node('h3',content,'Workstation');
   if(!station?.token){
     node('p',content,'Enter a name your administrator will recognize. Registration sends this label, your Shop-Ware shop ID, version and channel to the private dashboard. Each check-in records the time.');
     if(!started)node('p',content,'Upgrading from individual scripts? Disable the old entries and import your backup below first. New computers can skip the import.');
-    line('Shop ID',id||'Open a page with your shop in the navigation');
-    const input=node('input',content);input.type='text';input.placeholder='Workstation name';input.maxLength=31;input.autocomplete='off';input.setAttribute('aria-label',input.placeholder);
-    const register=button(content,'Register',()=>enroll(input.value),'primary');
-    input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();register.click();}};
+    registration();
   }else{
     line('Computer',station.label);
     line('Shop ID',station.shopId||'Checking…');
@@ -13193,7 +13217,7 @@ function settings(){
       node('p',content,'Waiting for your administrator to approve this computer in the Workstations sheet. This page checks every minute. Reload after approval.');
     }else if(station.approved===undefined){
       node('p',content,'Updating this computer’s registration. Check in to finish setup.');
-    }else if(station.shopId!==id){
+    }else if(station.shopId!==currentShopId()){
       node('p',content,'This workstation belongs to a different shop. Switch back to the registered shop or use a separate browser profile.');
     }else{
       line('Access','Approved');
@@ -13261,7 +13285,7 @@ function render(){
   }
   showStatus();
 }
-const STYLE=":host {all:initial;color-scheme:light}\n*{box-sizing:border-box}\ndialog{border:0;border-radius:16px;padding:0;background:#fff;color:#172838;font:14px/1.45 system-ui,sans-serif;width:min(650px,94vw);max-height:91vh;box-shadow:0 18px 70px #05142c55;overflow:hidden}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#0e203878}\nheader,.row,nav{display:flex;align-items:center;gap:12px}\nheader{background:#122d44;color:#fff;padding:17px 21px;flex-shrink:0}\n.logo{display:grid;place-items:center;background:#ffbf56;color:#122d44;border-radius:10px;font:900 23px system-ui;width:42px;height:42px}\nstrong{font-size:20px;letter-spacing:-.5px}\nsmall{display:block;font-size:12px;color:#51667b;margin-top:2px;font-weight:400}\nheader small{color:#c7e0e9;text-transform:capitalize}\n.status,footer{padding:10px 22px;background:#e8f5f2;color:#0d594f;font-size:13px;font-weight:600}\nnav{gap:3px;padding:6px 12px 0;overflow:auto;border-bottom:1px solid #d8e0e8;flex-shrink:0}\nbutton,input,a{font:600 13px system-ui;cursor:pointer;border:1px solid #c6d4df;border-radius:7px;background:white;padding:9px 12px;color:#183e57;margin:3px}\nbutton:hover,a:hover{background:#edf5fa}\nbutton:disabled,input:disabled{cursor:default;opacity:.5}\nbutton.primary,.launch{background:#09695e;color:#fff;border-color:#09695e}\nbutton.primary:hover,.launch:hover{background:#075048}\n.close{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff66}\n.close:hover{background:#ffffff20}\nnav button{border-radius:0;border:0;border-bottom:3px solid transparent;margin:0;white-space:nowrap;padding:10px}\nnav button[aria-pressed=true]{color:#08695b;border-color:#08695b}\nmain{overflow:auto;min-height:150px;padding:6px 22px 19px;overscroll-behavior:contain}\n.row{justify-content:space-between;border-bottom:1px solid #e5ebf1;padding:10px 2px;font-weight:600}\n.row.child{padding-left:24px;font-weight:500}\n.row b{text-align:right;font-size:13px}\nlabel{cursor:pointer}\ninput[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:22px;background:#a4b2c0;border:0;padding:3px}\ninput[type=checkbox]:checked{background:#087764}\ninput[type=checkbox]::before{content:\"\";display:block;background:white;width:16px;height:16px;border-radius:100%}\ninput[type=checkbox]:checked::before{transform:translateX(16px)}\nsummary{cursor:pointer;font-weight:600;padding:12px 0;color:#09695e}\ninput[type=number]{width:125px;cursor:text;font-weight:400}\ninput[type=text]{cursor:text;width:min(280px,93%);font-weight:400}\nh3{font-size:15px;margin:18px 0 6px}\np{color:#475e72;margin:8px 0 13px}\nfooter{background:#f1f5f9;color:#344b60}\n.launch{position:fixed;bottom:12px;left:12px;z-index:2147483000;box-shadow:0 3px 9px #10243230}\n";
+const STYLE=":host {all:initial;color-scheme:light}\n*{box-sizing:border-box}\ndialog{border:0;border-radius:16px;padding:0;background:#fff;color:#172838;font:14px/1.45 system-ui,sans-serif;width:min(650px,94vw);max-height:91vh;box-shadow:0 18px 70px #05142c55;overflow:hidden}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#0e203878}\nheader,.row,nav{display:flex;align-items:center;gap:12px}\nheader{background:#122d44;color:#fff;padding:17px 21px;flex-shrink:0}\n.logo{display:grid;place-items:center;background:#ffbf56;color:#122d44;border-radius:10px;font:900 23px system-ui;width:42px;height:42px}\nstrong{font-size:20px;letter-spacing:-.5px}\nsmall{display:block;font-size:12px;color:#51667b;margin-top:2px;font-weight:400}\nheader small{color:#c7e0e9;text-transform:capitalize}\n.status,footer{padding:10px 22px;background:#e8f5f2;color:#0d594f;font-size:13px;font-weight:600}\nnav{gap:3px;padding:6px 12px 0;overflow:auto;border-bottom:1px solid #d8e0e8;flex-shrink:0}\nbutton,input,a{font:600 13px system-ui;cursor:pointer;border:1px solid #c6d4df;border-radius:7px;background:white;padding:9px 12px;color:#183e57;margin:3px}\nbutton:hover,a:hover{background:#edf5fa}\nbutton:disabled,input:disabled{cursor:default;opacity:.5}\nbutton.primary,.launch{background:#09695e;color:#fff;border-color:#09695e}\nbutton.primary:hover,.launch:hover{background:#075048}\n.close{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff66}\n.close:hover{background:#ffffff20}\nnav button{border-radius:0;border:0;border-bottom:3px solid transparent;margin:0;white-space:nowrap;padding:10px}\nnav button[aria-pressed=true]{color:#08695b;border-color:#08695b}\nmain{overflow:auto;min-height:150px;padding:6px 22px 19px;overscroll-behavior:contain}\n.row{justify-content:space-between;border-bottom:1px solid #e5ebf1;padding:10px 2px;font-weight:600}\n.row.child{padding-left:24px;font-weight:500}\n.row b{text-align:right;font-size:13px}\nlabel{cursor:pointer}\ninput[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:22px;background:#a4b2c0;border:0;padding:3px}\ninput[type=checkbox]:checked{background:#087764}\ninput[type=checkbox]::before{content:\"\";display:block;background:white;width:16px;height:16px;border-radius:100%}\ninput[type=checkbox]:checked::before{transform:translateX(16px)}\nsummary{cursor:pointer;font-weight:600;padding:12px 0;color:#09695e}\ninput[type=number]{width:125px;cursor:text;font-weight:400}\ninput[type=text]{cursor:text;width:min(280px,93%);font-weight:400}\nh3{font-size:15px;margin:18px 0 6px}\np{color:#475e72;margin:8px 0 13px}\n.registration-help,.registration-error{background:#fff4dc;color:#733d09;border-radius:7px;padding:10px 12px}\n.registration-help a{color:inherit;font-size:inherit;padding:0;margin:0;border:none;background:none}\n.registration-error{background:#fff0eb;color:#8a2d12}\n.registration-error:empty{display:none}\nfooter{background:#f1f5f9;color:#344b60}\n.launch{position:fixed;bottom:12px;left:12px;z-index:2147483000;box-shadow:0 3px 9px #10243230}\n";
 
 const topFrame=window.top===window,shopHost='woody-s-automotive.shop-ware.com';
 const registrationURL='https://script.google.com/macros/s/AKfycbxuqUwvU1_Lhle9ePdaI6OqAiuR2yDLFz_A1Tkchud10SatUrDz8sh5LrBbg0gv6mNP/exec';
@@ -13270,7 +13294,23 @@ const validId=id=>typeof id==='string'&&/^[1-9]\d{0,11}$/.test(id);
 function currentShopId(){
   try{
     const doc=topFrame?document:window.top.document;
-    return doc.querySelector('a[href^="/shops/"]')?.pathname.match(/^\/shops\/([1-9]\d{0,11})\/?$/)?.[1]||'';
+    // Staff without a shop settings link can still have a current shop model.
+    let active='';
+    try{
+      const page=typeof unsafeWindow==='undefined'?window:unsafeWindow;
+      const model=(topFrame?page:page.top).Shopware?.currentShop;
+      const id=model?.get?.('id')??model?.id??model?.attributes?.id;
+      if(typeof id==='string'||Number.isSafeInteger(id))active=String(id);
+    }catch{} // The model may still be initializing.
+    const shops=new Set();
+    for(const link of doc.querySelectorAll('nav a[href*="/shops/"],[role="navigation"] a[href*="/shops/"]')){
+      if(link.origin!==doc.location.origin)continue;
+      const id=link.pathname.match(/^\/shops\/([1-9]\d{0,11})\/?$/)?.[1];
+      if(id)shops.add(id);
+    }
+    // Never guess from an order, a saved registration or the first shop in a list.
+    if(validId(active))return !shops.size||shops.has(active)?active:'';
+    return shops.size===1?shops.values().next().value:'';
   }catch{return '';}
 }
 const idKey='woody-tools.v1.',key=name=>idKey+name;
@@ -13306,10 +13346,12 @@ const stopped=new Set(),running=new Map(),errors=new Set(),cleanup=new Map();
 const enabled=id=>started && !stopped.has(id)&&wanted(id);
 let dirty=false,notice='',section='Features',dialog,content,nav,status,alertBox,busy=false,checking=false;
 function stopChanged(){
-  for(const f of features)if(!wanted(f.id)&&!stopped.has(f.id)){
+  // A policy check can finish before the location loads. Only stop tools that
+  // started. New tools still check the latest policy and profile in start().
+  for(const f of features)if(running.has(f.parent||f.id)&&!wanted(f.id)&&!stopped.has(f.id)){
     stopped.add(f.id);
     for(const fn of cleanup.get(f.id)||[])try{fn();}catch{errors.add(f.id);}
-    if(running.has(f.id)||f.parent&&running.has(f.parent))dirty=true;
+    dirty=true;
   }
   showStatus();
 }
@@ -13328,7 +13370,7 @@ function start(f){
   };
   function track(o){onStop(id,()=>o.disconnect?o.disconnect():o.close());return o;}
   running.set(id,true);
-  try{modules[id]({page,shop,profileKey,mapping,canEdit,active,enabled,onStop,guard,track,
+  try{modules[id]({page,shop,shopPath:'/shops/'+initial.shopId,profileKey,mapping,canEdit,active,enabled,onStop,guard,track,
     setFollowDock:id==='follow'?setFollowDock:null,
     messenger:id==='messenger'&&initial.endpoint===registrationURL?{
       ready:()=>activeStation()&&station.messenger,shopId:initial.shopId,
@@ -13437,16 +13479,20 @@ function revokeStation(device){
     GM_setValue('woodys.frontdesk.v1',q);
   });
 }
-async function enroll(name){
+async function enroll(name,displayedId){
   const label=name.trim(),shopId=currentShopId();
-  if(!validId(shopId))throw Error('Open a Shop-Ware page with your current shop in the navigation first.');
+  if(!validId(shopId)||shopId!==displayedId)throw Error('The location changed. Check the Shop ID and try again.');
   if(!/^[\w][\w .-]{0,30}$/.test(label))throw Error('Enter a workstation name of up to 31 letters, numbers, spaces, periods, underscores or dashes.');
   if(get('registeredShop',shopId)!==shopId)throw Error('Use a separate Chrome profile for another shop to keep follow-ups and local records separate.');
   if(get('station',null)?.token)throw Error('Already registered. Reload this tab.');
-  if(!get('started',false)&&!confirm('Ready to set up this profile? If you had old scripts, make sure they are disabled and your follow-ups have been imported.'))return;
+  if(!get('started',false)&&!confirm('Register '+label+' for Shop '+shopId+'? If you had old scripts, make sure they are disabled and your follow-ups have been imported.'))
+    throw Error('Registration canceled. Click Register and choose OK to send your request.');
+  if(currentShopId()!==shopId)throw Error('The location changed. Check the Shop ID and try again.');
   const token=get('registrationToken',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
   save('registrationToken',token);
-  const result=await jsonRequest(registrationURL,{action:'register',label,shopId,token,version,channel});
+  let result;
+  try{result=await jsonRequest(registrationURL,{action:'register',label,shopId,token,version,channel});}
+  catch{throw Error('Could not confirm registration with Google. Check your connection and retry with the same name.');}
   if(result.duplicate)throw Error('That name is already registered at this shop. Choose another name or ask the administrator to revoke the old entry.');
   if(result.full)throw Error('The dashboard is full. Ask your administrator to remove old entries.');
   if(!result.ok)throw Error('Registration failed. Check the name and try again.');
@@ -13540,8 +13586,9 @@ function ready(){
   mount();
   check();report();
   if(initial?.approved&&!currentShopId()){
-    const wait=new MutationObserver(()=>{if(currentShopId()){wait.disconnect();activate();showStatus();}});
-    wait.observe(document.body,{childList:true,subtree:true});setTimeout(()=>wait.disconnect(),20000);
+    // Shop-Ware can finish loading its model without changing the page markup.
+    const wait=setInterval(()=>{if(currentShopId()){clearInterval(wait);activate();showStatus();}},500);
+    setTimeout(()=>clearInterval(wait),60000);
   }
   setInterval(()=>{if(!document.hidden&&get('station',null)?.approved===false)report();},60000);
   setInterval(()=>{if(!document.hidden){check();report();}},300000);

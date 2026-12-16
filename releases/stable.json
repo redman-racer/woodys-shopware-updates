@@ -1,7 +1,12 @@
 {
-  "version": "1.0.13",
+  "version": "1.0.14",
   "channel": "stable",
   "history": [
+    {
+      "version": "1.0.14",
+      "note": "Workstation setup now reads the active Shop-Ware location when the shop link is missing. Settings keeps the entered name while loading, shows what to do if the Shop ID is missing and explains registration errors beside Register.",
+      "date": "2026-12-16"
+    },
     {
       "version": "1.0.13",
       "note": "BG Fluid Specs waits for the VIN tab and Lookup button to be ready before submitting the VIN. If the guide is slow, retry from the repair order or choose the vehicle manually.",

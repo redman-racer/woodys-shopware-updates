@@ -1,5 +1,9 @@
 # Stable updates
 
+## 1.0.14 · 2026-12-16
+
+Workstation setup now reads the active Shop-Ware location when the shop link is missing. Settings keeps the entered name while loading, shows what to do if the Shop ID is missing and explains registration errors beside Register.
+
 ## 1.0.13 · 2026-12-16
 
 BG Fluid Specs waits for the VIN tab and Lookup button to be ready before submitting the VIN. If the guide is slow, retry from the repair order or choose the vehicle manually.
