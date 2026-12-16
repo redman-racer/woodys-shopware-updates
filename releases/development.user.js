@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.15
+// @version      1.0.16
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -36,7 +36,7 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.15","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
+const BUILD={"channel":"development","version":"1.0.16","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
 const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.0","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 inspection:function(WT){
@@ -13589,7 +13589,7 @@ function mountOperators(){
   if(operatorUI)return;
   const host=document.createElement('div');host.id='woodys-operator';
   const root=host.attachShadow({mode:'closed'});document.documentElement.append(host);
-  node('style',root,':host{all:initial;color:#183337;font:14px/1.4 system-ui,sans-serif;color-scheme:light;position:fixed;right:14px;top:10px;z-index:2147483646}*{box-sizing:border-box}button,input{font:inherit;border:1px solid #bfd4d2;border-radius:9px;padding:10px;color:inherit;background:white}button{font-weight:600;cursor:pointer;min-height:42px}button:hover{background:#e4f3f1}button:focus-visible{outline:3px solid #328db6}button:disabled{opacity:.5;cursor:wait}[hidden]{display:none!important}.bar{display:flex;align-items:center;gap:3px;box-shadow:0 2px 9px #0003;background:white;border-radius:11px;padding:3px}.bar button{min-height:36px;padding:7px 12px;border:none}.bar button:first-child,.active{background:#0e625d;color:white}.bar.locked button:first-child{background:#34495d}.bar.borrow button:first-child{background:#a44412}dialog{border:0;border-radius:17px;width:min(405px,95vw);max-height:92vh;padding:20px;color:inherit;box-shadow:0 12px 48px #10283244}dialog::backdrop{background:#132b3466}header{display:flex;align-items:center;justify-content:space-between;font-size:18px}.grid,.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}.keys{grid-template-columns:repeat(3,1fr)}.keys button{font-size:19px;min-height:48px}input{width:100%;text-align:center;font-size:22px;letter-spacing:8px}p{color:#586c71;margin:8px 0}.error{color:#973309}.grid{max-height:32vh;overflow:auto}button.active:hover{background:#074e49}footer{display:flex;gap:6px;justify-content:space-between}@media(max-width:600px){:host{top:4px;right:5px}.bar button{font-size:12px;padding:6px}}');
+  node('style',root,':host{all:initial;color:#183337;font:14px/1.4 system-ui,sans-serif;color-scheme:light;position:fixed;right:14px;top:10px;z-index:2147483646}*{box-sizing:border-box}button,input{font:inherit;border:1px solid #bfd4d2;border-radius:9px;padding:10px;color:inherit;background:white}button{font-weight:600;cursor:pointer;min-height:42px}button:hover{background:#e4f3f1}button:focus-visible{outline:3px solid #328db6}button:disabled{opacity:.5;cursor:default}form .active{width:100%;min-height:46px;font-size:16px}[hidden]{display:none!important}.bar{display:flex;align-items:center;gap:3px;box-shadow:0 2px 9px #0003;background:white;border-radius:11px;padding:3px}.bar button{min-height:36px;padding:7px 12px;border:none}.bar button:first-child,.active{background:#0e625d;color:white}.bar.locked button:first-child{background:#34495d}.bar.borrow button:first-child{background:#a44412}dialog{border:0;border-radius:17px;width:min(405px,95vw);max-height:92vh;padding:20px;color:inherit;box-shadow:0 12px 48px #10283244}dialog::backdrop{background:#132b3466}header{display:flex;align-items:center;justify-content:space-between;font-size:18px}.grid,.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}.keys{grid-template-columns:repeat(3,1fr)}.keys button{font-size:19px;min-height:48px}input{width:100%;text-align:center;font-size:22px;letter-spacing:8px}p{color:#586c71;margin:8px 0}.error{color:#973309}.grid{max-height:32vh;overflow:auto}button.active:hover{background:#074e49}footer{display:flex;gap:6px;justify-content:space-between}@media(max-width:600px){:host{top:4px;right:5px}.bar button{font-size:12px;padding:6px}}');
   function action(p,text,fn){const b=node('button',p,text);b.type='button';b.onclick=fn;return b;}
   const bar=node('div',root,'','bar'),user=action(bar,'',switchOperator);
   const done=action(bar,'',()=>{endOperator();switchOperator();});
@@ -13597,9 +13597,10 @@ function mountOperators(){
   const head=node('header',d),title=node('strong',head);
   action(head,'×',()=>d.close()).setAttribute('aria-label','Close switcher');
   const tip=node('p',d),grid=node('div',d,'','grid'),form=node('form',d);
-  const pin=node('input',form);pin.type='password';pin.inputMode='none';pin.maxLength=6;
-  pin.setAttribute('aria-label','Six-digit PIN');pin.autocomplete='off';
+  const pin=node('input',form);pin.type='password';pin.inputMode='none';
+  pin.setAttribute('aria-label','PIN (4 or more digits)');pin.autocomplete='off';
   const pad=node('div',form,'','keys'),err=node('p',d,'','error');err.setAttribute('role','alert');
+  const submit=node('button',form,'Unlock','active');submit.type='submit';
   const footer=node('footer',d);
   action(footer,'Other technician',()=>choose(''));
   action(footer,'Refresh names',async()=>{await report(true);if(d.open)choose('');});
@@ -13609,11 +13610,15 @@ function mountOperators(){
     done.textContent=ownerName()&&operator?.guest?'Return to '+ownerName():operator?.guest?'Done':'Lock';
     bar.className='bar '+(!operator?'locked':operator.guest?'borrow':'');
   }
+  function updatePin(){
+    submit.disabled=pending||!/^\d{4,}$/.test(pin.value);
+    if(!pending)err.textContent=/\D/.test(pin.value)?'Use numbers only.':'';
+  }
   function choose(id){
-    selected=id;pin.value='';err.textContent='';
+    selected=id;pin.value='';updatePin();
     const people=station.people||[],name=people.find(u=>u.id===id)?.label;
     title.textContent=name?'Unlock '+name:'Choose technician';
-    tip.textContent=name?'Enter your six-digit PIN.':people.length?'Select your name to unlock messages and follow-ups.':'Ask the dashboard owner to add technicians at this location.';
+    tip.textContent=name?'Enter your PIN (4 or more digits).':people.length?'Select your name to unlock messages and follow-ups.':'Ask the dashboard owner to add technicians at this location.';
     grid.hidden=!!name;form.hidden=!name;grid.replaceChildren();
     for(const u of people){
       const b=action(grid,u.label+(u.id===station.owner?' · Main':''),()=>choose(u.id));
@@ -13629,10 +13634,12 @@ function mountOperators(){
     for(const id of ['follow','messenger']){stopped.delete(id);start(names.get(id));}
   }
   async function unlock(){
-    if(!selected||pending||!/^\d{6}$/.test(pin.value))return;
+    updatePin();
+    if(!selected||submit.disabled)return;
     pending=true;const person=selected,epoch=++restoreEpoch;
     const enc=new TextEncoder(),value=enc.encode(pin.value);
-    pin.value='';err.textContent='Checking PIN…';
+    pin.value='';pin.readOnly=true;submit.disabled=true;err.textContent='Checking PIN…';
+    for(const b of footer.children)b.disabled=true;
     try{
       const k=await crypto.subtle.importKey('raw',value,'PBKDF2',false,['deriveBits']);
       const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('woody-pin-v1:'+person),iterations:600000,hash:'SHA-256'},k,256);
@@ -13647,13 +13654,18 @@ function mountOperators(){
         save(opKey,generation);install(res,generation);
       });
     }catch{err.textContent='Could not sign in. Check your connection.';}
-    finally{pending=false;pin.value='';}
+    finally{
+      pending=false;pin.readOnly=false;pin.value='';submit.disabled=true;
+      for(const b of [...footer.children,...grid.children])b.disabled=false;
+      if(d.open&&!form.hidden)pin.focus();
+    }
   }
-  pin.oninput=()=>{pin.value=pin.value.replace(/\D/g,'');unlock();};
+  pin.oninput=updatePin;
   form.onsubmit=e=>{e.preventDefault();unlock();};
   for(const label of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫'])action(pad,label,()=>{
     if(pending)return;
-    pin.value=label==='Clear'?'':label==='⌫'?pin.value.slice(0,-1):pin.value+label;unlock();
+    pin.value=label==='Clear'?'':label==='⌫'?pin.value.slice(0,-1):pin.value+label;
+    updatePin();pin.focus();
   });
   d.addEventListener('keydown',e=>e.stopPropagation());
   d.addEventListener('close',()=>{pin.value='';});

@@ -11,7 +11,7 @@ Use one enabled installer per Chrome profile. Register the workstation from Open
 ### Technician stations
 
 - In **Create Finding** or **Edit Finding**, tap a suggestion under **Quick Add**. **More** shows additional responses. Complete the prompts to add the wording to the existing Note. Review and edit it in Shop-Ware. Saving or publishing is always your choice.
-- Quick Add is available while locked. Choose your name and enter your six-digit PIN to unlock follow-ups and messages. Check the name before you start. Use **Return**, **Done** or **Lock** when finished. Borrowed and shared sessions lock after ten minutes of inactivity. Switching technicians leaves the Shop-Ware login and unsaved finding in place.
+- Quick Add is available while locked. Choose your name, enter your PIN and tap **Unlock** or press Enter for follow-ups and messages. PINs can contain four or more digits with no fixed maximum. Existing six-digit PINs keep working. Check the name before you start. Use **Return**, **Done** or **Lock** when finished. Borrowed and shared sessions lock after ten minutes of inactivity. Switching technicians leaves the Shop-Ware login and unsaved finding in place.
 - **Just me** keeps a follow-up in your queue across approved technician stations at this location. **Everyone in the shop** shares it with technicians here. Office staff have a separate queue.
 
 ### Messages

@@ -1,7 +1,12 @@
 {
-  "version": "1.0.15",
+  "version": "1.0.16",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.16",
+      "note": "Technician PINs now accept 4 or more digits with no fixed maximum. Tap Unlock or press Enter when finished. Existing six-digit PINs still work.",
+      "date": "2026-12-16"
+    },
     {
       "version": "1.0.15",
       "note": "Office pilot with a location directory, direct and group chats across shops, All and All at Location, restored chats and encrypted drafts, and dashboard-managed workstation roles.",
@@ -75,6 +80,6 @@
   ],
   "candidate": {
     "base": "1.0.14",
-    "sha256": "45eba73c1c6686f9667072fc2491a01aa050736734f5716058ab2a9d09b3ceb5"
+    "sha256": "6a0604d6c4f1f61c26873e723c8fdb1e51c9e1948c0282450343f21e8dd1f20c"
   }
 }
