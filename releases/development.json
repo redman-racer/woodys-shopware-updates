@@ -1,7 +1,12 @@
 {
-  "version": "1.0.12",
+  "version": "1.0.13",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.13",
+      "note": "BG Fluid Specs waits for the VIN tab and Lookup button to be ready before submitting the VIN. If the guide is slow, retry from the repair order or choose the vehicle manually.",
+      "date": "2026-12-16"
+    },
     {
       "version": "1.0.12",
       "note": "Woody’s Messenger adds Friends beside Follow-ups, direct and group messages, All Shop, availability, unread badges and RO links. Drag chat headers sideways or minimize them while you work.",
@@ -59,7 +64,7 @@
     }
   ],
   "candidate": {
-    "base": "1.0.6",
-    "sha256": "9f427149ded53d5e3297e905b7f20584b7527a7556c7aa0c34f39848e7d55f5a"
+    "base": "1.0.12",
+    "sha256": "e3c4ba7b79edf21994cbc6339f292a09b6429351886a3ad9a7d18ca75dcc348f"
   }
 }

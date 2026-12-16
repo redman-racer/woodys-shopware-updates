@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.12
+// @version      1.0.13
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -32,8 +32,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.12","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.5","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.13","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
+const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 due:function(WT){
 
@@ -9749,6 +9749,11 @@ fluids:function(WT){
   'use strict';
   const guide = 'https://dashboard.bgprod.com/bg/tool/serviceguides';
   const lifetime = 30 * 60 * 1000;
+  const waitingForVIN = 'Waiting for BG’s VIN lookup to load…';
+  const lookingUpVIN = 'Looking up BG fluids…';
+  const vinNotReady = 'BG’s VIN controls did not become ready. Retry the VIN lookup or select the vehicle manually.';
+  const vinNoResult = 'BG has not returned a VIN result. Retry the VIN lookup or select the vehicle manually.';
+  const vinDelayed = job => job.status === vinNotReady || /^BG has not returned a VIN result/.test(job.status);
   const clean = value => (value || '').replace(/\s+/g, ' ').trim();
   const norm = value => clean(value).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const txt = element => clean(element?.textContent);
@@ -10003,36 +10008,81 @@ fluids:function(WT){
       box.append(use);
       return;
     }
-    const form = $('#serviceGuideForm') || $('form:has(select[name="service"])');
-    if (!form) {
-      interrupt(job, 'BG did not show the service guide. Check the BG sign-in session, then retry the lookup.', true);
-      return;
+    // BG can mount or replace its tabs after the manager starts at DOMContentLoaded.
+    // Read the current form on each pass, including when validating the final search.
+    const form = () => $('#serviceGuideForm') || $('form:has(select[name="service"])');
+    const field = name => form()?.querySelector('select[name="' + name + '"]');
+    function formButton(selector, label) {
+      const root = form();
+      return root && ($(selector, root) || all('button', root).find(b => txt(b) === label));
     }
+    const vinTab = () => formButton('button[data-tab="vin"]', 'VIN');
+    const manualTab = () => formButton('button[data-tab="makemodel"]', 'Make/Model');
+    const lookupButton = () => formButton('button.sg-lookup-btn', 'Lookup');
+    const vinInput = () => form()?.querySelector('input.sg-vin-input, input[placeholder*="17-digit VIN" i]');
+    const vinValue = () => vinInput()?.value.trim().toUpperCase() || '';
+    const openedAt = Date.now();
+    let manual = !job.vin || job.manual;
+    let timer, searching = false, lookupSent = false;
+    let preparedInput, requestedTab, retryTabAt = 0, notifyAgainAt = 0;
     document.addEventListener('click', WT.guard(event => {
       if (event.target.closest('#vin-search-button')) {
-        sessionStorage.setItem('woodys-bg-submitted-' + token, $('input[placeholder*="17-digit VIN"]')?.value.trim().toUpperCase() || '');
+        sessionStorage.setItem('woodys-bg-submitted-' + token, vinValue());
       }
+      const clicked = event.target.closest('button');
+      if (!clicked || !form()?.contains(clicked)) return;
+      // BG may click its default Make/Model tab during setup.
+      if (event.isTrusted && clicked === manualTab()) manual = true;
+      if (event.isTrusted && clicked === vinTab()) manual = false;
+      if (clicked === lookupButton()) lookupSent = true;
     }), true);
-    const field = name => $('select[name="' + name + '"]', form);
     function select(s, option) {
       if (!option || option.selected) return;
       s.value = option.value;
       (WT.active() && s.dispatchEvent(new Event('change', { bubbles: true })));
     }
-    const service = field('service');
-    if (service) {
+    function selectService() {
+      const service = field('service');
+      if (!service) return true;
       const services = Array.from(service.options);
       select(service, services.find(o => txt(o) === 'Transmission Service') ||
         services.find(o => txt(o) === 'Brake Service'));
+      return service.isConnected && !!service.value;
     }
-    const buttons = all('button', form);
-    const mode = name => buttons.find(b => txt(b) === name);
-    let manual = !job.vin;
-    let timer, searching = false;
+    function beginVIN() {
+      if (!selectService()) return;
+      const tab = vinTab();
+      const now = Date.now();
+      if (tab?.disabled) return;
+      if (tab && !tab.classList.contains('active') && (tab !== requestedTab ||
+          (retryTabAt && now >= retryTabAt && !vinInput()?.getClientRects().length))) {
+        retryTabAt = tab === requestedTab ? 0 : now + 2000;
+        requestedTab = tab;
+        (WT.active() && tab.click());
+      }
+      const input = vinInput();
+      if (!input?.getClientRects().length || input.disabled || input.readOnly) return;
+      if (vinValue() && vinValue() !== job.vin) return;
+      if (input !== preparedInput || !vinValue()) {
+        preparedInput = input;
+        input.value = job.vin;
+        notifyAgainAt = now + 2000;
+        for (const type of ['input', 'keyup', 'change']) (WT.active() && input.dispatchEvent(new Event(type, { bubbles: true })));
+      } else if (notifyAgainAt && now >= notifyAgainAt && lookupButton()?.disabled) {
+        // Event handlers can attach after the input itself. Notify once more, never resubmit.
+        notifyAgainAt = 0;
+        (WT.active() && input.dispatchEvent(new Event('input', { bubbles: true })));
+      }
+      const lookup = lookupButton();
+      if (lookupSent || !lookup?.getClientRects().length || lookup.disabled || vinValue() !== job.vin) return;
+      lookupSent = true;
+      status(lookingUpVIN);
+      (WT.active() && lookup.click());
+    }
     function advanceVIN() {
       if (manual || searching || !job.vin) return;
-      const input = $('input[placeholder*="17-digit VIN"]');
-      if (input?.value.trim().toUpperCase() !== job.vin) return;
+      if (!lookupSent) { beginVIN(); return; }
+      if (vinValue() !== job.vin) return;
       const values = ['year', 'make', 'model', 'engine'].map(name => clean($('#' + name + '-result')?.value));
       if (!values.every(Boolean)) return;
       const [year, make, model, engine] = values;
@@ -10113,24 +10163,16 @@ fluids:function(WT){
     function manualLookup() {
       manual = true;
       sessionStorage.removeItem(selectionKey);
-      (WT.active() && mode('Make/Model')?.click());
+      if (!form()) return;
+      selectService();
+      (WT.active() && manualTab()?.click());
       status('Loading BG vehicle options…');
       syncManualForm();
     }
-    if (job.vin && !job.manual && mode('VIN')) {
-      (WT.active() && mode('VIN').click());
-      const input = $('input[placeholder*="17-digit VIN"]');
-      if (input) {
-        input.value = job.vin;
-        for (const type of ['input', 'keyup', 'change']) (WT.active() && input.dispatchEvent(new Event(type, { bubbles: true })));
-        status('Looking up BG fluids…');
-        const lookup = all('button').find(b => txt(b) === 'Lookup');
-        if (lookup && !lookup.disabled) (WT.active() && lookup.click());
-      } else manualLookup();
+    if (!manual) {
+      status(waitingForVIN);
       box.append(button('Use year / make / model', manualLookup));
-    } else manualLookup();
-    mode('Make/Model')?.addEventListener('click', WT.guard(() => { manual = true; }));
-    mode('VIN')?.addEventListener('click', WT.guard(() => { manual = false; }));
+    }
     // BG updates its selects asynchronously and can replace the form with the guide.
     function stopWatching() {
       clearInterval(timer);
@@ -10141,8 +10183,15 @@ fluids:function(WT){
       if ($('.vehicle-details') && $('.tab-content > .tab-pane')) {
         stopWatching(); box.remove(); startGuide(); return;
       }
-      syncManualForm();
-      advanceVIN();
+      if (searching) return;
+      if (!form()) {
+        if (Date.now() - openedAt >= 15000)
+          interrupt(job, 'BG did not show the service guide. Check the BG sign-in session, then retry the lookup.', true);
+        return;
+      }
+      if (manual && !GM_getValue(jobKey(token))?.manualForm) manualLookup();
+      else if (manual) syncManualForm();
+      else advanceVIN();
     }
     const commands = GM_addValueChangeListener(jobKey(token), WT.guard((_key, _old, next, remote) => {
       if (remote && (next?.formCommand || next?.approvedFit || next?.choice)) advance();
@@ -10447,8 +10496,8 @@ fluids:function(WT){
             'BG did not open the guide. Check the BG sign-in session, then retry the lookup.', true);
         } else if (now - stageSince >= 60000) {
           interrupt(current, 'BG stopped making progress. Retry the lookup or check your BG session.', true);
-        } else if (now - stageSince >= 20000 && current.ready && current.status === 'Looking up BG fluids…') {
-          (WT.active() && GM_setValue(jobKey(id), { ...current, status:'BG has not returned a VIN result. Select by year, make and model here.' }));
+        } else if (now - stageSince >= 20000 && current.ready && [waitingForVIN, lookingUpVIN].includes(current.status)) {
+          (WT.active() && GM_setValue(jobKey(id), { ...current, status:current.status === waitingForVIN ? vinNotReady : vinNoResult }));
         }
         if (!GM_getValue(jobKey(id))?.done) (WT.active() && GM_setValue(pingKey(id), crypto.randomUUID()));
         schedule();
@@ -10459,8 +10508,8 @@ fluids:function(WT){
       if (job.reviewFit) return 'Is this the same vehicle?';
       if (job.choices?.length) return 'Which transmission is installed?';
       if (job.manualForm) return 'Select the vehicle configuration';
-      if (/^BG (returned a different vehicle configuration|has not returned a VIN result)/.test(job.status))
-        return 'Select the vehicle manually';
+      if (vinDelayed(job)) return 'BG VIN lookup delayed';
+      if (/^BG returned a different vehicle configuration/.test(job.status)) return 'Select the vehicle manually';
       return '';
     }
     function vehicleCard(source, vehicle, ...details) {
@@ -10552,6 +10601,7 @@ fluids:function(WT){
               }));
           }
           if (job.manualForm) {
+            if (!job.vin) content.append(el('p', 'Shop-Ware did not provide a complete 17-character VIN for this repair order.'));
             const state = JSON.stringify(job.manualForm);
             function change(name, value) {
               const current = GM_getValue(jobKey(id));
@@ -10607,6 +10657,10 @@ fluids:function(WT){
             }));
             content.append(el('p', job.status), label, select);
           }
+          if (vinDelayed(job)) {
+            content.append(el('p', status));
+            actions.append(button('Retry VIN lookup', () => launch(v, false, id)));
+          }
           if (!job.manualForm) actions.append(button('Select by year, make and model', () => launch(v, true)));
         }
         if (job?.draft && !job.done && !expired) {
@@ -10631,15 +10685,16 @@ fluids:function(WT){
       }
       annotate(v.result);
     }
-    function launch(v, manual = false) {
+    function launch(v, manual = false, retryId = null) {
       if (readRO()?.origin !== v.origin) return;
       const id = crypto.randomUUID();
       const previous = GM_getValue(pendingKey(v.origin));
       const old = previous && GM_getValue(jobKey(previous));
-      if (!manual && active(old) && !old.done) return;
+      if (retryId && (previous !== retryId || !active(old) || old.done || !vinDelayed(old))) return;
+      if (!manual && !retryId && active(old) && !old.done) return;
       const { ro, title, vin, engine, transmission, cache, origin } = v;
       const job = { id, ro, title, vin, engine, transmission, cache, origin, started: Date.now(),
-        manual, status: vin && !manual ? 'Looking up BG fluids…' : 'Loading BG vehicle options…' };
+        manual, status: vin && !manual ? lookingUpVIN : 'Loading BG vehicle options…' };
       (WT.active() && GM_setValue(jobKey(id), job));
       (WT.active() && GM_setValue(pendingKey(origin), id));
       if (previous) {
