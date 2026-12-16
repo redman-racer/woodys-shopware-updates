@@ -1,5 +1,9 @@
 # Stable updates
 
+## 1.0.13 · 2026-12-16
+
+BG Fluid Specs waits for the VIN tab and Lookup button to be ready before submitting the VIN. If the guide is slow, retry from the repair order or choose the vehicle manually.
+
 ## 1.0.12 · 2026-12-15
 
 Woody’s Messenger adds Friends beside Follow-ups, direct and group messages, All Shop, availability, unread badges and RO links. Drag chat headers sideways or minimize them while you work.
