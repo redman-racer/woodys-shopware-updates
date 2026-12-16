@@ -1,7 +1,12 @@
 {
-  "version": "1.0.14",
+  "version": "1.0.15",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.15",
+      "note": "Office pilot with a location directory, direct and group chats across shops, All and All at Location, restored chats and encrypted drafts, and dashboard-managed workstation roles.",
+      "date": "2026-12-16"
+    },
     {
       "version": "1.0.14",
       "note": "Workstation setup now reads the active Shop-Ware location when the shop link is missing. Settings keeps the entered name while loading, shows what to do if the Shop ID is missing and explains registration errors beside Register.",
@@ -69,7 +74,7 @@
     }
   ],
   "candidate": {
-    "base": "1.0.13",
-    "sha256": "e29520b827671aa9b0f726624d42a436af822c3d8ed3aae323f042ae9b949000"
+    "base": "1.0.14",
+    "sha256": "45eba73c1c6686f9667072fc2491a01aa050736734f5716058ab2a9d09b3ceb5"
   }
 }

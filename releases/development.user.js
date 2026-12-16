@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.14
+// @version      1.0.15
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -13,8 +13,13 @@
 // @match        https://dashboard.bgprod.com/bg/tool/serviceguides*
 // @grant        unsafeWindow
 // @grant        GM_info
-// @grant        GM_addStyle
+// @grant        GM_getTab
+// @grant        GM_saveTab
+// @grant        GM_getTabs
+// @grant        GM_unregisterMenuCommand
+// @grant        GM_deleteValue
 // @grant        GM_xmlhttpRequest
+// @grant        GM_addStyle
 // @grant        GM_setClipboard
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -22,7 +27,6 @@
 // @grant        GM_notification
 // @grant        GM_registerMenuCommand
 // @grant        GM_removeValueChangeListener
-// @grant        GM_deleteValue
 // @grant        GM_openInTab
 // @connect      raw.githubusercontent.com
 // @connect      script.google.com
@@ -32,9 +36,170 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.14","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/"};
-const features=[{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.21.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.15","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
+const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.0","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
+inspection:function(WT){
+
+(() => {
+  const {cats,tread,pads}={"cats":[{"id":15,"name":"Front tires","heading":"Tires (Front)- Tread Depth, PSI, Size","items":[{"label":"Tread depth","tier":"Immediate","kind":"tread","msg":"","fields":[]},{"label":"Inner / outer wear","tier":"Immediate","kind":"","msg":"The [position] shows [edge] edge wear.","fields":[{"title":"Which tire?","options":["left front tire","right front tire","front pair"]},{"title":"Wear pattern","options":["inner","outer","inner and outer"]}]},{"label":"Due by age","tier":"More","kind":"","msg":"I recommend replacing the front tires based on their age.","fields":[]}]},{"id":21,"name":"Rear tires","heading":"Tires (Rear)- Tread Depth, PSI, Size","items":[{"label":"Tread depth","tier":"Immediate","kind":"tread","msg":"","fields":[]},{"label":"Inner / outer wear","tier":"Immediate","kind":"","msg":"The [position] shows [edge] edge wear.","fields":[{"title":"Which tire?","options":["left rear tire","right rear tire","rear pair"]},{"title":"Wear pattern","options":["inner","outer","inner and outer"]}]},{"label":"Due by age","tier":"More","kind":"","msg":"I recommend replacing the rear tires based on their age.","fields":[]}]},{"id":4,"name":"Tire pressures","heading":"Check Tire Pressures","items":[{"label":"Pressure adjusted","tier":"Immediate","kind":"psi","msg":"","fields":[]},{"label":"Low tire","tier":"More","kind":"","msg":"The [corner] tire is low on air.","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]}]}]},{"id":17,"name":"Wheels & tires","heading":"Wheels & Tires- Balance Issues, Rim Bent, Wheel Bearing, Rotation Needed","items":[{"label":"Recommend rotation","tier":"Immediate","kind":"","msg":"I recommend rotating the tires.","fields":[]},{"label":"Bent wheel","tier":"Immediate","kind":"","msg":"The [corner] wheel is bent.","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]}]},{"label":"Missing lug nut","tier":"More","kind":"","msg":"The [corner] wheel is missing [lug].","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]},{"title":"Missing hardware","options":["a lug nut","multiple lug nuts"]}]},{"label":"Wheel bearing","tier":"More","kind":"","msg":"The [corner] wheel bearing [finding].","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]},{"title":"Bearing finding","options":["is noisy","has excessive play","is noisy and has excessive play"]}]},{"label":"Balance issue","tier":"More","kind":"","msg":"A wheel balance issue was found.","fields":[]},{"label":"Missing hubcap","tier":"More","kind":"","msg":"The [corner] hubcap is missing.","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]}]}]},{"id":6,"name":"Alignment","heading":"Alignment","items":[{"label":"Pulls left / right","tier":"Immediate","kind":"","msg":"The vehicle pulls to the [side].","fields":[{"title":"Side","options":["left","right"]}]},{"label":"Wheel off center","tier":"Immediate","kind":"","msg":"The steering wheel is off center when driving straight.","fields":[]},{"label":"Abnormal tire wear","tier":"More","kind":"","msg":"The tires show abnormal wear.","fields":[]}]},{"id":16,"name":"Brake system","heading":"Brake System- Lines, Master Cylinder, Brake Booster","items":[{"label":"Brake fluid leak","tier":"Immediate","kind":"","msg":"A brake fluid leak is present.","fields":[]},{"label":"Fails test strip","tier":"Immediate","kind":"","msg":"The brake fluid failed the test strip check.","fields":[]},{"label":"Pedal feel","tier":"More","kind":"","msg":"[pedal]","fields":[{"title":"What did you feel?","options":["The brake pedal feels abnormal.","The brake pedal pulsates when braking."]}]},{"label":"Brake noise","tier":"More","kind":"","msg":"I heard noise when braking.","fields":[]}]},{"id":18,"name":"Front brakes","heading":"Brake System (Front)- Pad Thickness, Rotors, Warped, Leaks","items":[{"label":"Pad thickness","tier":"Immediate","kind":"pads","msg":"","fields":[]},{"label":"Uneven pad wear","tier":"Immediate","kind":"padwear","msg":"The inner and outer brake pads show uneven wear on the [position].","fields":[{"title":"Which side?","options":["left front wheel","right front wheel","front axle"]}]},{"label":"Rusted rotors","tier":"More","kind":"padwear","msg":"Rust is visible on [rotors].","fields":[{"title":"Which rotor?","options":["the left front rotor","the right front rotor","both front rotors"]}]}]},{"id":19,"name":"Rear brakes","heading":"Brake System (Rear)- Pad Thickness, Shoes, Rotors, Drums, Warped, Leaks","items":[{"label":"Pad thickness","tier":"Immediate","kind":"pads","msg":"","fields":[]},{"label":"Drums not measured","tier":"Immediate","kind":"drums","msg":"Rear drum brakes. Shoe linings were not measured.","fields":[]},{"label":"Uneven pad wear","tier":"Immediate","kind":"padwear","msg":"The inner and outer brake pads show uneven wear on the [position].","fields":[{"title":"Which side?","options":["left rear wheel","right rear wheel","rear axle"]}]},{"label":"Rusted rotors","tier":"More","kind":"padwear","msg":"Rust is visible on [rotors].","fields":[{"title":"Which rotor?","options":["the left rear rotor","the right rear rotor","both rear rotors"]}]}]},{"id":3,"name":"General","heading":"General- Horn, Wipers, Windshield, Bulbs","items":[{"label":"Wipers streak","tier":"Immediate","kind":"","msg":"The windshield wipers leave streaks.","fields":[]},{"label":"Cracked windshield","tier":"Immediate","kind":"","msg":"The windshield is cracked.","fields":[]},{"label":"Light out","tier":"Immediate","kind":"","msg":"The [lamp] is out.","fields":[{"title":"Which light?","options":["left headlight","right headlight","left brake light","right brake light","center brake light","left front turn signal","right front turn signal","left rear turn signal","right rear turn signal","license plate light","left tail light","right tail light","left reverse light","right reverse light"]}]},{"label":"Rear wiper streaks","tier":"More","kind":"","msg":"The rear wiper leaves streaks.","fields":[]},{"label":"Horn inoperative","tier":"More","kind":"","msg":"The horn does not work.","fields":[]}]},{"id":7,"name":"Warning lights","heading":"General/Warning Lights- Check Engine, Brake, Airbag, TPMS, ABS, Oil, Other Lights On?","items":[{"label":"Check engine","tier":"Immediate","kind":"","msg":"The check engine light is on.","fields":[]},{"label":"TPMS","tier":"Immediate","kind":"","msg":"The tire pressure warning light is on.","fields":[]},{"label":"Brake warning","tier":"Immediate","kind":"","msg":"The brake warning light is on.","fields":[]},{"label":"ABS / traction","tier":"More","kind":"","msg":"[warning]","fields":[{"title":"Which lights?","options":["The ABS light is on.","The traction control light is on.","The ABS and traction control lights are on."]}]},{"label":"Airbag","tier":"More","kind":"","msg":"The airbag warning light is on.","fields":[]},{"label":"Oil pressure","tier":"More","kind":"","msg":"The oil pressure warning light is on.","fields":[]},{"label":"Low coolant message","tier":"More","kind":"","msg":"The dash displays a low coolant message.","fields":[]}]},{"id":0,"name":"Body & frame","heading":"Body & Frame- Damaged, Corroded","items":[{"label":"Dents / scratches","tier":"Immediate","kind":"","msg":"I found [damage] on the [place].","fields":[{"title":"Damage","options":["dents","scratches","dents and scratches"]},{"title":"Location","options":["left front","right front","left rear","right rear","front","rear","left side","right side","roof","hood","trunk lid","liftgate"]}]},{"label":"Body damage","tier":"Immediate","kind":"","msg":"There is body damage at the [place].","fields":[{"title":"Location","options":["left front","right front","left rear","right rear","front","rear","left side","right side","roof","hood","trunk lid","liftgate"]}]},{"label":"Hail damage","tier":"More","kind":"","msg":"The body shows hail damage.","fields":[]},{"label":"Chassis rust","tier":"More","kind":"","msg":"Rust is visible on the chassis.","fields":[]}]},{"id":1,"name":"Mileage","heading":"Mileage","items":[{"label":"Odometer inoperative","tier":"Immediate","kind":"","msg":"The odometer does not work.","fields":[]}]},{"id":2,"name":"VIN","heading":"VIN Number","items":[]},{"id":5,"name":"Fluid levels","heading":"Check Fluid Levels- Engine Oil, Coolant, Brake Fluid, Transmission, Power Steering, Washer Fluid","items":[{"label":"Dark brake fluid","tier":"Immediate","kind":"","msg":"The brake fluid looks dark.","fields":[]},{"label":"Fluid low","tier":"Immediate","kind":"","msg":"The [fluid] level is low.","fields":[{"title":"Which fluid?","options":["coolant","engine oil","brake fluid","power steering fluid","transmission fluid","washer fluid"]}]},{"label":"Oil dipstick","tier":"More","kind":"","msg":"The engine oil [oil].","fields":[{"title":"Level check","options":["is below the minimum mark","does not register on the dipstick"]}]}]},{"id":8,"name":"Maintenance due","heading":"Maintenance Due- Air Filter, Spark Plugs, Fuel Filter, Cabin Filter, Fuel Service, Timing Belt, Oil Change","items":[{"label":"Engine filter restricted","tier":"Immediate","kind":"","msg":"The engine air filter is restricted.","fields":[]},{"label":"Cabin filter restricted","tier":"Immediate","kind":"","msg":"The cabin air filter is restricted.","fields":[]},{"label":"Oil change due","tier":"Immediate","kind":"","msg":"An oil change is due.","fields":[]},{"label":"Oil change message","tier":"More","kind":"","msg":"The oil change reminder is on.","fields":[]},{"label":"Age / mileage","tier":"More","kind":"","msg":"I recommend replacing the [service] based on [basis].","fields":[{"title":"Which item?","options":["fuel filter","timing belt"]},{"title":"Reason","options":["age","mileage","age and mileage"]}]}]},{"id":12,"name":"Cooling system","heading":"Cooling System- Radiator, Water Pump, Fan Issue, Head Gasket, Thermostat, Hose, Other","items":[{"label":"Coolant low","tier":"Immediate","kind":"","msg":"The coolant level is low.","fields":[]},{"label":"Fails test strip","tier":"Immediate","kind":"","msg":"The coolant failed the test strip check.","fields":[]},{"label":"Coolant leak","tier":"Immediate","kind":"","msg":"A coolant leak is present.","fields":[]},{"label":"Hoses appear OEM","tier":"More","kind":"","msg":"The coolant hoses appear to be original equipment.","fields":[]},{"label":"Overheats","tier":"More","kind":"","msg":"The engine overheats.","fields":[]}]},{"id":9,"name":"Engine","heading":"Engine- Oil Leak, Misfire, Noise, Rough Running, Mount","items":[{"label":"Engine oil leak","tier":"Immediate","kind":"","msg":"[leak]","fields":[{"title":"Confirmed source","options":["Engine oil leak. Source not confirmed.","Engine oil is leaking from the valve cover.","Engine oil is leaking from the oil pan.","Engine oil is leaking from the timing cover."]}]},{"label":"Possible misfire","tier":"Immediate","kind":"","msg":"A possible engine misfire was noted.","fields":[]},{"label":"Runs rough","tier":"Immediate","kind":"","msg":"The engine runs rough.","fields":[]},{"label":"Engine noise","tier":"More","kind":"","msg":"I heard engine noise.","fields":[]},{"label":"Excessive vibration","tier":"More","kind":"","msg":"The engine vibrates excessively.","fields":[]},{"label":"Worn mounts","tier":"More","kind":"","msg":"The engine mounts show wear.","fields":[]}]},{"id":10,"name":"Charging & electrical","heading":"Charging & Electrical- Battery Condition, Alternator & Belt, Terminals, Starter","items":[{"label":"Battery tests poorly","tier":"Immediate","kind":"","msg":"The battery tested poorly.","fields":[]},{"label":"Low battery charge","tier":"Immediate","kind":"","msg":"The battery has a low state of charge.","fields":[]},{"label":"Drive belt","tier":"Immediate","kind":"","msg":"The drive belt is [belt].","fields":[{"title":"Belt condition","options":["worn","cracked","worn and cracked"]}]},{"label":"Terminal corrosion","tier":"More","kind":"","msg":"The battery terminals are corroded.","fields":[]},{"label":"Hold-down missing","tier":"More","kind":"","msg":"The battery hold-down is missing.","fields":[]}]},{"id":14,"name":"A/C & heat","heading":"A/C & Heat- Vent Temperature, Leaks, A/C Belt, Compressor Engaging, Blower Motor","items":[{"label":"A/C not cooling","tier":"Immediate","kind":"","msg":"The A/C is not cooling.","fields":[]},{"label":"No heat","tier":"Immediate","kind":"","msg":"No heat comes from the vents.","fields":[]},{"label":"Compressor","tier":"More","kind":"","msg":"The A/C compressor does not engage.","fields":[]},{"label":"Blower motor","tier":"More","kind":"","msg":"The blower motor [blower].","fields":[{"title":"Blower finding","options":["makes noise","does not operate"]}]},{"label":"A/C belt","tier":"More","kind":"","msg":"The A/C belt is [belt].","fields":[{"title":"Belt condition","options":["worn","cracked","worn and cracked"]}]}]},{"id":24,"name":"Exhaust","heading":"Exhaust","items":[{"label":"Exhaust leak","tier":"Immediate","kind":"","msg":"The exhaust system has a leak.","fields":[]},{"label":"Hanger","tier":"Immediate","kind":"","msg":"An exhaust hanger is [status].","fields":[{"title":"Hanger condition","options":["broken","missing"]}]},{"label":"Broken manifold bolts","tier":"More","kind":"","msg":"[bolts]","fields":[{"title":"How many?","options":["An exhaust manifold bolt is broken.","Multiple exhaust manifold bolts are broken."]}]},{"label":"Rust / rattle","tier":"More","kind":"","msg":"The exhaust system [finding].","fields":[{"title":"Exhaust finding","options":["shows rust","rattles","shows rust and rattles"]}]},{"label":"Aftermarket","tier":"More","kind":"","msg":"The vehicle has aftermarket exhaust components.","fields":[]}]},{"id":20,"name":"Suspension & steering","heading":"Suspension & Steering Components- Tie Rod Ends, Ball Joints, Control Arms, Bushings, Shocks or Struts, Other- *Notate Upper or Lower-Front or Rear-Driver or Passenger*","items":[{"label":"Ball joint play","tier":"Immediate","kind":"","msg":"There is play in the [corner] [height] ball joint.","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]},{"title":"Position","options":["upper","lower"]}]},{"label":"Shock / strut leak","tier":"Immediate","kind":"","msg":"The [corner] [part] is leaking.","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]},{"title":"Component","options":["shock absorber","strut"]}]},{"label":"Control arm bushings","tier":"Immediate","kind":"","msg":"The [corner] [height] control arm bushings [problem].","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]},{"title":"Position","options":["upper","lower"]},{"title":"Bushing finding","options":["have play","are cracking","have play and are cracking"]}]},{"label":"Tie rod play","tier":"More","kind":"","msg":"There is play in the [corner] [joint] tie rod.","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]},{"title":"Joint","options":["inner","outer"]}]},{"label":"Torn boots","tier":"More","kind":"","msg":"The [corner] [component] boot is torn.","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]},{"title":"Which boot?","options":["upper ball joint","lower ball joint","inner tie rod","outer tie rod"]}]},{"label":"Sway bar link bushings","tier":"More","kind":"","msg":"The [corner] sway bar end link bushings are [state].","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]},{"title":"Condition","options":["cracked","loose","worn","missing"]}]}]},{"id":11,"name":"Power steering","heading":"Power Steering System- Hose Leak, Pump Issue, Rack & Pinion, Other","items":[{"label":"Power steering leak","tier":"Immediate","kind":"","msg":"[source]","fields":[{"title":"Confirmed source","options":["Power steering fluid is leaking from the pump.","Power steering fluid is leaking from a hose.","Power steering fluid is leaking from the rack and pinion.","Power steering fluid is visible. Source not confirmed."]}]},{"label":"Steering noise","tier":"Immediate","kind":"","msg":"I heard noise while steering.","fields":[]},{"label":"Difficult to steer","tier":"More","kind":"","msg":"The vehicle is difficult to steer.","fields":[]}]},{"id":13,"name":"Transmission","heading":"Transmission- Slipping, Not Shifting, Leak, Noise","items":[{"label":"Fluid leak","tier":"Immediate","kind":"","msg":"A transmission fluid leak is present.","fields":[]},{"label":"Slipping","tier":"Immediate","kind":"","msg":"The transmission slips.","fields":[]},{"label":"Shift problem","tier":"More","kind":"","msg":"[shifts]","fields":[{"title":"Shift behavior","options":["Transmission shifts are delayed.","The transmission does not shift."]}]},{"label":"Transmission noise","tier":"More","kind":"","msg":"I heard noise from the transmission area.","fields":[]},{"label":"Poor fluid condition","tier":"More","kind":"","msg":"The transmission fluid appears to be in poor condition.","fields":[]},{"label":"No road test","tier":"More","kind":"","msg":"I could not check shifting on the road because [reason].","fields":[{"title":"Why was the test skipped?","options":["the vehicle would not start","the vehicle could not be driven","the test was limited to the lot","the inspection was limited to the shop"]}]}]},{"id":25,"name":"Driveline & axle","heading":"Driveline & Axle- CV Boot/Shaft, Differential, Transfer Case, U-Joint, Other","items":[{"label":"CV boot","tier":"Immediate","kind":"","msg":"The [corner] [joint] CV boot is [boot].","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]},{"title":"Joint","options":["inner","outer"]},{"title":"Boot condition","options":["torn","leaking grease","torn and leaking grease"]}]},{"label":"Driveline leak","tier":"Immediate","kind":"","msg":"[source]","fields":[{"title":"Where is the leak?","options":["The left front axle seal is leaking.","The right front axle seal is leaking.","The left rear axle seal is leaking.","The right rear axle seal is leaking.","The front differential is leaking.","The rear differential is leaking.","The transfer case is leaking."]}]},{"label":"Loose U-joint","tier":"More","kind":"","msg":"A driveshaft U-joint has play.","fields":[]},{"label":"Driveline noise","tier":"More","kind":"","msg":"I heard driveline noise.","fields":[]}]},{"id":22,"name":"Ride quality","heading":"Overall Vehicle Ride Quality","items":[{"label":"Ride quality","tier":"Immediate","kind":"","msg":"[ride]","fields":[{"title":"Ride finding","options":["Ride quality is poor.","The ride is bouncy."]}]},{"label":"Strut noise","tier":"Immediate","kind":"","msg":"I heard noise from the [corner] strut.","fields":[{"title":"Wheel position","options":["left front","right front","left rear","right rear"]}]},{"label":"No road test","tier":"More","kind":"","msg":"I did not complete a road test because [reason].","fields":[{"title":"Why was the test skipped?","options":["the vehicle would not start","the vehicle could not be driven","the test was limited to the lot","the inspection was limited to the shop"]}]}]},{"id":23,"name":"Tech recommendations","heading":"Technician Recommendations: (In order of priority) Color Matches Top Priority","items":[{"label":"Priority list","tier":"Immediate","kind":"priority","msg":"[task]","fields":[{"title":"Add in priority order","options":["Front tires","Rear tires","All four tires","Alignment","Front brakes","Rear brakes","Brake diagnosis","Battery","Charging system test","Engine oil leak diagnosis","Cooling system test","Steering repair","Suspension repair","Transmission diagnosis","Check engine light diagnosis","Filter replacement","Fluid service","Oil change","Drive belt replacement","Wiper blades"]}]}]}],"tread":["0–1/32","2/32","3/32","4/32","5/32","6/32","7/32","8/32+"],"pads":["0–1 mm","2 mm","3 mm","4 mm","5 mm","6 mm+"]};
+  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const byHeading=new Map(cats.map(c=>[normalize(c.heading),c]));
+  function describe(k,x){
+    if(k==='psi')return x+' psi';
+    if(k==='tread')return x==='0–1/32'?'0 to 1/32 in.':x==='8/32+'?'at least 8/32 in.':x+' in.';
+    return x==='0–1 mm'?'0 to 1 mm':x==='6 mm+'?'at least 6 mm':x;
+  }
+  function reading(cat,k,mode,values){
+    const [a,b]=values.map(x=>describe(k,x)),axle=[15,18].includes(cat.id)?'Front':'Rear';
+    if(k==='psi')return mode?'I adjusted the front tires to '+a+' and the rear tires to '+b+'.':'I adjusted all four tires to '+a+'.';
+    const what=k==='tread'?'tread depth':'pad thickness';
+    if(mode===2)return axle+' inner pads measure '+a+'. '+axle+' outer pads measure '+b+'.';
+    return axle+' '+what+' is '+a+(mode?' on the left and '+b+' on the right.':' on both sides.');
+  }
+  function attach(cat,ta,anchor){
+    const host=document.createElement('div'),root=host.attachShadow({mode:'closed'});
+    host.setAttribute('data-woodys-picker','');
+    anchor.after(host);
+    const el=(p,tag,txt='',cls='')=>{
+      const n=document.createElement(tag);n.className=cls;n.textContent=txt;p.append(n);return n;
+    };
+    function btn(p,label,fn,cls=''){
+      const b=el(p,'button',label,cls);b.type='button';b.onclick=WT.guard(fn);return b;
+    }
+    el(root,'style',':host{display:block;margin:-6px 0 16px;color:#17363b;font:14px/1.4 system-ui,sans-serif}*{box-sizing:border-box}section{padding:12px;background:#f3f8f7;border:1px solid #d1e3df;border-radius:9px}header,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}header{justify-content:space-between;margin-bottom:7px}.step{max-height:min(36vh,320px);overflow:auto;overscroll-behavior:contain}.row+div,.step:not(:empty){margin-top:9px}button,summary{font:inherit;font-weight:550;cursor:pointer;padding:9px 12px;background:white;color:#115b56;border:1px solid #aacbc6;border-radius:7px;min-height:40px;touch-action:manipulation}button:hover,summary:hover{border-color:#11685f;background:#dff2ef}button:focus-visible,summary:focus-visible{outline:2px solid #1476b7;outline-offset:-2px}.chosen,.main{background:#11655e;color:white;border-color:#11655e}.chosen:hover,.main:hover{background:#094e49}button:disabled{opacity:.45}.sub{background:transparent;border-color:transparent;font-size:13px;padding:5px;min-height:26px}.guide{margin:8px 0;font-weight:600}details{margin:8px 0}summary{padding:6px;min-height:32px;border:none;background:transparent}.status{color:#705115;margin-top:6px}.status:empty,[hidden]{display:none}output{font-size:19px;font-weight:600}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:300px}.exact{margin:6px 0}.readings button{min-width:50px;flex:1 0 auto}@media(max-width:560px){button{font-size:13px;padding:10px;min-height:44px}section{padding:8px}}');
+    const wrap=el(root,'section'),head=el(wrap,'header');
+    el(head,'strong','Quick Add');
+    const person=btn(head,'',()=>WT.switchOperator(),'sub');
+    const picks=el(wrap,'div','','row'),more=el(wrap,'div','','row'),step=el(wrap,'div','','step'),status=el(wrap,'div','','status');
+    status.setAttribute('role','status');
+    more.hidden=true;
+    const reset=(msg='')=>{step.replaceChildren();status.textContent=msg;for(const b of wrap.querySelectorAll('button.chosen'))b.classList.remove('chosen');};
+    const prior=new Map();
+    function insert(r,text){
+      if(!text)return;
+      if(!host.isConnected||!ta.isConnected||ta.disabled||ta.readOnly||!WT.active())return;
+      const k=r.kind,original=ta.value,lines=original.split('\n');
+      const match=line=>line.trim().replace(/^\d+\.\s+/,'')===text;
+      if(lines.some(match))return reset('Already in this note.');
+      const measure=['psi','tread','pads'].includes(k);
+      const replace=measure?prior.get(k):null;
+      let idx=replace?lines.indexOf(replace):-1;
+      if(measure&&idx<0)idx=lines.findIndex(l=>/^(I adjusted (the front|all four) tires|(?:Front|Rear) (?:tread depth|pad thickness|inner pads measure))\b/.test(l)&&
+        (k==='psi'?l.startsWith('I adjusted'):k==='tread'?l.includes('tread depth'):l.includes('pad')));
+      const conflict=k==='drums'?/pad (thickness|wear)|pads (measure|are|show)|brake pads|rust is visible on .*rotors/i:
+        ['pads','padwear'].includes(k)?/drum brakes|shoe linings/i:null;
+      const conflicts=cat.id===19&&conflict?lines.filter(l=>conflict.test(l)):[];
+      if(conflicts.length){
+        if(!confirm('Replace these conflicting rear brake findings?\n\n'+conflicts.join('\n')+'\n\nWith\n'+text))return;
+        for(const line of conflicts)lines.splice(lines.indexOf(line),1);
+        idx=replace?lines.indexOf(replace):-1;
+      }
+      if(idx>=0){
+        if((lines[idx]!==replace||lines.lastIndexOf(replace)!==idx)&&!confirm('Replace this reading?\n\n'+lines[idx]+'\n\nWith\n'+text))return;
+        lines[idx]=text;
+      }else{
+        if(replace&&!confirm('The earlier reading was edited or removed. Keep the current note and append this new reading?\n\n'+text))return;
+        if(k==='priority')text=(1+lines.reduce((n,l)=>Math.max(n,Number(l.match(/^\s*(\d+)\./)?.[1]||0)),0))+'. '+text;
+        if(lines.at(-1)==='')lines.pop();
+        lines.push(text);
+      }
+      const value=lines.join('\n');
+      if(ta.maxLength>=0&&value.length>ta.maxLength)return reset('This note would exceed the character limit.');
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(ta,value);
+      (WT.active() && ta.dispatchEvent(new Event('input',{bubbles:true,composed:true})));
+      (WT.active() && ta.dispatchEvent(new Event('change',{bubbles:true,composed:true})));
+      if(measure)prior.set(k,text);
+      reset('Added to Note. Edit the wording below.');
+    }
+    function exact(p,k,choose){
+      const unit=k==='tread'?'/32':k==='pads'?' mm':' psi';
+      const group=el(p,'details');el(group,'summary',k==='psi'?'Other pressures':'Exact readings');
+      const other=el(group,'div','','row readings');
+      const values=k==='psi'?[20,24,26,28,42,44,45,50,55,60,65,70,75,80]:Array.from({length:17},(_,i)=>i).filter(x=>x<=1||x>=(k==='pads'?6:8));
+      const use=x=>choose(k==='psi'?String(x):x+unit);
+      for(const x of values)btn(other,x+unit,()=>use(x));
+      const row=el(group,'div','','row exact'),out=el(row,'output'),save=btn(row,'Use reading',()=>use(Number(raw)),'main'),keys=el(group,'div','','keys');
+      let raw='';
+      function show(){out.textContent=(raw||'—')+unit;save.disabled=!/^\d+(\.\d+)?$/.test(raw);}
+      for(const x of ['1','2','3','4','5','6','7','8','9','.','0','⌫'])btn(keys,x,()=>{
+        if(x==='⌫')raw=raw.slice(0,-1);
+        else if(raw.length<12&&!(x==='.'&&raw.includes('.')))raw+=x==='.'&&!raw?'0.':x;
+        show();
+      });
+      show();
+    }
+    function start(r,b){
+      reset();b.classList.add('chosen');
+      let mode=0,answers=[];
+      function draw(){
+        step.replaceChildren();step.scrollTop=0;
+        const tools=el(step,'header');el(tools,'strong',r.label);
+        if(answers.length)btn(tools,'Back',()=>{answers.pop();draw();},'sub');
+        btn(tools,'Cancel choices',()=>reset(),'sub');
+        if(r.fields.length){
+          const f=r.fields[answers.length];
+          el(step,'div',[...answers,f.title].join('  ›  '),'guide');
+          const row=el(step,'div','','row');
+          for(const opt of f.options)btn(row,opt[0].toUpperCase()+opt.slice(1),()=>{
+            answers.push(opt);
+            if(answers.length<r.fields.length)return draw();
+            let i=0;insert(r,r.msg.replace(/\[[^\]]+\]/g,()=>answers[i++]));
+          });
+        }else{
+          const k=r.kind,psi=k==='psi';
+          const modes=psi?['All four','Front / rear']:['Both sides','Left / right',...(k==='pads'?['Inner / outer']:[])];
+          const row=el(step,'div','','row');
+          modes.forEach((s,i)=>btn(row,s,()=>{mode=i;answers=[];draw();},mode===i?'chosen':''));
+          const side=psi?['Front','Rear']:mode===2?['Inner','Outer']:['Left','Right'];
+          el(step,'div',(answers.length?side[0]+' '+answers[0]+'  ›  ':'')+(mode?side[answers.length]+' · ':'')+(psi?'Adjusted pressure in psi':k==='tread'?'Tread depth in 32nds':'Pad thickness in mm'),'guide');
+          const choose=x=>{answers.push(x);if(mode&&answers.length<2)return draw();insert(r,reading(cat,k,mode,answers));};
+          const grid=el(step,'div','','row readings');
+          for(const v of psi?Array.from({length:12},(_,i)=>String(29+i)):k==='tread'?tread:pads)btn(grid,v,()=>choose(v));
+          exact(step,k,choose);
+        }
+      }
+      if(!r.fields.length&&!['tread','pads','psi'].includes(r.kind))insert(r,r.msg);
+      else draw();
+    }
+    for(const r of cat.items){
+      const b=btn(r.tier==='Immediate'?picks:more,r.label,()=>start(r,b));
+    }
+    if(more.childElementCount){
+      const toggle=btn(picks,'More ▾',()=>{more.hidden=!more.hidden;toggle.textContent=more.hidden?'More ▾':'Less ▴';toggle.setAttribute('aria-expanded',String(!more.hidden));},'sub');
+      toggle.setAttribute('aria-expanded','false');
+    }
+    if(cat.id===23)el(wrap,'small','Add in priority order. Match the inspection color to the first item.');
+    return {host,ta,cat,update(){person.textContent=WT.operatorName();}};
+  }
+  // Shop-Ware retains the custom element while replacing the Ant dialog.
+  let current,observed;
+  function scan(){
+    const shadow=document.querySelector('inspection-note-modal')?.shadowRoot;
+    if(shadow!==observed){
+      observer.disconnect();observed=shadow;
+      if(shadow)observer.observe(shadow,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style','aria-hidden','disabled','readonly']});
+    }
+    const modal=shadow?.querySelector('[role=dialog],.ant-modal');
+    const title=modal?.querySelector('.ant-modal-title, [role=heading], h1, h2, h3')?.textContent.trim()||
+      modal?.getAttribute('aria-label')||modal?.querySelector('.ant-modal-header')?.textContent.trim();
+    const item=[...modal?.querySelectorAll('.ant-form-item')||[]].find(x=>x.querySelector('label')?.textContent.trim()==='Inspection Title');
+    const category=byHeading.get(normalize(item?.querySelector('.ant-form-item-control-input-content')?.textContent||''));
+    const ta=modal?.querySelector('textarea[placeholder="Write a new note"]');
+    const valid=category?.items.length&&ta&&!ta.disabled&&!ta.readOnly&&ta.getClientRects().length&&/^(Create|Edit) Finding$/i.test(title);
+    if(current&&(!valid||current.ta!==ta||current.cat!==category||!current.host.isConnected)){
+      current.host.remove();current=null;
+    }
+    if(valid&&!current)current=attach(category,ta,item);
+    current?.update();
+  }
+  const observer=WT.track(new MutationObserver(WT.guard(scan)));
+  const timer=setInterval(WT.guard(scan),600);
+  scan();
+  WT.onStop('inspection',()=>{clearInterval(timer);observer.disconnect();current?.host.remove();});
+})();
+
+},
 due:function(WT){
 
 
@@ -7032,7 +7197,8 @@ follow:function(WT){
 (() => {
   'use strict';
 
-  const KEY = 'woodys.frontdesk.v1';
+  const person = typeof WT !== 'undefined' && WT.person;
+  const KEY = person ? 'woodys.tech.v1.'+WT.shopPath+'.'+person : 'woodys.frontdesk.v1';
   const POSITION_KEY = 'woodys.frontdesk.buttonPosition';
   const MIN = 60000;
   const read = () => GM_getValue(KEY, { items: [], desktop: false });
@@ -7150,7 +7316,7 @@ follow:function(WT){
     const sectionId = section?.dataset.customerId;
     const nameNode = section?.querySelector('[itemprop="name"],.customer-name,.js-customer-name') ||
       (customerPage && doc.querySelector('.customer-profile-name'));
-    return { name: titleName || anchor?.textContent.trim() || nameNode?.textContent.trim() || '',
+    return { name: titleName || anchor?.textContent.trim() || nameNode?.textContent?.trim() || '',
       url: customer || (/^\d+$/.test(sectionId) ? location.origin + '/customers/' + sectionId : ''), phones,
       email: profile.email || mail?.getAttribute('href').slice(7).split('?')[0] || '' };
   }
@@ -7408,6 +7574,9 @@ follow:function(WT){
         <div class="createHead"><span class="calendarTile">${icon('checkedCalendar')}</span><div><h2 id="addTitle">Add follow-up</h2><p>Create a follow-up task to keep work moving forward.</p></div><button type="button" id="dismiss" aria-label="Close add follow-up">${icon('close')}</button></div>
         <div class="formBody"><p id="modalError" role="alert" hidden></p>
         <h3 id="formTitle"></h3>
+        <fieldset id="audience" hidden><legend>Who is this reminder for?</legend>
+          <label><input type="radio" name="audience" id="mine" checked> Just me</label>
+          <label><input type="radio" name="audience" id="shopWide"> Everyone in the shop · Technicians only</label></fieldset>
         <div id="taskFields"><label class="field" for="task">What needs doing?<span class="requiredMark" aria-hidden="true"> *</span></label><textarea id="task" rows="2" maxlength="500" required></textarea></div>
         <fieldset id="contactFields"><legend>Customer or contact (optional)</legend>
           <label class="field" for="lookup">Find a Shop-Ware customer</label>
@@ -7607,6 +7776,8 @@ follow:function(WT){
     draft = { id: item?.id, version: item?.version, link, label: item?.link ? item.label || recordLabel(link) : captureLabel(link),
       contact: item ? item.contact || (!item.contactEdited && item.link && captureContact(item.link)) : captureContact(link), mode };
     const attempt = mode === 'attempt';
+    el('audience').hidden = !person || !!item;
+    el('mine').checked = true;
     el('contactFields').hidden = el('contactFields').disabled = attempt;
     fillContact(draft.contact);
     el('formTitle').textContent = attempt ? 'Log attempt · ' + item.task : item ? 'Reschedule or edit follow-up' : 'Schedule follow-up';
@@ -7859,6 +8030,7 @@ follow:function(WT){
     poll();
   }
   function actions(row, item) {
+    if(person)node(row,'span',item.audience==='shop'?'Shop-wide':'Just me').className='claimed';
     if (sharing && item.shared?.conflict) {
       node(row,'span','Review changes in Follow-ups').className = 'syncIssue';
       return;
@@ -7870,7 +8042,12 @@ follow:function(WT){
     button(row, 'Done', () => act(item, 'Done')).className = 'main';
     button(row, 'Reschedule', () => edit(item));
     button(row, 'Log attempt', () => edit(item, 'attempt'));
-    if (sharing && item.shared) {
+    if(person&&item.audience!=='shop'){
+      button(row,'Share with shop',()=>{
+        if(confirm('Share this reminder and its history with all technicians at this location? This cannot be undone.'))
+          return update(item,i=>{i.audience='shop';});
+      });
+    }else if (sharing && item.shared) {
       if (item.claim) node(row,'span','Claimed by '+item.claim).className = 'claimed';
       button(row,item.claim?'Release':'Claim',()=>update(item,i=>{i.claim=item.claim?'':sharing.label;}));
     } else if (sharing) {
@@ -7878,6 +8055,7 @@ follow:function(WT){
     }
   }
   function onNotesOrder(item) {
+    if(person)return false;
     const order = /^\/work_orders\/(\d+)\/?$/.exec(location.pathname)?.[1];
     const linked = record(item?.link);
     return !!order && linked?.kind === 'Repair order' && linked.id === order;
@@ -8195,8 +8373,10 @@ follow:function(WT){
     const text = ['Due ' + stamp(item.due), item.label || (item.link && recordLabel(item.link)),
       name && !item.label?.includes(name) && name, email,
       ...phones.map(p => [p.preferred && 'Preferred', p.label, p.display].filter(Boolean).join(' '))].filter(Boolean).join(' · ');
-    (WT.active() && GM_notification({ title: (item.stage === 'alerted' ? 'Overdue' : 'Upcoming') + ' · ' + item.task, text,
+    if(person&&!WT.active())return;
+    (WT.active() && GM_notification({ title: person?'Technician follow-up':(item.stage === 'alerted' ? 'Overdue' : 'Upcoming') + ' · ' + item.task, text:person?'Open your queue in Woody’s Tools.':text,
       onclick: () => {
+        if(person&&!WT.active())return;
         window.focus();
         queue(!!read().items.find(i => i.id === item.id)?.done);
         const card = [...el('list').querySelectorAll('article')].find(c => c.dataset.item === item.id);
@@ -9024,7 +9204,7 @@ follow:function(WT){
   }));
   const poll = () => run(check);
   el('launch').onclick = WT.guard(() => el('panel').hidden ? queue() : panel(false));
-  GM_registerMenuCommand('Open Shop-Ware Follow-ups', WT.guard(() => queue()));
+  const followMenu=GM_registerMenuCommand('Open Shop-Ware Follow-ups', WT.guard(() => queue()));
   el('close').onclick = WT.guard(() => panel(false));
   el('new').onclick = WT.guard(() => edit(null, 'edit', el('new')));
   el('history').onclick = WT.guard(() => queue(true, scope));
@@ -9097,6 +9277,7 @@ follow:function(WT){
         else await change(s => {
           const item = { id: crypto.randomUUID(), task, link, label: link ? editing.label : '', contact, contactEdited: !!editing.contactEdited, version: 1 };
           item.manualContact = !!(editing.contactEdited && contact && !contact.url);
+          if(person)item.audience=el('shopWide').checked?'shop':'mine';
           schedule(item, due); s.items.push(item); return true;
         });
         queue(false, !editing.id && !link ? '' : editing.queueScope ?? scope); poll();
@@ -9105,7 +9286,7 @@ follow:function(WT){
     });
   });
   // Checking the live URL when opening the form also works after in-app navigation.
-  GM_addValueChangeListener(KEY, WT.guard(() => run(render)));
+  const queueChanges=GM_addValueChangeListener(KEY, WT.guard(() => run(render)));
   document.addEventListener('woodys:followup-note-saved', WT.guard(event => {
     const id = event.detail;
     if (typeof id !== 'string') return;
@@ -9147,10 +9328,13 @@ follow:function(WT){
   document.addEventListener('visibilitychange', WT.guard(() => { if (!document.hidden) poll(); }));
   if (typeof WT !== 'undefined' && WT.followSync) {
     sharing=WT.followSync({KEY,read,record,render,poll,onStop:WT.onStop});
-    WT.onStop('follow',()=>{contactRequests.abort();contacts.clear();host.remove();});
+    WT.onStop('follow',()=>{
+      if(typeof GM_unregisterMenuCommand==='function')GM_unregisterMenuCommand(followMenu);
+      GM_removeValueChangeListener(queueChanges);
+      clearInterval(pollTimer);contactRequests.abort();contacts.clear();host.remove();});
     sharing.startSync();
   }
-  setInterval(WT.guard(poll), 15000);
+  const pollTimer=setInterval(WT.guard(poll), 15000);
   poll();
 })();
 
@@ -9159,7 +9343,7 @@ messenger:function(WT){
 // Shared browser state contains summaries and a sealed outbox. History and room keys
 // stay in memory. Web Locks serialize both tab polling and durable outbox changes.
 function startMessenger(api,update){
-  const prefix='woody-tools.v1.messenger.',scope=prefix+api.shopId,outKey=prefix+'out.'+api.shopId;
+  const prefix='woody-tools.v1.messenger.',scope=prefix+api.scope,outKey=prefix+'out.'+api.scope;
   const pollKey=scope+'.sync',fastKey=scope+'.fast';
   const now=()=>Date.now(),active=()=>WT.active()&&api.ready();
   const state=()=>GM_getValue(scope,null)||{rooms:[],users:[],presence:{},cursor:''};
@@ -9170,7 +9354,7 @@ function startMessenger(api,update){
   const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   const cipher=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt']);
   const local=api.localKey().then(cipher),keys=new Map();
-  const aad=(id,epoch,op,author)=>encode.encode(JSON.stringify([api.shopId,id,epoch,op,author]));
+  const aad=(id,epoch,op,author)=>encode.encode(JSON.stringify([epoch?find(id)?.scope||api.shopId:api.shopId,id,epoch,op,author]));
   async function seal(key,extra,value){
     const iv=crypto.getRandomValues(new Uint8Array(12));
     const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:extra},await key,encode.encode(JSON.stringify(value)));
@@ -9214,10 +9398,24 @@ function startMessenger(api,update){
     }));
     return {messages,room:r.room};
   }
+  // Unsubmitted text is separate from the durable delivery outbox.
+  const draftId=id=>scope+'.draft.'+id;
+  const changes=new Map();
+  async function compose(id,text,ro){
+    const seq=crypto.randomUUID(),key=draftId(id),me=state().me;
+    changes.set(id,seq);
+    if(!text&&!ro){(WT.active() && GM_setValue(key,null));return;}
+    const box=await seal(local,aad(id,0,'compose',me),{text,ro});
+    if(active()&&changes.get(id)===seq&&find(id))(WT.active() && GM_setValue(key,box));
+  }
+  async function restore(id){
+    const box=GM_getValue(draftId(id),null);
+    return box?unseal(local,aad(id,0,'compose',state().me),box):null;
+  }
   const pendingText=m=>unseal(local,aad(m.id,0,m.op,m.me),m.draft);
   async function enqueue(id,text,ro){
     const me=state().me,room=find(id),op=crypto.randomUUID();
-    if(!me||!room||!active())throw Error('Unavailable');
+    if(!me||!room||!active()||ro&&room.cross)throw Error('Unavailable');
     const draft=await seal(local,aad(id,0,op,me),{text,ro});
     await navigator.locks.request(outKey,()=>{
       if(!active()||me!==state().me||!find(id))throw Error('Unavailable');
@@ -9239,7 +9437,7 @@ function startMessenger(api,update){
     const room=find(m.id);
     if(!room||m.me!==state().me){await changeOut(m.op,null);return;}
     if(!m.box){
-      if(room.epoch!==m.epoch){await changeOut(m.op,{review:true});return;}
+      if(room.epoch!==m.epoch||room.cross&&(await pendingText(m)).ro){await changeOut(m.op,{review:true});return;}
       const k=keyId(m.id,m.epoch);
       if(!keys.has(k)){
         const page=await history(m.id,0,room.count);
@@ -9350,7 +9548,7 @@ function startMessenger(api,update){
     for(const [target,type,fn] of events)target.removeEventListener(type,WT.guard(fn),true);
   });
   wake();
-  return {state,find,history,enqueue,out,pendingText,fast,wake,discard:op=>changeOut(op,null),
+  return {state,find,history,enqueue,out,compose,restore,pendingText,fast,wake,discard:op=>changeOut(op,null),
     offline:()=>!!GM_getValue(pollKey,{}).failures,
     direct:peer=>lockUI({cmd:'direct',peer}),group:fields=>lockUI({cmd:'group',...fields}),
     read:(id,through)=>lockUI({cmd:'read',id,through})};
@@ -9378,15 +9576,15 @@ function startMessenger(api,update){
   }
   el(root,'style','',":host{all:initial;font:14px/1.4 system-ui,sans-serif;color:#172e36;color-scheme:light;position:fixed;inset:0;z-index:2147483647;pointer-events:none}\n*{box-sizing:border-box} [hidden],:host([hidden]),.error:empty,.status:empty{display:none!important}\n.anchor,.chat,.panel{position:fixed;pointer-events:auto}\nbutton,input,textarea{color:inherit;font:inherit}\nbutton{cursor:pointer;border:none;background:none;border-radius:7px;padding:6px 10px}\nbutton:disabled{cursor:default;opacity:.55}\nbutton:hover{background:#eaf3f2} :focus-visible{outline:2px solid #2283bc;outline-offset:-2px}\n.anchor{right:16px;bottom:min(72px,10vh);z-index:11000}\n.friends{display:flex;align-items:center;gap:6px;border-radius:22px;padding:10px 15px;color:white;background:#105854;font-weight:650}\n.friends:hover,.primary:hover,.send:hover{background:#0c4541}\n.panel,.chat{display:flex;flex-direction:column;width:min(332px,100vw - 16px);box-shadow:0 8px 32px #092f3940,0 1px 4px #092f3926;background:white;border:1px solid #bacdcc;border-radius:14px;overflow:hidden}\n.panel{z-index:12000;width:min(306px,100vw - 16px)}\nheader{flex:none;display:flex;align-items:center;gap:3px;background:#105854;color:white;padding:7px 8px 7px 15px}\nheader strong{font-weight:650;font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\nheader button{padding:2px 4px;width:30px;height:30px;font-size:20px;line-height:1}\nheader button:hover{background:#ffffff21}\nheader :focus-visible{outline-color:white}\n.info,.hint,.error,.empty,.status{color:#52696f;font-size:12px;padding:10px 14px 0;margin:0}\n.error,.status{color:#953810;padding:8px 14px}\n.status{background:#fff3db}\n.search{display:block;border:1px solid #c2d2d4;border-radius:9px;padding:8px 10px;margin:9px 12px;min-width:0;background:#f6f9f9}\n.list,.log,.choices,.editor{overflow:auto;overscroll-behavior:contain;min-height:0}\n.list{max-height:380px;padding:0 6px 6px}\n.entry{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:8px}\n.avatar{position:relative;display:grid;place-items:center;flex:none;background:#e2f0ed;color:#105854;font-weight:700;font-size:15px;width:36px;height:36px;border-radius:50%}\n.avatar i{position:absolute;right:-2px;bottom:-1px;width:13px;height:13px;background:#899c9f;border-radius:50%;border:2px solid white}\n.avatar .active{background:#16a361}.avatar .away{background:#efaa2e}\n.col{display:flex;flex:1;min-width:0;flex-direction:column}\n.col strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}\nsmall{font-size:12px;color:#5a7075}\n.badge,.friends b{color:white;background:#b74323;border-radius:15px;padding:2px 7px;font-size:12px}\nheader .badge,.friends b{color:#922e15;background:white}\nh3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#597177;margin:12px 8px 4px}\n.new{border-top:1px solid #dce7e8;border-radius:0;color:#105854;padding:12px;font-weight:650}\n.actions{display:flex;gap:6px;align-items:center;justify-content:flex-end}\n.editor{padding:14px}.editor .search{margin:8px 0;width:100%}.hint{padding:0}\n.choices{max-height:230px;margin:10px 0}.choices label{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}\n.primary,.send{color:white;background:#105854;font-weight:600}\n.chat{height:min(432px,74vh)}.chat header{cursor:grab;user-select:none;touch-action:none}\n.chat header:active{cursor:grabbing}\n.chat.mini{height:auto;width:min(234px,100vw - 16px)}.mini>:not(header){display:none}\n.log{flex:1;display:block;padding:12px;background:#f9fbfb;overflow-anchor:none}\n.earlier{display:block;font-size:12px;color:#105854;margin:auto;text-decoration:underline}\n.empty{text-align:center;padding:16px 0}\narticle{margin:0 0 12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}\narticle.mine{align-items:flex-end}\narticle small{font-size:11px;margin:0 4px}\n.bubble{padding:8px 12px;border-radius:14px 14px 14px 3px;background:#e5eeee;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}\n.mine .bubble{background:#105854;color:white;border-radius:14px 14px 3px 14px}\n.bubble a{display:block;color:inherit;font-weight:650;padding:2px 0}\n.compose{padding:8px 10px;border-top:1px solid #dce7e8}\ntextarea{resize:none;flex:1;min-width:0;border:1px solid #c3d2d2;border-radius:16px;padding:8px 12px;line-height:20px}\n.send{border-radius:50%;width:36px;height:36px;flex:none}\n.attach{color:#105854;font-size:12px;padding:4px 6px;margin-bottom:6px}\n.attach.selected{background:#e2f0ed;font-weight:650}\n");
   const anchor=el(root,'div','anchor');
-  const toggle=button(anchor,'','Friends',()=>showList(panel.hidden),'friends');
+  const toggle=button(anchor,'','Messages',()=>showList(panel.hidden),'friends');
   toggle.id='friends';
-  toggle.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2c0-7 14-7 14 0v2M15 5a3.5 3.5 0 0 1 0 7m2 2q5 0 5 6"/></svg><span>Friends</span>';
+  toggle.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M6 9h12M6 13h8"/></svg>';
   const total=el(toggle,'b');
   const panel=el(root,'aside','panel');
-  panel.hidden=true;panel.setAttribute('aria-label','Friends');
+  panel.hidden=true;panel.setAttribute('aria-label','Messages');
   const head=el(panel,'header');
-  el(head,'strong','','Friends');
-  button(head,'×','Close friends',()=>showList(false));
+  el(head,'strong','','Messages');
+  button(head,'×','Close messages',()=>showList(false));
   const info=el(panel,'div','info');
   const search=el(panel,'input','search');
   search.placeholder='Search people and groups';search.type='search';search.setAttribute('aria-label',search.placeholder);
@@ -9394,12 +9592,23 @@ function startMessenger(api,update){
   const addGroup=button(panel,'＋  New group','New group',()=>editGroup(),'new');
   const editor=el(panel,'form','editor');editor.hidden=true;
   const error=el(panel,'div','error');error.setAttribute('role','alert');
-  const windows=new Map(),storage='woody-tools.v1.chat-layout.'+api.shopId;
+  const windows=new Map(),storage='woody-tools.v1.chat-layout.'+api.scope;
+  let restoredFor;
   let z=2,renderQueued=false,watch,lastList='',lastState=null;
   const sync=startMessenger(api,queueUpdate);
   const getName=(s,id)=>s.users.find(u=>u.id===id)?.label||'Former coworker';
   const other=(s,r)=>r.members.find(id=>id!==s.me);
-  const title=(s,r)=>r.name||getName(s,other(s,r));
+  const title=(s,r)=>r.id==='all'?'All at Location':r.name||getName(s,other(s,r))+(r.cross?' · '+(s.users.find(u=>u.id===other(s,r))?.location||''):'');
+  function grouped(s){
+    const groups=new Map();
+    for(const u of s.users.filter(x=>x.id!==s.me).sort((a,b)=>Number(b.shopId===api.shopId)-Number(a.shopId===api.shopId)||
+      (a.location||'').localeCompare(b.location||'')||a.label.localeCompare(b.label))){
+      const key=u.location||'Coworkers';
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(u);
+    }
+    return groups;
+  }
   const clamp=(x,end)=>Math.max(8,Math.min(x,end-8));
   const unread=r=>Math.max(0,r.count-r.read);
   function queueUpdate(){
@@ -9464,7 +9673,7 @@ function startMessenger(api,update){
     const scroll=list.scrollTop;
     list.replaceChildren();
     function row(label,r,peer){
-      if(!label.toLowerCase().includes(q))return;
+      if(!peer&&!label.toLowerCase().includes(q))return;
       const b=button(list,'',label,async()=>{
         error.textContent='';b.disabled=true;
         try{
@@ -9478,19 +9687,24 @@ function startMessenger(api,update){
       const col=el(b,'div','col');
       el(col,'strong','',label);
       if(peer){
-        const presence=sync.offline()?'unknown':s.presence[peer]||'inactive';
+        const presence=sync.offline()?'unknown':s.presence?.[peer]||'inactive';
         el(av,'i',presence);
         el(col,'small','',({active:'Active now',away:'Away',inactive:'Inactive',unknown:'Status unavailable'})[presence]);
       }else el(col,'small','',r.members.length+' members');
       if(r&&unread(r))el(b,'b','badge',String(unread(r)));
     }
     const all=s.rooms.find(r=>r.id==='all');
-    if(all)row('All Shop',all);
+    const company=s.rooms.find(r=>r.id==='company');
+    if(company)row('All',company);
+    if(all)row('All at Location',all);
     const groups=s.rooms.filter(r=>r.id.startsWith('g:')).sort((a,b)=>b.last-a.last);
     for(const r of groups)row(r.name,r);
-    const people=s.users.filter(u=>u.id!==s.me).map(u=>({...u,room:s.rooms.find(r=>r.id.startsWith('d:')&&r.members.includes(u.id))}));
-    if(people.some(u=>u.label.toLowerCase().includes(q)))el(list,'h3','','Coworkers');
-    for(const u of people.sort((a,b)=>(b.room?.last||0)-(a.room?.last||0)||a.label.localeCompare(b.label)))row(u.label,u.room,u.id);
+    for(const [place,users] of grouped(s)){
+      const matches=users.filter(u=>(u.label+' '+place).toLowerCase().includes(q));
+      if(!matches.length)continue;
+      el(list,'h3','',place);
+      for(const u of matches)row(u.label,s.rooms.find(r=>r.id.startsWith('d:')&&r.members.includes(u.id)),u.id);
+    }
     if(!list.childElementCount&&s.me)el(list,'p','empty','No matching conversations');
     list.scrollTop=scroll;
   }
@@ -9503,9 +9717,12 @@ function startMessenger(api,update){
     name.placeholder='Group name';name.setAttribute('aria-label','Group name');name.required=true;name.maxLength=48;name.value=r?.name||'';
     el(editor,'p','hint','You’re included. New members see only future messages.');
     const fields=el(editor,'div','choices');
-    for(const u of s.users.filter(u=>u.id!==s.me)){
+    for(const [place,people] of grouped(s)){
+      el(fields,'h3','',place);
+      for(const u of people){
       const l=el(fields,'label'),box=el(l,'input');
       box.type='checkbox';box.value=u.id;box.checked=!!r?.members.includes(u.id);l.append(u.label);
+      }
     }
     const actions=el(editor,'div','actions');
     button(actions,'Cancel','Cancel',()=>showList(true));
@@ -9524,9 +9741,10 @@ function startMessenger(api,update){
     });
     name.focus();layout();
   }
-  function saveLayout(w){
+  function saveLayout(w,open=true){
+    if(!WT.active())return;
     const prefs=GM_getValue(storage,{});
-    prefs[w.id]={x:w.x??null,min:w.min};(WT.active() && GM_setValue(storage,prefs));
+    prefs[w.id]={x:w.x??null,min:w.min,open,z:Number(w.card.style.zIndex),me:sync.state().me};(WT.active() && GM_setValue(storage,prefs));
   }
   function drag(w,bar){
     let start=null;
@@ -9559,7 +9777,7 @@ function startMessenger(api,update){
     if(!min){w.input.focus();refresh(w);mark(w);}
   }
   function close(w){
-    w.card.remove();windows.delete(w.id);layout();
+    saveLayout(w,false);w.card.remove();windows.delete(w.id);layout();
   }
   function bottom(w){return w.log.scrollHeight-w.log.scrollTop-w.log.clientHeight<30;}
   function mark(w){
@@ -9582,13 +9800,13 @@ function startMessenger(api,update){
       const stamp=m.pending?m.review?'Membership changed':'Sending…':new Date(m.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
       el(article,'small','',(mine?'You':m.label)+' · '+stamp);
       const body=el(article,'div','bubble',m.text);
-      if(m.ro){
+      if(m.ro&&!sync.find(w.id)?.cross){
         const a=el(body,'a','','Open repair order ↗');a.href=location.origin+'/work_orders/'+m.ro;a.target='_blank';a.rel='noopener noreferrer';
       }
       if(m.review){
         button(article,'Review draft','Review draft',async()=>{
           if(w.input.value||w.ro){w.status.textContent='Finish your current draft first.';return;}
-          w.input.value=m.text;w.ro=m.ro;attachment(w);await sync.discard(m.id);w.input.focus();
+          w.input.value=m.text;w.ro=sync.find(w.id)?.cross?'':m.ro;attachment(w);remember(w);await sync.discard(m.id);w.input.focus();
         },'earlier');
       }
     }
@@ -9629,7 +9847,12 @@ function startMessenger(api,update){
       if(!w.failed&&sync.find(w.id)?.count>w.latest)queueMicrotask(WT.guard(()=>refresh(w)));
     }
   }
+  function remember(w){
+    w.changed=true;
+    sync.compose(w.id,w.input.value,w.ro).catch(()=>{w.status.textContent='Draft could not be saved.';});
+  }
   function attachment(w){
+    if(sync.find(w.id)?.cross){w.attach.hidden=true;if(w.ro){w.ro='';remember(w);}return;}
     w.attach.textContent=w.ro?'Remove RO ×':'＋ Attach current RO';
     w.attach.hidden=!w.ro&&!/^\/work_orders\/\d+\/?$/.test(location.pathname);
     w.attach.setAttribute('aria-label',w.ro?'Remove RO':'Attach current RO');
@@ -9638,7 +9861,7 @@ function startMessenger(api,update){
   function openChat(r,manual){
     let w=windows.get(r.id);
     if(w){
-      if(manual){minimize(w,false);w.card.style.zIndex=++z;}
+      if(manual){minimize(w,false);w.card.style.zIndex=++z;saveLayout(w);}
       return;
     }
     const prefs=GM_getValue(storage,{})[r.id]||{};
@@ -9658,7 +9881,7 @@ function startMessenger(api,update){
     const compose=el(card,'form','compose');
     w.attach=button(compose,'','Attach current RO',()=>{
       w.ro=w.ro?'':/^\/work_orders\/(\d+)\/?$/.exec(location.pathname)?.[1]||'';
-      attachment(w);w.input.focus();
+      attachment(w);remember(w);w.input.focus();
     },'attach');
     attachment(w);
     const line=el(compose,'div','actions');
@@ -9670,7 +9893,7 @@ function startMessenger(api,update){
       const text=w.input.value.trim(),ro=w.ro;
       if(send.disabled||!text&&!ro)return;
       send.disabled=true;w.input.value='';w.input.style.height='';w.ro='';attachment(w);w.stick=true;
-      try{await sync.enqueue(w.id,text,ro);w.input.focus();}
+      try{await sync.enqueue(w.id,text,ro);remember(w);w.input.focus();}
       catch{w.input.value=text;w.ro=ro;attachment(w);w.status.textContent='Could not queue. Please retry.';}
       finally{send.disabled=false;}
     });
@@ -9681,6 +9904,7 @@ function startMessenger(api,update){
       e.stopPropagation();
     });
     w.input.oninput=WT.guard(()=>{
+      remember(w);
       w.input.style.height='auto';w.input.style.height=Math.min(w.input.scrollHeight+2,94)+'px';
       sync.fast();mark(w);
     });
@@ -9688,7 +9912,12 @@ function startMessenger(api,update){
       if(w.log.scrollTop<=1&&w.items[0]?.seq>sync.find(w.id)?.from&&!w.failed)refresh(w,true);
       mark(w);
     });
-    card.onpointerdown=WT.guard(()=>{card.style.zIndex=++z;});
+    card.onpointerdown=WT.guard(()=>{card.style.zIndex=++z;saveLayout(w);});
+    saveLayout(w);
+    sync.restore(w.id).then(draft=>{
+      if(!draft||w.changed||!card.isConnected||!WT.active())return;
+      w.input.value=draft.text;w.ro=draft.ro;attachment(w);
+    }).catch(()=>{w.status.textContent='Draft unavailable.';});
     card.addEventListener('focusin',WT.guard(()=>queueMicrotask(WT.guard(()=>mark(w)))));
     renderChat(w,r,sync.state());layout();
     if(manual){w.input.focus();sync.fast();sync.wake();}
@@ -9707,9 +9936,18 @@ function startMessenger(api,update){
     const s=sync.state();
     const count=s.rooms.reduce((sum,r)=>sum+unread(r),0);
     total.hidden=!count;total.textContent=String(count);
-    toggle.setAttribute('aria-label',count?'Friends, '+count+' unread':'Friends');
-    toggle.title=sync.offline()?'Friends · Offline, retrying':'Friends';
+    toggle.setAttribute('aria-label',count?'Messages, '+count+' unread':'Messages');
+    toggle.title=sync.offline()?'Messages · Offline, retrying':'Messages';
     renderList(s);
+    if(s.me&&restoredFor!==s.me){
+      restoredFor=s.me;
+      const layouts=GM_getValue(storage,{});
+      z=Math.max(z,...Object.values(layouts).map(v=>v.z||0));
+      for(const [id,pref] of Object.entries(layouts).sort((a,b)=>a[1].z-b[1].z)){
+        const room=s.rooms.find(r=>r.id===id);
+        if(pref.me===s.me&&pref.open&&room)openChat(room,false);
+      }
+    }
     for(const w of windows.values()){
       const room=s.rooms.find(r=>r.id===w.id);
       if(!room||lastState?.me!==s.me&&lastState?.me)close(w);
@@ -9733,8 +9971,9 @@ function startMessenger(api,update){
     if(e.key==='Escape'&&!panel.hidden)showList(false);
     e.stopPropagation();
   }));
-  GM_registerMenuCommand('Open Woody’s Messenger',WT.guard(()=>showList(true)));
+  const menu=GM_registerMenuCommand('Open Woody’s Messenger',WT.guard(()=>showList(true)));
   WT.onStop('messenger',()=>{
+    if(typeof GM_unregisterMenuCommand==='function')GM_unregisterMenuCommand(menu);
     window.removeEventListener('resize',WT.guard(layout));
     resize.disconnect();watch?.disconnect();toggle.remove();host.remove();windows.clear();
   });
@@ -12780,9 +13019,10 @@ function importLegacy(values){
 // Manager only. The standalone script keeps its original browser-local queue.
 // The GM record and its unsent edits are committed together under the tab lock.
 function makeFollowSync({KEY,read,record,render,poll,onStop}){
-  const {shopId,label,token}=initial;
+  const {shopId,token}=initial,who=operator,label=who?.label||initial.label;
+  const statusKey='followStatus'+(who?'.'+who.id:'');
   const current=()=>get('station',null);
-  const allowed=()=>enabled('follow')&&shopPage&&currentShopId()===shopId&&
+  const allowed=()=>operator===who&&enabled('follow')&&shopPage&&currentShopId()===shopId&&
     current()?.token===token&&current()?.shopId===shopId&&current()?.approved;
   const ready=()=>allowed()&&current().follow;
   const paths={'Customer':'customers','Repair order':'work_orders','Estimate':'estimates'};
@@ -12804,7 +13044,7 @@ function makeFollowSync({KEY,read,record,render,poll,onStop}){
         display:p.display,dial:p.dial,label:p.label||'',preferred:!!p.preferred
       }))
     }:null;
-    return {task:item.task,target,customerId,manual,due:item.due,done:item.done||0,
+    return {...(who?{audience:item.audience==='shop'?'shop':'mine'}:{}),task:item.task,target,customerId,manual,due:item.due,done:item.done||0,
       claim:item.claim||'',dismissedDue:item.dismissedDue||null,dismissedWarning:item.dismissedWarning||null,
       attempts:(item.attempts||[]).map(a=>({id:a.id,at:a.at,task:a.task||item.task,target:ref(a.link),
         outcome:a.outcome,note:a.note||'',next:a.next,posted:!!a.posted}))};
@@ -12866,6 +13106,7 @@ function makeFollowSync({KEY,read,record,render,poll,onStop}){
     }
     const data={...theirs};
     let conflict=false;
+    if(who&&(mine.audience==='shop'||theirs.audience==='shop'))data.audience='shop';
     for(const fields of [['task'],['target','customerId','manual'],['due','done']]){
       const group=o=>fields.map(k=>o[k]);
       if(equal(group(base),group(mine)))continue;
@@ -12939,12 +13180,13 @@ function makeFollowSync({KEY,read,record,render,poll,onStop}){
   }
 
   const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
-  let cipher=null,stopped=false,timer;
+  let cipher=null,privateCipher=null,stopped=false,timer;
+  const keyFor=a=>who&&a==='mine'?privateCipher:cipher;
   const encoder=new TextEncoder();
-  const params=(id,iv)=>({name:'AES-GCM',iv,additionalData:encoder.encode('woodys-follow-v1/'+shopId+'/'+id)});
+  const params=(id,iv,a)=>({name:'AES-GCM',iv,additionalData:encoder.encode('woodys-follow-v1/'+shopId+'/'+(who?(a==='mine'?who.id:'tech')+'/':'')+id)});
   async function encrypt(id,data){
     const iv=crypto.getRandomValues(new Uint8Array(12));
-    const bytes=new Uint8Array(await crypto.subtle.encrypt(params(id,iv),cipher,encoder.encode(JSON.stringify(data))));
+    const bytes=new Uint8Array(await crypto.subtle.encrypt(params(id,iv,data.audience),keyFor(data.audience),encoder.encode(JSON.stringify(data))));
     let raw=String.fromCharCode(...iv);
     for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
     return 'v1.'+btoa(raw);
@@ -12952,19 +13194,19 @@ function makeFollowSync({KEY,read,record,render,poll,onStop}){
   async function decrypt(row){
     if(!row.box?.startsWith('v1.'))throw Error('Unknown format');
     const bytes=Uint8Array.from(atob(row.box.slice(3)),c=>c.charCodeAt(0));
-    const plain=await crypto.subtle.decrypt(params(row.id,bytes.slice(0,12)),cipher,bytes.slice(12));
+    const plain=await crypto.subtle.decrypt(params(row.id,bytes.slice(0,12),row.audience),keyFor(row.audience),bytes.slice(12));
     const data=JSON.parse(new TextDecoder().decode(plain));
-    if(!!data.done!==row.done||!equal(pack(unpack(data)),data))throw Error('Invalid payload');
+    if(who&&(!['mine','shop'].includes(row.audience)||data.audience!==row.audience)||!!data.done!==row.done||!equal(pack(unpack(data)),data))throw Error('Invalid payload');
     return data;
   }
 
-  const status=()=>get('followStatus',{}),waiting=i=>i.shared?.pending&&!i.shared.conflict&&!i.shared.blocked;
+  const status=()=>get(statusKey,{}),waiting=i=>i.shared?.pending&&!i.shared.conflict&&!i.shared.blocked;
   const active=()=>!stopped&&ready();
   function defer(){clearTimeout(timer);timer=setTimeout(()=>sync(true),80);}
   async function exchange(){
     const snapshot=read();
     if(snapshot.sync&&snapshot.sync.shopId!==shopId)throw Error('Location mismatch');
-    const request={action:'follow',version,channel,shopId,token,since:snapshot.sync?.since||0};
+    const request={action:'follow',version,channel,shopId,token,...(who?{session:who.session}:{}),since:snapshot.sync?.since||0};
     let sent;
     const pending=snapshot.items.find(waiting);
     if(!cipher)request.seed=hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -12980,16 +13222,21 @@ function makeFollowSync({KEY,read,record,render,poll,onStop}){
         });
         return true;
       }
-      request.write={id,base,op,done:!!pending.done,box};
+      request.write={id,base,op,done:!!pending.done,box,...(who?{audience:sent.data.audience}:{})};
     }
     if(!active())return false;
     const result=await jsonRequest(registrationURL,request);
     if(!active())return false;
+    if(result.locked&&who){endOperator(false);return false;}
     if(result.revoked){revokeStation(initial);return false;}
     if(!result.ok||result.shopId!==shopId||!Array.isArray(result.changed)||
       !Number.isSafeInteger(result.revision)||result.revision<request.since||
       (sent&&!result.changed.some(r=>r.id===sent.id&&(r.op===sent.op||result.conflict))))throw Error('Sync unavailable');
     if(request.seed){
+      if(who){
+        if(!/^[a-f0-9]{64}$/.test(result.personal))throw Error('Private key unavailable');
+        privateCipher=await crypto.subtle.importKey('raw',Uint8Array.from(result.personal.match(/../g),b=>parseInt(b,16)),'AES-GCM',false,['encrypt','decrypt']);
+      }
       if(!/^[a-f0-9]{64}$/.test(result.secret))throw Error('Key unavailable');
       cipher=await crypto.subtle.importKey('raw',Uint8Array.from(result.secret.match(/../g),b=>parseInt(b,16)),
         'AES-GCM',false,['encrypt','decrypt']);
@@ -13007,7 +13254,7 @@ function makeFollowSync({KEY,read,record,render,poll,onStop}){
         state.sync={since:result.revision,shopId};
         GM_setValue(KEY,state);
       }
-      save('followStatus',{last:Date.now(),failures:0});
+      save(statusKey,{last:Date.now(),failures:0});
       render();
       if(result.changed.length)poll();
       return state.items.some(waiting);
@@ -13027,7 +13274,7 @@ function makeFollowSync({KEY,read,record,render,poll,onStop}){
     }catch{
       if(!active())return;
       const s=status(),failures=(s.failures||0)+1;
-      save('followStatus',{last:s.last,failures,retry:Date.now()+Math.min(120000,5000*2**Math.min(failures-1,5))});
+      save(statusKey,{last:s.last,failures,retry:Date.now()+Math.min(120000,5000*2**Math.min(failures-1,5))});
       render();
     }
   }
@@ -13035,7 +13282,7 @@ function makeFollowSync({KEY,read,record,render,poll,onStop}){
   const online=()=>sync(true);
   function startSync(){
     const interval=setInterval(()=>sync(),5000);
-    const listeners=[['followStatus',()=>{if(active())render();}],['station',()=>{if(active())defer();}]]
+    const listeners=[[statusKey,()=>{if(active())render();}],['station',()=>{if(active())defer();}]]
       .map(([name,fn])=>GM_addValueChangeListener(key(name),fn));
     const queueListener=GM_addValueChangeListener(KEY,(_k,_a,q,remote)=>{
       if(remote&&active()&&q?.items?.some(waiting))defer();
@@ -13044,7 +13291,7 @@ function makeFollowSync({KEY,read,record,render,poll,onStop}){
     window.addEventListener('focus',resume);
     document.addEventListener('visibilitychange',resume);
     onStop('follow',()=>{
-      stopped=true;cipher=null;clearInterval(interval);clearTimeout(timer);
+      stopped=true;privateCipher=null;cipher=null;clearInterval(interval);clearTimeout(timer);
       for(const id of [...listeners,queueListener])GM_removeValueChangeListener(id);
       window.removeEventListener('online',online);window.removeEventListener('focus',resume);
       document.removeEventListener('visibilitychange',resume);
@@ -13074,7 +13321,7 @@ function mount(){
   dialog=node('dialog',shadow);dialog.setAttribute('aria-label','Woody’s Shop-Ware Tools');
   const head=node('header',dialog);
   const mark=node('div',head,'W','logo');mark.setAttribute('aria-hidden','true');
-  const heading=node('div',head);node('strong',heading,'Woody’s Tools');node('small',heading,channel+'  /  v'+version);
+  const heading=node('div',head);node('strong',heading,'Woody’s Tools');node('small',heading,(edition==='tech'?'Technician':'Office')+' / '+channel+'  /  v'+version);
   button(head,'Close',()=>dialog.close(),'close');
   status=node('div',dialog,'','status');
   nav=node('nav',dialog);
@@ -13122,7 +13369,8 @@ function showStatus(){
 function stateOf(f){
   if(!station?.approved)return station?.token?'Awaiting approval':'Not registered';
   if(!activeStation())return dirty?'Pending reload':'Different shop';
-  if(policy.disabled.includes(f.id))return 'Paused by admin';
+  if(paused(f.id))return 'Paused by admin';
+  if(isTech()&&f.id!=='inspection'&&!operatorValid())return 'Sign in to unlock';
   if(requiresShop(f.id))return f.id==='messenger'?'Needs Messenger setup and check-in':'Needs shop settings';
   if(f.parent&&!wanted(f.parent))return 'Requires '+names.get(f.parent).label;
   if(errors.has(f.id))return 'Startup or runtime error';
@@ -13208,10 +13456,11 @@ function settings(){
   node('h3',content,'Workstation');
   if(!station?.token){
     node('p',content,'Enter a name your administrator will recognize. Registration sends this label, your Shop-Ware shop ID, version and channel to the private dashboard. Each check-in records the time.');
-    if(!started)node('p',content,'Upgrading from individual scripts? Disable the old entries and import your backup below first. New computers can skip the import.');
+    if(!started&&edition!=='tech')node('p',content,'Upgrading from individual scripts? Disable the old entries and import your backup below first. New computers can skip the import.');
     registration();
   }else{
     line('Computer',station.label);
+    line('Workstation type',isTech()?'Technician · '+station.mode:'Office');
     line('Shop ID',station.shopId||'Checking…');
     if(station.approved===false){
       node('p',content,'Waiting for your administrator to approve this computer in the Workstations sheet. This page checks every minute. Reload after approval.');
@@ -13221,13 +13470,15 @@ function settings(){
       node('p',content,'This workstation belongs to a different shop. Switch back to the registered shop or use a separate browser profile.');
     }else{
       line('Access','Approved');
+      if(isTech())button(content,operatorName(),switchOperator);else{
       line('Can edit',station.rights.map(k=>areaLabels[k]).join(', ')||'Use only');
       line('Shared mappings',Object.keys(station.jobs||{}).length+' jobs · '+Object.keys(station.fluids||{}).length+' fluids');
       if(!station.shop?.hours||!station.shop?.price)node('p',content,'Today requires published goals. Road Hazard requires published rates.');
-      if(station.rights.some(canEdit))publisher();
+      if(station.rights.some(canEdit))publisher();}
     }
     button(content,station.approved?'Check in now':'Check approval',async()=>{await report(true);render();},'primary');
   }
+  if(isTech()||!station&&edition==='tech')return;
   node('h3',content,'Move existing follow-ups');
   node('p',content,'Read a local Tampermonkey ZIP. This transfers reminders, history, button position and saved BG results without uploading the file.');
   upload('Import Tampermonkey backup','.zip',async file=>{
@@ -13251,14 +13502,15 @@ function settings(){
   });
   button(content,'Reset preferences',()=>{if(confirm('Reset the switches and button position?')){GM_setValue('woodys.frontdesk.buttonPosition','auto');setPrefs({});}});
 }
+const featureLabel=f=>isTech()&&f.id==='follow'?'Technician follow-ups':f.label;
 function render(){
   content.replaceChildren();content.scrollTop=0;
   const release=get('release',{}),seen=get('seen',null);
   if(section==='Features'){
     node('p',content,'Choose which tools to use. Save any edits before reloading Shop-Ware.');
-    for(const f of features){
-      const row=node('label',content,null,f.parent?'row child':'row');const label=node('span',row,f.label);node('small',label);
-      const box=node('input',row);box.type='checkbox';box.dataset.id=f.id;box.setAttribute('aria-label',f.label);
+    for(const f of features.filter(f=>available(f.id))){
+      const row=node('label',content,null,f.parent?'row child':'row');const label=node('span',row,featureLabel(f));node('small',label);
+      const box=node('input',row);box.type='checkbox';box.dataset.id=f.id;box.setAttribute('aria-label',featureLabel(f));
       box.onchange=()=>setPrefs({...get('prefs',{}),[f.id]:box.checked});
     }
   }else if(section==='Settings')settings();
@@ -13267,7 +13519,7 @@ function render(){
     line('Last successful check',when(get('checked')));line('Tampermonkey updates',GM_info.scriptWillUpdate===false?'Check script settings':GM_info.scriptWillUpdate?'Enabled':'Verify in Dashboard');
     node('p',content,'Tampermonkey installs updates. For immediate installation, open its Dashboard and choose Check for userscript updates. Reload Shop-Ware after saving your work.');
     button(content,'Check now',()=>check(true),'primary');
-    const link=node('a',content,'Open official installer');link.href=root+'releases/'+channel+'.user.js';link.target='_blank';link.rel='noopener noreferrer';
+    const link=node('a',content,'Open official installer');link.href=releaseRoot+channel+'.user.js';link.target='_blank';link.rel='noopener noreferrer';
   }else if(section==='What’s new'){
     if(!release.history?.length)node('p',content,'Connect to GitHub and check for updates to retrieve release notes.');
     for(const h of release.history||[]){
@@ -13278,14 +13530,175 @@ function render(){
   }else{
     line('Emergency settings',when(get('policyTime')));line('Configuration revision',String(policy.revision));
     line('Workstation reporting',station?.token?get('reportFailed')?'Retry pending':when(get('reported')):'Not registered');
-    line('Saved follow-ups',String(GM_getValue('woodys.frontdesk.v1',{})?.items?.length||0));
+    if(!isTech())line('Saved follow-ups',String(GM_getValue('woodys.frontdesk.v1',{})?.items?.length||0));
     if(station?.token)button(content,'Check in now',async()=>{await report(true);render();});
     button(content,'Copy support info',()=>{GM_setClipboard(JSON.stringify(support(),null,2),'text');notice='Copied without shop data or workstation credentials.';});
-    for(const f of features)line(f.label,stateOf(f));
+    for(const f of features.filter(f=>available(f.id)))line(featureLabel(f),stateOf(f));
   }
   showStatus();
 }
 const STYLE=":host {all:initial;color-scheme:light}\n*{box-sizing:border-box}\ndialog{border:0;border-radius:16px;padding:0;background:#fff;color:#172838;font:14px/1.45 system-ui,sans-serif;width:min(650px,94vw);max-height:91vh;box-shadow:0 18px 70px #05142c55;overflow:hidden}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#0e203878}\nheader,.row,nav{display:flex;align-items:center;gap:12px}\nheader{background:#122d44;color:#fff;padding:17px 21px;flex-shrink:0}\n.logo{display:grid;place-items:center;background:#ffbf56;color:#122d44;border-radius:10px;font:900 23px system-ui;width:42px;height:42px}\nstrong{font-size:20px;letter-spacing:-.5px}\nsmall{display:block;font-size:12px;color:#51667b;margin-top:2px;font-weight:400}\nheader small{color:#c7e0e9;text-transform:capitalize}\n.status,footer{padding:10px 22px;background:#e8f5f2;color:#0d594f;font-size:13px;font-weight:600}\nnav{gap:3px;padding:6px 12px 0;overflow:auto;border-bottom:1px solid #d8e0e8;flex-shrink:0}\nbutton,input,a{font:600 13px system-ui;cursor:pointer;border:1px solid #c6d4df;border-radius:7px;background:white;padding:9px 12px;color:#183e57;margin:3px}\nbutton:hover,a:hover{background:#edf5fa}\nbutton:disabled,input:disabled{cursor:default;opacity:.5}\nbutton.primary,.launch{background:#09695e;color:#fff;border-color:#09695e}\nbutton.primary:hover,.launch:hover{background:#075048}\n.close{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff66}\n.close:hover{background:#ffffff20}\nnav button{border-radius:0;border:0;border-bottom:3px solid transparent;margin:0;white-space:nowrap;padding:10px}\nnav button[aria-pressed=true]{color:#08695b;border-color:#08695b}\nmain{overflow:auto;min-height:150px;padding:6px 22px 19px;overscroll-behavior:contain}\n.row{justify-content:space-between;border-bottom:1px solid #e5ebf1;padding:10px 2px;font-weight:600}\n.row.child{padding-left:24px;font-weight:500}\n.row b{text-align:right;font-size:13px}\nlabel{cursor:pointer}\ninput[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:22px;background:#a4b2c0;border:0;padding:3px}\ninput[type=checkbox]:checked{background:#087764}\ninput[type=checkbox]::before{content:\"\";display:block;background:white;width:16px;height:16px;border-radius:100%}\ninput[type=checkbox]:checked::before{transform:translateX(16px)}\nsummary{cursor:pointer;font-weight:600;padding:12px 0;color:#09695e}\ninput[type=number]{width:125px;cursor:text;font-weight:400}\ninput[type=text]{cursor:text;width:min(280px,93%);font-weight:400}\nh3{font-size:15px;margin:18px 0 6px}\np{color:#475e72;margin:8px 0 13px}\n.registration-help,.registration-error{background:#fff4dc;color:#733d09;border-radius:7px;padding:10px 12px}\n.registration-help a{color:inherit;font-size:inherit;padding:0;margin:0;border:none;background:none}\n.registration-error{background:#fff0eb;color:#8a2d12}\n.registration-error:empty{display:none}\nfooter{background:#f1f5f9;color:#344b60}\n.launch{position:fixed;bottom:12px;left:12px;z-index:2147483000;box-shadow:0 3px 9px #10243230}\n";
+
+// Credentials live only in Tampermonkey tab state. Persistent storage contains
+// an invalidation generation, never a PIN, proof or reusable operator session.
+let operator=null,operatorUI=null,restoreEpoch=0;
+const opKey='operatorGeneration';
+const operatorValid=()=>!!operator&&operator.expires>Date.now()&&operator.limit>Date.now()&&
+  (!operator.guest||Date.now()-get('operatorInput',0)<600000)&&get(opKey,'')===operator.generation;
+const ownerName=()=>station?.people?.find(p=>p.id===station.owner)?.label;
+const operatorName=()=>operatorValid()?operator.label+(operator.guest&&ownerName()?' · Borrowing':' · Active'):
+  (ownerName()?ownerName()+' · Locked':'Choose technician');
+function roleChanged(){
+  endOperator(false);
+  stopChanged();
+  operatorUI?.host.remove();
+  dirty=true;notice='Workstation changed. Save your edits and reload Shop-Ware to switch tools.';
+  if(dialog?.open)render();
+}
+function detachPersonalTools(){
+  for(const id of ['messenger','follow']){
+    if(!running.has(id))continue;
+    stopped.add(id);
+    for(const stop of cleanup.get(id)||[])try{stop();}catch{errors.add(id);}
+    cleanup.delete(id);running.delete(id);
+  }
+}
+function operatorRequest(cmd,fields){
+  return jsonRequest(registrationURL,{action:'operator',cmd,shopId:initial.shopId,token:initial.token,version,channel,...fields});
+}
+function endOperator(send=true,remote=false){
+  const previous=operator;
+  ++restoreEpoch;operator=null;
+  if(previous){
+    detachPersonalTools();
+    if(!remote&&get(opKey,'')===previous.generation)save(opKey,crypto.randomUUID());
+    if(send)operatorRequest('logout',{session:previous.session}).catch(()=>{});
+  }
+  if(operatorUI){
+    GM_saveTab({});
+    operatorUI.pin.value='';operatorUI.dialog.close();operatorUI.refresh();
+    showStatus();
+  }
+}
+function switchOperator(){
+  if(!operatorUI||!activeStation()||!isTech())return;
+  if(dialog?.open)dialog.close();
+  operatorUI.open();
+}
+function mountOperators(){
+  if(operatorUI)return;
+  const host=document.createElement('div');host.id='woodys-operator';
+  const root=host.attachShadow({mode:'closed'});document.documentElement.append(host);
+  node('style',root,':host{all:initial;color:#183337;font:14px/1.4 system-ui,sans-serif;color-scheme:light;position:fixed;right:14px;top:10px;z-index:2147483646}*{box-sizing:border-box}button,input{font:inherit;border:1px solid #bfd4d2;border-radius:9px;padding:10px;color:inherit;background:white}button{font-weight:600;cursor:pointer;min-height:42px}button:hover{background:#e4f3f1}button:focus-visible{outline:3px solid #328db6}button:disabled{opacity:.5;cursor:wait}[hidden]{display:none!important}.bar{display:flex;align-items:center;gap:3px;box-shadow:0 2px 9px #0003;background:white;border-radius:11px;padding:3px}.bar button{min-height:36px;padding:7px 12px;border:none}.bar button:first-child,.active{background:#0e625d;color:white}.bar.locked button:first-child{background:#34495d}.bar.borrow button:first-child{background:#a44412}dialog{border:0;border-radius:17px;width:min(405px,95vw);max-height:92vh;padding:20px;color:inherit;box-shadow:0 12px 48px #10283244}dialog::backdrop{background:#132b3466}header{display:flex;align-items:center;justify-content:space-between;font-size:18px}.grid,.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}.keys{grid-template-columns:repeat(3,1fr)}.keys button{font-size:19px;min-height:48px}input{width:100%;text-align:center;font-size:22px;letter-spacing:8px}p{color:#586c71;margin:8px 0}.error{color:#973309}.grid{max-height:32vh;overflow:auto}button.active:hover{background:#074e49}footer{display:flex;gap:6px;justify-content:space-between}@media(max-width:600px){:host{top:4px;right:5px}.bar button{font-size:12px;padding:6px}}');
+  function action(p,text,fn){const b=node('button',p,text);b.type='button';b.onclick=fn;return b;}
+  const bar=node('div',root,'','bar'),user=action(bar,'',switchOperator);
+  const done=action(bar,'',()=>{endOperator();switchOperator();});
+  const d=node('dialog',root);d.setAttribute('aria-label','Switch technician');
+  const head=node('header',d),title=node('strong',head);
+  action(head,'×',()=>d.close()).setAttribute('aria-label','Close switcher');
+  const tip=node('p',d),grid=node('div',d,'','grid'),form=node('form',d);
+  const pin=node('input',form);pin.type='password';pin.inputMode='none';pin.maxLength=6;
+  pin.setAttribute('aria-label','Six-digit PIN');pin.autocomplete='off';
+  const pad=node('div',form,'','keys'),err=node('p',d,'','error');err.setAttribute('role','alert');
+  const footer=node('footer',d);
+  action(footer,'Other technician',()=>choose(''));
+  action(footer,'Refresh names',async()=>{await report(true);if(d.open)choose('');});
+  let selected='',pending=false,last=0,checkingSession=false;
+  function refresh(){
+    user.textContent=operatorName()+' ▾';done.hidden=!operator;
+    done.textContent=ownerName()&&operator?.guest?'Return to '+ownerName():operator?.guest?'Done':'Lock';
+    bar.className='bar '+(!operator?'locked':operator.guest?'borrow':'');
+  }
+  function choose(id){
+    selected=id;pin.value='';err.textContent='';
+    const people=station.people||[],name=people.find(u=>u.id===id)?.label;
+    title.textContent=name?'Unlock '+name:'Choose technician';
+    tip.textContent=name?'Enter your six-digit PIN.':people.length?'Select your name to unlock messages and follow-ups.':'Ask the dashboard owner to add technicians at this location.';
+    grid.hidden=!!name;form.hidden=!name;grid.replaceChildren();
+    for(const u of people){
+      const b=action(grid,u.label+(u.id===station.owner?' · Main':''),()=>choose(u.id));
+      b.disabled=pending;
+    }
+    if(name)pin.focus();
+  }
+  function install(res,generation){
+    if(!activeStation()||!isTech()||get(opKey,'')!==generation||!res.ok||res.shopId!==station.shopId||!res.id||!res.localSecret||res.expires<=Date.now())return;
+    operator={...res,generation};
+    GM_saveTab({woodyGeneration:generation,woodySession:res.session});
+    d.close();refresh();showStatus();
+    for(const id of ['follow','messenger']){stopped.delete(id);start(names.get(id));}
+  }
+  async function unlock(){
+    if(!selected||pending||!/^\d{6}$/.test(pin.value))return;
+    pending=true;const person=selected,epoch=++restoreEpoch;
+    const enc=new TextEncoder(),value=enc.encode(pin.value);
+    pin.value='';err.textContent='Checking PIN…';
+    try{
+      const k=await crypto.subtle.importKey('raw',value,'PBKDF2',false,['deriveBits']);
+      const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('woody-pin-v1:'+person),iterations:600000,hash:'SHA-256'},k,256);
+      if(!d.open||epoch!==restoreEpoch)return;
+      const proof=Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,'0')).join('');
+      const res=await operatorRequest('login',{person,proof});
+      if(!d.open||epoch!==restoreEpoch||!activeStation())return;
+      if(!res.ok){err.textContent=res.retry?'Too many attempts. Wait before trying again.':'PIN not accepted. Try again.';return;}
+      const generation=crypto.randomUUID();save('operatorInput',Date.now());
+      GM_saveTab({woodyGeneration:generation,woodySession:res.session},()=>{
+        if(epoch!==restoreEpoch||!d.open)return;
+        save(opKey,generation);install(res,generation);
+      });
+    }catch{err.textContent='Could not sign in. Check your connection.';}
+    finally{pending=false;pin.value='';}
+  }
+  pin.oninput=()=>{pin.value=pin.value.replace(/\D/g,'');unlock();};
+  form.onsubmit=e=>{e.preventDefault();unlock();};
+  for(const label of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫'])action(pad,label,()=>{
+    if(pending)return;
+    pin.value=label==='Clear'?'':label==='⌫'?pin.value.slice(0,-1):pin.value+label;unlock();
+  });
+  d.addEventListener('keydown',e=>e.stopPropagation());
+  d.addEventListener('close',()=>{pin.value='';});
+  operatorUI={host,dialog:d,pin,refresh,open(){
+    const switching=!!operator;
+    if(switching)endOperator();
+    if(!d.open)d.showModal();
+    choose(!switching&&ownerName()?station.owner:'');
+  }};
+  function restore(){
+    const epoch=++restoreEpoch,generation=get(opKey,'');
+    if(!generation||!activeStation())return;
+    GM_getTabs(async tabs=>{
+      const session=Object.values(tabs).find(t=>t?.woodyGeneration===generation)?.woodySession;
+      if(!session)return;
+      try{
+        const res=await operatorRequest('resume',{session});
+        if(epoch===restoreEpoch&&res.ok&&(!res.guest||Date.now()-get('operatorInput',0)<600000))install(res,generation);
+      }catch{} // Offline pages remain locked.
+    });
+  }
+  receive(opKey,()=>{endOperator(false,true);restore();});
+  function activity(e){
+    if(!operator||!e.isTrusted||!document.hasFocus()||document.hidden)return;
+    if(!operatorValid())return endOperator();
+    if(Date.now()-get('operatorInput',0)>1000)save('operatorInput',Date.now());
+  }
+  for(const type of ['pointerdown','keydown','wheel'])document.addEventListener(type,activity,{capture:true,passive:true});
+  async function verify(){
+    if(!operator)return;
+    if(!activeStation()||!operatorValid())return endOperator();
+    if(checkingSession||Date.now()-last<30000)return;
+    const current=operator,input=get('operatorInput',0);
+    const touch=current.guest&&input>last;
+    last=Date.now();checkingSession=true;
+    try{
+      const r=await operatorRequest(touch?'touch':'resume',{session:current.session});
+      if(current!==operator)return;
+      if(!r.ok){endOperator(false);report(true);return;}
+      current.expires=r.expires;
+    }catch{}finally{checkingSession=false;}
+  }
+  setInterval(verify,1000);window.addEventListener('focus',verify);window.addEventListener('pageshow',verify);
+  refresh();restore();
+}
 
 const topFrame=window.top===window,shopHost='woody-s-automotive.shop-ware.com';
 const registrationURL='https://script.google.com/macros/s/AKfycbxuqUwvU1_Lhle9ePdaI6OqAiuR2yDLFz_A1Tkchud10SatUrDz8sh5LrBbg0gv6mNP/exec';
@@ -13316,7 +13729,8 @@ function currentShopId(){
 const idKey='woody-tools.v1.',key=name=>idKey+name;
 const get=(name,fallback)=>GM_getValue(key(name),fallback);
 const save=(name,value)=>GM_setValue(key(name),value);
-const {version,channel,root}=BUILD;
+const {version,channel,root,edition}=BUILD;
+const releaseRoot=root+'releases/'+(edition==='tech'?'technician/':'');
 const names=new Map(features.map(f=>[f.id,f]));
 const validVersion=v=>typeof v==='string'&&/^\d+\.\d+\.\d+$/.test(v);
 const newer=(a,b)=>{if(!validVersion(a)||!validVersion(b))return false;
@@ -13336,11 +13750,15 @@ function setFollowDock(dock){
 }
 let onDockChange=null;
 const onSite=()=>location.hostname==='dashboard.bgprod.com'||(validId(initial?.shopId)&&initial.shopId===currentShopId());
-const activeStation=()=>!!(initial?.approved&&station?.approved&&initial.token===station.token&&initial.shopId===station.shopId&&onSite());
+const sameRole=()=>(initial?.role||'office')===(station?.role||'office')&&(initial?.mode||'shared')===(station?.mode||'shared')&&(initial?.owner||'')===(station?.owner||'');
+const activeStation=()=>!!(sameRole()&&initial?.approved&&station?.approved&&initial.token===station.token&&initial.shopId===station.shopId&&onSite());
 const started=get('started',false);
-const requiresShop=id=>(id==='today'&&!shop?.hours)||(id==='hazard'&&!shop?.price)||
+const isTech=()=>station?.role==='tech';
+const available=id=>isTech()?['inspection','follow','messenger'].includes(id):id!=='inspection';
+const requiresShop=id=>!available(id)||(isTech()&&id!=='inspection'&&!operatorValid())||(id==='today'&&!shop?.hours)||(id==='hazard'&&!shop?.price)||
   (id==='messenger'&&(!station?.messenger||station.endpoint!==registrationURL));
-const locked=id=>!activeStation()||policy.disabled.includes(id)||requiresShop(id);
+const paused=id=>policy.disabled.includes(id)||policy.disabled.includes(edition+'.'+id);
+const locked=id=>!activeStation()||paused(id)||requiresShop(id);
 const wanted=id=>!locked(id)&&prefs[id]!==false&&(!names.get(id)?.parent||wanted(names.get(id).parent));
 const stopped=new Set(),running=new Map(),errors=new Set(),cleanup=new Map();
 const enabled=id=>started && !stopped.has(id)&&wanted(id);
@@ -13357,8 +13775,10 @@ function stopChanged(){
 }
 function start(f){
   if(!matches(f)||!enabled(f.id)||running.has(f.id))return;
-  const active=()=>enabled(f.id),page=typeof unsafeWindow==='undefined'?window:unsafeWindow;
+  const who=operator,privateTool=['follow','messenger'].includes(f.id);
+  const active=()=>enabled(f.id)&&(!privateTool||who===operator),page=typeof unsafeWindow==='undefined'?window:unsafeWindow;
   const cache=new WeakMap(),id=f.id;
+  const scope=initial.shopId+(who?'.'+who.id:'');
   const onStop=(name,fn)=>{if(!cleanup.has(name))cleanup.set(name,[]);cleanup.get(name).push(fn);};
   const guard=fn=>{
     if(typeof fn!=='function')return fn;
@@ -13371,17 +13791,19 @@ function start(f){
   function track(o){onStop(id,()=>o.disconnect?o.disconnect():o.close());return o;}
   running.set(id,true);
   try{modules[id]({page,shop,shopPath:'/shops/'+initial.shopId,profileKey,mapping,canEdit,active,enabled,onStop,guard,track,
+    person:who?.id,operatorName,switchOperator,
     setFollowDock:id==='follow'?setFollowDock:null,
     messenger:id==='messenger'&&initial.endpoint===registrationURL?{
-      ready:()=>activeStation()&&station.messenger,shopId:initial.shopId,
+      ready:()=>active()&&station.messenger,shopId:initial.shopId,scope,
       watchDock(fn){onDockChange=fn;onStop(id,()=>{onDockChange=null;});fn();},
       dock:()=>followDock,
-      localKey:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode('messenger:v1:'+initial.token)),
+      localKey:()=>crypto.subtle.digest('SHA-256',new TextEncoder().encode('messenger:v1:'+initial.token+(who?':'+who.localSecret:''))),
       async request(payload){
         if(!active()||!activeStation()||!station.messenger)throw Error('Unavailable');
-        const res=await jsonRequest(registrationURL,{...payload,action:'messenger',token:initial.token,shopId:initial.shopId,channel,version});
+        const res=await jsonRequest(registrationURL,{...payload,action:'messenger',token:initial.token,shopId:initial.shopId,channel,version,...(station.network===2?{network:2}:{}),...(who?{session:who.session}:{})});
         if(!active()||!activeStation()||!station.messenger)throw Error('Unavailable');
         if(res.revoked)revokeStation(initial);
+        if(res.locked&&who===operator){endOperator(false);report(true);}
         if(!res.ok||res.shopId!==initial.shopId)throw Error('Unavailable');
         return res;
       }
@@ -13411,7 +13833,7 @@ async function check(force=false){
         !Array.isArray(next.disabled)||!next.disabled.every(x=>typeof x==='string'))throw Error('Invalid feature configuration');
       policy={revision:next.revision,disabled:next.disabled};save('policy',policy);stopChanged();
       save('policyTime',Date.now());
-      const release=await jsonRequest(root+'releases/'+channel+'.json?t='+Math.floor(Date.now()/60000));
+      const release=await jsonRequest(releaseRoot+channel+'.json?t='+Math.floor(Date.now()/60000));
       if(release.channel!==channel||!validVersion(release.version)||!Array.isArray(release.history)||
         !release.history.every(h=>validVersion(h.version)&&typeof h.note==='string'))throw Error('Invalid release');
       if(get('release',{}).channel!==channel||!newer(get('release',{}).version,release.version))save('release',release);
@@ -13428,13 +13850,16 @@ function storeRegistration(device,result){
   if(result.approved&&(!p||!Number.isSafeInteger(p.rev)||!p.jobs||!p.fluids||!Array.isArray(result.rights)||
     (p.goals&&!goalNames.every(k=>Number.isFinite(p.goals[k])&&p.goals[k]>0))||
     (p.rates&&!(p.rates.price>=p.rates.cost&&p.rates.cost>0&&p.rates.price<=100))))throw Error('Invalid shop settings.');
-  const next={token:device.token,endpoint:device.endpoint,label:result.label,shopId:result.shopId,messenger:result.approved&&result.messenger===true,
+  if(edition==='tech'&&!result.role)throw Error('Technician setup requires the updated dashboard.');
+  const next={role:result.role||device.role||'office',mode:result.mode||device.mode||'shared',owner:result.owner??device.owner??'',
+    network:result.network||device.network,people:result.people||[],token:device.token,endpoint:device.endpoint,label:result.label,shopId:result.shopId,messenger:result.approved&&result.messenger===true,
     approved:result.approved,follow:result.approved&&result.follow===true,rights:result.approved?result.rights:[],shop:p?{...p.goals,...p.rates}:null,
     rev:p?.rev||0,revisions:p?.revisions||{},jobs:p?.jobs||{},fluids:p?.fluids||{}};
   const prev=get('station',null);
   if(next.approved&&!get('registeredShop',null))save('registeredShop',next.shopId);
   if(JSON.stringify(prev)!==JSON.stringify(next)){
     save('station',next);station=next;
+    if(prev?.approved&&!sameRole())roleChanged();
     if(next.approved&&initial?.token===next.token&&initial?.approved===undefined&&started&&currentShopId()===next.shopId){
       initial=next;stopped.clear();activate();notice='Registration updated.';
     }else if(next.approved&&(!prev?.approved||next.rev!==prev.rev||JSON.stringify(next.rights)!==JSON.stringify(prev.rights))){
@@ -13442,6 +13867,7 @@ function storeRegistration(device,result){
     }else if(!next.approved)notice='Registered. Waiting for your administrator to approve this workstation.';
     if(dialog?.open&&section==='Settings')render();
     if(!next.approved||prev?.messenger&&!next.messenger)stopChanged();
+    operatorUI?.refresh();
     if(!prev?.messenger&&next.messenger)startMessengerAfterCheck();
   }
   save('reported',Date.now());save('reportFailed',false);
@@ -13450,11 +13876,11 @@ async function report(force=false){
   const device=get('station',null);
   if(!device?.token||device.endpoint!==registrationURL)return;
   await lock('heartbeat',async()=>{
-    const delay=device.approved===false?60000:get('reportFailed',false)?300000:1800000;
+    const delay=device.approved===false?60000:get('reportFailed',false)?300000:device.network===2?300000:1800000;
     if(!force&&device.approved!==undefined&&get('reportedVersion')===version&&get('reportedChannel')===channel&&Date.now()-get('attempt',0)<delay)return;
     save('attempt',Date.now());save('reportedVersion',version);save('reportedChannel',channel);
     try{
-      const result=await jsonRequest(registrationURL,{action:'check',token:device.token,version,channel});
+      const result=await jsonRequest(registrationURL,{action:'check',token:device.token,version,channel,edition});
       if(get('station',null)?.token!==device.token)return;
       if(result.revoked){
         revokeStation(device);
@@ -13470,7 +13896,7 @@ function revokeStation(device){
   if(get('station',null)?.token!==device.token)return;
   GM_setValue(key('messenger.'+device.shopId),null);
   GM_setValue(key('messenger.out.'+device.shopId),null);
-  save('station',null);station=null;save('started',false);dirty=true;stopChanged();
+  endOperator(false);operatorUI?.host.remove();save('station',null);station=null;save('started',false);dirty=true;stopChanged();
   navigator.locks.request('woodys.frontdesk.v1',()=>{
     const q=GM_getValue('woodys.frontdesk.v1',null);
     if(!q?.sync||get('station',null)?.approved)return;
@@ -13485,13 +13911,13 @@ async function enroll(name,displayedId){
   if(!/^[\w][\w .-]{0,30}$/.test(label))throw Error('Enter a workstation name of up to 31 letters, numbers, spaces, periods, underscores or dashes.');
   if(get('registeredShop',shopId)!==shopId)throw Error('Use a separate Chrome profile for another shop to keep follow-ups and local records separate.');
   if(get('station',null)?.token)throw Error('Already registered. Reload this tab.');
-  if(!get('started',false)&&!confirm('Register '+label+' for Shop '+shopId+'? If you had old scripts, make sure they are disabled and your follow-ups have been imported.'))
+  if(!get('started',false)&&!confirm('Register '+label+' for Shop '+shopId+'?'+(edition==='office'?' If you had old scripts, make sure they are disabled and your follow-ups have been imported.':'')))
     throw Error('Registration canceled. Click Register and choose OK to send your request.');
   if(currentShopId()!==shopId)throw Error('The location changed. Check the Shop ID and try again.');
   const token=get('registrationToken',null)||Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
   save('registrationToken',token);
   let result;
-  try{result=await jsonRequest(registrationURL,{action:'register',label,shopId,token,version,channel});}
+  try{result=await jsonRequest(registrationURL,{action:'register',label,shopId,token,version,channel,edition});}
   catch{throw Error('Could not confirm registration with Google. Check your connection and retry with the same name.');}
   if(result.duplicate)throw Error('That name is already registered at this shop. Choose another name or ask the administrator to revoke the old entry.');
   if(result.full)throw Error('The dashboard is full. Ask your administrator to remove old entries.');
@@ -13568,6 +13994,8 @@ receive('policy',p=>{if(p&&p.revision>=policy.revision){policy=p;stopChanged();}
 receive('prefs',p=>{prefs=p;dirty=true;stopChanged();});
 receive('station',s=>{
   const prev=station;station=s;
+  if(prev?.approved&&!sameRole())roleChanged();
+  else operatorUI?.refresh();
   if(!s?.approved||!prev?.approved||prev.rev!==s.rev||prev.token!==s.token||JSON.stringify(prev.rights)!==JSON.stringify(s.rights))dirty=true;
   if(!s?.approved||!s.messenger||!activeStation())stopChanged();
   if(!prev?.messenger&&s?.messenger)startMessengerAfterCheck();
@@ -13578,6 +14006,7 @@ if(activeStation())for(const f of features)if(f.early)start(f);
 function activate(){
   if(!activeStation())return;
   shop=initial.shop;
+  if(isTech()&&shopPage)mountOperators();
   for(const f of features)start(f);
 }
 function ready(){

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.14
+// @version      1.0.15
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -13,8 +13,13 @@
 // @match        https://dashboard.bgprod.com/bg/tool/serviceguides*
 // @grant        unsafeWindow
 // @grant        GM_info
-// @grant        GM_addStyle
+// @grant        GM_getTab
+// @grant        GM_saveTab
+// @grant        GM_getTabs
+// @grant        GM_unregisterMenuCommand
+// @grant        GM_deleteValue
 // @grant        GM_xmlhttpRequest
+// @grant        GM_addStyle
 // @grant        GM_setClipboard
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -22,7 +27,6 @@
 // @grant        GM_notification
 // @grant        GM_registerMenuCommand
 // @grant        GM_removeValueChangeListener
-// @grant        GM_deleteValue
 // @grant        GM_openInTab
 // @connect      raw.githubusercontent.com
 // @connect      script.google.com
