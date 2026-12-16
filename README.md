@@ -2,7 +2,23 @@
 
 [Install the stable version](https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/stable.user.js) · [Release notes](CHANGELOG.md)
 
-## First installation
+## Development pilot
+
+[Technician installer](https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.user.js) · [Office installer](https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js)
+
+Use one enabled installer per Chrome profile. Register the workstation from Open Jobs and ask your administrator to verify its location and role. Role changes take effect after check-in and a page reload. The installation keeps its original update channel and edition. Save your work before reloading.
+
+### Technician stations
+
+- In **Create Finding** or **Edit Finding**, tap a suggestion under **Quick Add**. **More** shows additional responses. Complete the prompts to add the wording to the existing Note. Review and edit it in Shop-Ware. Saving or publishing is always your choice.
+- Quick Add is available while locked. Choose your name and enter your six-digit PIN to unlock follow-ups and messages. Check the name before you start. Use **Return**, **Done** or **Lock** when finished. Borrowed and shared sessions lock after ten minutes of inactivity. Switching technicians leaves the Shop-Ware login and unsaved finding in place.
+- **Just me** keeps a follow-up in your queue across approved technician stations at this location. **Everyone in the shop** shares it with technicians here. Office staff have a separate queue.
+
+### Messages
+
+Use the speech bubble to find coworkers by location. Choose a direct conversation, a group, **All at Location** for your shop, or **All** for the company. Attach a repair order only in conversations confined to your location. Chat positions, minimized windows and encrypted drafts are saved for your identity on this computer. Protect your profile and its backups.
+
+## First Office installation
 
 1. In Chrome, open Tampermonkey → Dashboard → Utilities. Check **Include script storage** and choose **Zip → Export**. Keep the ZIP on this computer. It contains private data.
 2. Save your work and close Shop-Ware and BG tabs. In Installed Userscripts, disable the old shop scripts. Leave them installed for recovery. On a new computer, skip these first two steps.
@@ -25,7 +41,7 @@ Approved computers receive settings for their shop. Use **Settings → Check in 
 
 ## Shared follow-ups
 
-When you see **Shop synced** in Follow-ups, every approved workstation at this location can see new callbacks. Changes normally appear within a minute while Shop-Ware is open. Choose **Sync now** for an immediate check. Review old open callbacks once and select the ones you want to share. Unselected callbacks and older completed records stay on this computer.
+When you see **Shop synced** in Follow-ups, every approved Office workstation at this location can see new callbacks. Changes normally appear within a minute while Shop-Ware is open. Choose **Sync now** for an immediate check. Review old open callbacks once and select the ones you want to share. Unselected callbacks and older completed records stay on this computer.
 
 **Claim** shows coworkers who is calling. Everyone can still help or release a claim. **Dismiss** clears that alert for everyone. Dismissing the early warning leaves the due alert active. A new callback time resets the alerts and claim. Completed shared items remain available to reopen for 90 days.
 
@@ -33,10 +49,8 @@ If you see **Offline**, keep working. Pending changes retry automatically. Use *
 
 ## Privacy
 
-Registration sends the workstation name, Shop-Ware location ID, installed version, channel and a random device credential. The private dashboard records check-in time. An editor can explicitly publish selected settings to the same shop. Customer details, VINs, repair orders, notes and preferences are excluded from check-ins. Existing on-demand lookups still contact their respective catalog services.
+Registration sends the workstation name, Shop-Ware location ID, installed edition, version, channel and a random device credential. The private dashboard records check-in time and the active technician. Technician sign-in uses a PIN verifier and a temporary session. Messages and synchronized follow-ups are encrypted in storage. Approved coworkers can see names, locations and recent availability. An editor can explicitly publish selected settings to the same shop. Customer details, VINs, repair orders, notes and preferences are excluded from check-ins. Existing on-demand lookups still contact their respective catalog services.
 
 Shared callbacks use a separate encrypted connection. Each computer looks up linked contacts through your signed-in Shop-Ware session. Manual contact details, tasks and call notes are encrypted in shared storage. Your local queue and backups can contain readable customer information. Protect your Chrome profile and keep backups private.
 
 If anything looks wrong, contact the administrator with **Diagnostics → Copy support info**. Preserve unsynced changes and avoid switching to a local-only script while using shared callbacks.
-
-[Development installer for a separate testing profile](https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js)

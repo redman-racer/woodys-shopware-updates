@@ -2,13 +2,18 @@ name: Release and emergency controls
 on:
   workflow_dispatch:
     inputs:
+      edition:
+        type: choice
+        description: Installer for promotion, rollback or feature control
+        options: [office, tech]
+        required: true
       action:
         type: choice
         description: Choose an operation
         options: [promote, rollback, pause, restore]
         required: true
       target:
-        description: Development version to promote, older stable version to restore, or feature ID to pause or resume
+        description: Development version to promote, older stable version to restore, or feature ID for this installer (prefix with all. to affect both)
         type: string
         required: true
       notes:
@@ -30,6 +35,7 @@ jobs:
           fetch-depth: 0
       - name: Validate, version and publish
         env:
+          EDITION: ${{ inputs.edition }}
           OPERATION: ${{ inputs.action }}
           TARGET: ${{ inputs.target }}
           NOTES: ${{ inputs.notes }}
@@ -38,5 +44,6 @@ jobs:
           git config user.name "Woody's releases"
           git config user.email "redman-racer@users.noreply.github.com"
           git add -- config/features.json releases/stable.* CHANGELOG.md
+          if [ -d releases/technician ]; then git add -- releases/technician; fi
           git commit -m "Woody's Tools $OPERATION $TARGET"
           git push origin HEAD:main

@@ -13,14 +13,15 @@ function next(stable,development=stable){
  const version=compare(stable,development)>=0?stable:development;
  const [major,minor,patch]=version.split('.');return major+'.'+minor+'.'+(+patch+1);
 }
-function convert(text,from,to,oldVersion,version){
+function convert(text,from,to,oldVersion,version,tech=false){
+ const prefix=tech?'/releases/technician/':'/releases/';
  const marker='// ==/UserScript==',end=text.indexOf(marker);
  if(end<0||!pattern.test(oldVersion)||!pattern.test(version))throw Error('Invalid release metadata');
  const header=text.slice(0,end);
- if(!header.includes('@version      '+oldVersion+'\n')||!header.includes('/releases/'+from+'.meta.js')||
- !header.includes('/releases/'+from+'.user.js'))throw Error('Unexpected release header');
+ if(!header.includes('@version      '+oldVersion+'\n')||!header.includes(prefix+from+'.meta.js')||
+ !header.includes(prefix+from+'.user.js'))throw Error('Unexpected release header');
  const head=header.replace(' (Development)','').replace('@description  Development build. ','@description  ').replace('@version      '+oldVersion+'\n','@version      '+version+'\n')
-    .replaceAll('/releases/'+from+'.','/releases/'+to+'.')+marker+'\n';
+    .replaceAll(prefix+from+'.',prefix+to+'.')+marker+'\n';
  const before='const BUILD={"channel":"'+from+'","version":"'+oldVersion+'",';
  const after='const BUILD={"channel":"'+to+'","version":"'+version+'",';
  if(!text.includes(before))throw Error('Release code and header differ');
@@ -28,7 +29,8 @@ function convert(text,from,to,oldVersion,version){
  const js=head+body;new vm.Script(js);
  return {js,meta:head};
 }
-function release(op,target,note){
+function release(op,target,note,tech=false){
+ const dir=tech?'releases/technician/':'releases/';
  if(['pause','restore'].includes(op)){
   const cfg=load('config/features.json');
   if(!cfg.features.includes(target))throw Error('Unknown feature ID');
@@ -37,31 +39,39 @@ function release(op,target,note){
  }
  if(!['promote','rollback'].includes(op)||!pattern.test(target)||!note?.trim()||note.length>500||/[\r\n<>]/.test(note))
   throw Error('Specify the exact version and a short public change note.');
- const stable=load('releases/stable.json'),development=load('releases/development.json');
+ const stable=load(dir+'stable.json'),development=load(dir+'development.json');
  let js,version;
  if(op==='promote'){
   if(development.version!==target)throw Error('Development version changed. Review it first.');
   if(compare(target,stable.version)<=0)throw Error('Development must be newer than stable. Stage a new build first.');
   version=target;
-  js=read('releases/development.user.js');
+  js=read(dir+'development.user.js');
  }else{
   if(!stable.history.some(h=>h.version===target)||target===stable.version)throw Error('Choose a previous stable release');
   version=next(stable.version,development.version);
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:8*1024*1024});
-  const commits=git('log','--format=%H','--','releases/stable.json').trim().split('\n');
+  const commits=git('log','--format=%H','--',dir+'stable.json').trim().split('\n');
   for(const sha of commits){
-    if(JSON.parse(git('show',sha+':releases/stable.json')).version===target){
-      js=git('show',sha+':releases/stable.user.js');break;
+    if(JSON.parse(git('show',sha+':'+dir+'stable.json')).version===target){
+      js=git('show',sha+':'+dir+'stable.user.js');break;
     }
   }
   if(!js)throw Error('Previous release not found');
  }
- const artifact=convert(js,op==='promote'?'development':'stable','stable',target,version);
+ const artifact=convert(js,op==='promote'?'development':'stable','stable',target,version,tech);
  stable.version=version;
  stable.history.unshift({version,note:note.trim(),date:new Date().toISOString().slice(0,10)});
- write('releases/stable.user.js',artifact.js);write('releases/stable.meta.js',artifact.meta);
- write('releases/stable.json',stable);
- write('CHANGELOG.md','# Stable updates\n\n'+stable.history.map(h=>'## '+h.version+' · '+h.date+'\n\n'+h.note).join('\n\n')+'\n');
+ write(dir+'stable.user.js',artifact.js);write(dir+'stable.meta.js',artifact.meta);
+ write(dir+'stable.json',stable);
+ write(tech?dir+'CHANGELOG.md':'CHANGELOG.md','# Stable updates\n\n'+stable.history.map(h=>'## '+h.version+' · '+h.date+'\n\n'+h.note).join('\n\n')+'\n');
 }
-if(require.main===module)release(process.env.OPERATION,process.env.TARGET,process.env.NOTES);
-module.exports={next,convert,release};
+function dispatch({OPERATION:op,TARGET:target,NOTES:note,EDITION:edition}){
+ if(!['office','tech'].includes(edition))throw Error('Select an installer.');
+ if(['pause','restore'].includes(op)){
+  if(!/^(all\.)?[a-z][a-z0-9-]*$/i.test(target))throw Error('Choose a feature ID, optionally prefixed with all.');
+  target=target.startsWith('all.')?target.slice(4):edition+'.'+target;
+ }
+ release(op,target,note,edition==='tech');
+}
+if(require.main===module)dispatch(process.env);
+module.exports={next,convert,release,dispatch};

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['releases/development.json']
+    paths: ['releases/development.json', 'releases/technician/development.json']
 permissions:
   contents: write
 concurrency:
@@ -24,9 +24,9 @@ jobs:
         run: |
           node approve.cjs
           git add -- releases/stable.user.js releases/stable.meta.js releases/stable.json CHANGELOG.md
+          if [ -d releases/technician ]; then git add -- releases/technician; fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "Woody's releases"
           git config user.email "redman-racer@users.noreply.github.com"
-          version=$(node -p 'require("./releases/stable.json").version')
-          git commit -m "Publish approved stable $version"
+          git commit -m "Publish approved stable builds"
           git push origin HEAD:main
