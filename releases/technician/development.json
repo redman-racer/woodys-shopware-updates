@@ -1,8 +1,13 @@
 {
   "edition": "tech",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.2",
+      "note": "Run Technician alongside Office in the same browser. Use T to register a separate workstation at the same shop. After approval, reload for inspection Quick Adds. Sign in for your Tech follow-ups and messages.",
+      "date": "2026-12-17"
+    },
     {
       "version": "1.0.1",
       "note": "Technician PINs now accept 4 or more digits with no fixed maximum. Tap Unlock or press Enter when finished. Existing six-digit PINs still work.",
@@ -16,6 +21,6 @@
   ],
   "candidate": {
     "base": "0.0.0",
-    "sha256": "be04f970700bb8991ce99f5a816703c773eaf5c19782a3091ad772ac2b871bdb"
+    "sha256": "d54573beeade5a0dd1c85c0b5bf37c338016edbe4c5c35b6897a09c746d05be7"
   }
 }

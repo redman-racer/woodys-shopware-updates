@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools — Technician
 // @namespace    woodys-automotive.tools
-// @version      1.0.1
+// @version      1.0.2
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.user.js
@@ -36,8 +36,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.1","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"tech"};
-const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.0","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.0","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.2","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"tech"};
+const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.2","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 inspection:function(WT){
 
@@ -7348,6 +7348,8 @@ follow:function(WT){
   });
 
   const host = document.createElement('div');
+  host.id=person?'woodys-tech-follow':'woodys-follow';
+  if(person&&WT.besideOffice)host.setAttribute('data-beside-office','');
   document.documentElement.append(host);
   const root = host.attachShadow({ mode: 'open' });
   const paths = {
@@ -7369,6 +7371,10 @@ follow:function(WT){
       :host([data-vendor-page][data-position="auto"]) #dock,:host([data-position^="top-"]) #dock{order:-1}
       :host([data-position$="-left"]){left:16px;right:auto}
       :host([data-position$="-left"]) #dock{margin-left:0;margin-right:auto}
+      :host([data-beside-office][data-position="auto"]){left:16px;right:auto;top:auto;bottom:min(72px,10vh)}
+      :host([data-beside-office][data-position="auto"]) #dock{order:0;margin-left:0;margin-right:auto}
+      :host([data-beside-office]) #dock:not(:has(.late)){background:#34495d}
+      @media(max-width:720px){:host([data-beside-office][data-position="auto"]){bottom:calc(min(72px,10vh) + 66px);max-height:calc(88vh - 66px)}}
       :host([data-position="custom"]){left:clamp(8px,var(--dock-x),calc(100vw - min(620px,100vw - 32px) - 8px));right:auto;top:var(--popup-top);bottom:var(--popup-bottom);max-height:var(--popup-room)}
       :host([data-position="custom"]) #dock{position:fixed;left:var(--dock-x);top:var(--dock-y);max-width:calc(100vw - 16px)}
       *{box-sizing:border-box} [hidden]{display:none!important}
@@ -7606,6 +7612,12 @@ follow:function(WT){
   const el = id => root.getElementById(id);
   const positionSelect = el('buttonPosition');
   const dock = el('dock');
+  const queueName=person?'Tech follow-ups':'Follow-ups';
+  if(person){
+    el('panelTitle').textContent=queueName;
+    el('panel').setAttribute('aria-label',queueName);
+    el('add').setAttribute('aria-label','Schedule technician follow-up');
+  }
   if(typeof WT!=='undefined'&&WT.setFollowDock){
     WT.setFollowDock(dock);
     WT.onStop('follow',()=>WT.setFollowDock(null));
@@ -8225,7 +8237,7 @@ follow:function(WT){
     el('scope').hidden = el('all').hidden = !scope;
     if (scope) el('scope').textContent = captureLabel(location.href);
     const late = open.filter(i => i.due <= now).length;
-    el('launch').textContent = (late ? 'Follow-ups · ' + late + ' overdue' : 'Follow-ups')+(el('launch').dataset.message||'');
+    el('launch').textContent = queueName+(late ? ' · ' + late + ' overdue' : '')+(el('launch').dataset.message||'');
     el('launch').classList.toggle('late', !!late);
     el('desktop').checked = state.desktop;
     const list = el('list');
@@ -9197,14 +9209,14 @@ follow:function(WT){
   el('today').onclick = WT.guard(() => { if (todayView) {setToday(false);queue();} else showToday(); });
   el('dashRefresh').onclick = WT.guard(() => refreshDashboard(true));
   el('dashNew').onclick = WT.guard(() => edit(null,'edit',el('dashNew')));
-  if(WT.enabled('today')) GM_registerMenuCommand('Open Shop-Ware Today dashboard',WT.guard(showToday)); else el('today').hidden=true;
-  WT.onStop('today',()=>{dashboardRun?.abort?.();clearTimeout(dashboardTimer);if(todayView)setToday(false);document.getElementById('woodys-today-menu')?.remove();el('today').hidden=true;});
+  if(WT.enabled('today')){ GM_registerMenuCommand('Open Shop-Ware Today dashboard',WT.guard(showToday));
+  WT.onStop('today',()=>{dashboardRun?.abort?.();clearTimeout(dashboardTimer);if(todayView)setToday(false);document.getElementById('woodys-today-menu')?.remove();el('today').hidden=true;}); }else el('today').hidden=true;
   document.addEventListener('visibilitychange',WT.guard(() => {
     if (todayView && !document.hidden && Date.now()-lastAttempt >= 5*MIN) refreshDashboard();
   }));
   const poll = () => run(check);
   el('launch').onclick = WT.guard(() => el('panel').hidden ? queue() : panel(false));
-  const followMenu=GM_registerMenuCommand('Open Shop-Ware Follow-ups', WT.guard(() => queue()));
+  const followMenu=GM_registerMenuCommand(person?'Open Technician Follow-ups':'Open Shop-Ware Follow-ups', WT.guard(() => queue()));
   el('close').onclick = WT.guard(() => panel(false));
   el('new').onclick = WT.guard(() => edit(null, 'edit', el('new')));
   el('history').onclick = WT.guard(() => queue(true, scope));
@@ -9560,7 +9572,9 @@ function startMessenger(api,update){
   const api=WT.messenger;
   if(!api?.ready())return;
   const host=document.createElement('div');
-  host.id='woodys-messenger';
+  const caption=WT.person?'Tech messages':'Messages';
+  host.id=WT.person?'woodys-tech-messenger':'woodys-messenger';
+  if(WT.besideOffice)host.setAttribute('data-beside-office','');
   document.documentElement.append(host);
   const root=host.attachShadow({mode:'closed'});
   function el(parent,tag,cls='',label=''){
@@ -9574,16 +9588,16 @@ function startMessenger(api,update){
     b.type='button';b.title=title;b.setAttribute('aria-label',title);
     b.onclick=WT.guard(fn);return b;
   }
-  el(root,'style','',":host{all:initial;font:14px/1.4 system-ui,sans-serif;color:#172e36;color-scheme:light;position:fixed;inset:0;z-index:2147483647;pointer-events:none}\n*{box-sizing:border-box} [hidden],:host([hidden]),.error:empty,.status:empty{display:none!important}\n.anchor,.chat,.panel{position:fixed;pointer-events:auto}\nbutton,input,textarea{color:inherit;font:inherit}\nbutton{cursor:pointer;border:none;background:none;border-radius:7px;padding:6px 10px}\nbutton:disabled{cursor:default;opacity:.55}\nbutton:hover{background:#eaf3f2} :focus-visible{outline:2px solid #2283bc;outline-offset:-2px}\n.anchor{right:16px;bottom:min(72px,10vh);z-index:11000}\n.friends{display:flex;align-items:center;gap:6px;border-radius:22px;padding:10px 15px;color:white;background:#105854;font-weight:650}\n.friends:hover,.primary:hover,.send:hover{background:#0c4541}\n.panel,.chat{display:flex;flex-direction:column;width:min(332px,100vw - 16px);box-shadow:0 8px 32px #092f3940,0 1px 4px #092f3926;background:white;border:1px solid #bacdcc;border-radius:14px;overflow:hidden}\n.panel{z-index:12000;width:min(306px,100vw - 16px)}\nheader{flex:none;display:flex;align-items:center;gap:3px;background:#105854;color:white;padding:7px 8px 7px 15px}\nheader strong{font-weight:650;font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\nheader button{padding:2px 4px;width:30px;height:30px;font-size:20px;line-height:1}\nheader button:hover{background:#ffffff21}\nheader :focus-visible{outline-color:white}\n.info,.hint,.error,.empty,.status{color:#52696f;font-size:12px;padding:10px 14px 0;margin:0}\n.error,.status{color:#953810;padding:8px 14px}\n.status{background:#fff3db}\n.search{display:block;border:1px solid #c2d2d4;border-radius:9px;padding:8px 10px;margin:9px 12px;min-width:0;background:#f6f9f9}\n.list,.log,.choices,.editor{overflow:auto;overscroll-behavior:contain;min-height:0}\n.list{max-height:380px;padding:0 6px 6px}\n.entry{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:8px}\n.avatar{position:relative;display:grid;place-items:center;flex:none;background:#e2f0ed;color:#105854;font-weight:700;font-size:15px;width:36px;height:36px;border-radius:50%}\n.avatar i{position:absolute;right:-2px;bottom:-1px;width:13px;height:13px;background:#899c9f;border-radius:50%;border:2px solid white}\n.avatar .active{background:#16a361}.avatar .away{background:#efaa2e}\n.col{display:flex;flex:1;min-width:0;flex-direction:column}\n.col strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}\nsmall{font-size:12px;color:#5a7075}\n.badge,.friends b{color:white;background:#b74323;border-radius:15px;padding:2px 7px;font-size:12px}\nheader .badge,.friends b{color:#922e15;background:white}\nh3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#597177;margin:12px 8px 4px}\n.new{border-top:1px solid #dce7e8;border-radius:0;color:#105854;padding:12px;font-weight:650}\n.actions{display:flex;gap:6px;align-items:center;justify-content:flex-end}\n.editor{padding:14px}.editor .search{margin:8px 0;width:100%}.hint{padding:0}\n.choices{max-height:230px;margin:10px 0}.choices label{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}\n.primary,.send{color:white;background:#105854;font-weight:600}\n.chat{height:min(432px,74vh)}.chat header{cursor:grab;user-select:none;touch-action:none}\n.chat header:active{cursor:grabbing}\n.chat.mini{height:auto;width:min(234px,100vw - 16px)}.mini>:not(header){display:none}\n.log{flex:1;display:block;padding:12px;background:#f9fbfb;overflow-anchor:none}\n.earlier{display:block;font-size:12px;color:#105854;margin:auto;text-decoration:underline}\n.empty{text-align:center;padding:16px 0}\narticle{margin:0 0 12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}\narticle.mine{align-items:flex-end}\narticle small{font-size:11px;margin:0 4px}\n.bubble{padding:8px 12px;border-radius:14px 14px 14px 3px;background:#e5eeee;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}\n.mine .bubble{background:#105854;color:white;border-radius:14px 14px 3px 14px}\n.bubble a{display:block;color:inherit;font-weight:650;padding:2px 0}\n.compose{padding:8px 10px;border-top:1px solid #dce7e8}\ntextarea{resize:none;flex:1;min-width:0;border:1px solid #c3d2d2;border-radius:16px;padding:8px 12px;line-height:20px}\n.send{border-radius:50%;width:36px;height:36px;flex:none}\n.attach{color:#105854;font-size:12px;padding:4px 6px;margin-bottom:6px}\n.attach.selected{background:#e2f0ed;font-weight:650}\n");
+  el(root,'style','',":host{all:initial;font:14px/1.4 system-ui,sans-serif;color:#172e36;color-scheme:light;position:fixed;inset:0;z-index:2147483647;pointer-events:none}\n*{box-sizing:border-box} [hidden],:host([hidden]),.error:empty,.status:empty{display:none!important}\n.anchor,.chat,.panel{position:fixed;pointer-events:auto}\nbutton,input,textarea{color:inherit;font:inherit}\nbutton{cursor:pointer;border:none;background:none;border-radius:7px;padding:6px 10px}\nbutton:disabled{cursor:default;opacity:.55}\nbutton:hover{background:#eaf3f2} :focus-visible{outline:2px solid #2283bc;outline-offset:-2px}\n.anchor{right:16px;bottom:min(72px,10vh);z-index:11000}\n:host([data-beside-office]) .anchor{left:16px;right:auto}\n:host([data-beside-office]) :is(.friends,header){background:#34495d}\n@media(max-width:720px){:host([data-beside-office]) .anchor{bottom:calc(min(72px,10vh) + 66px)}}\n.friends{display:flex;align-items:center;gap:6px;border-radius:22px;padding:10px 15px;color:white;background:#105854;font-weight:650}\n.friends:hover,.primary:hover,.send:hover{background:#0c4541}\n.panel,.chat{display:flex;flex-direction:column;width:min(332px,100vw - 16px);box-shadow:0 8px 32px #092f3940,0 1px 4px #092f3926;background:white;border:1px solid #bacdcc;border-radius:14px;overflow:hidden}\n.panel{z-index:12000;width:min(306px,100vw - 16px)}\nheader{flex:none;display:flex;align-items:center;gap:3px;background:#105854;color:white;padding:7px 8px 7px 15px}\nheader strong{font-weight:650;font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\nheader button{padding:2px 4px;width:30px;height:30px;font-size:20px;line-height:1}\nheader button:hover{background:#ffffff21}\nheader :focus-visible{outline-color:white}\n.info,.hint,.error,.empty,.status{color:#52696f;font-size:12px;padding:10px 14px 0;margin:0}\n.error,.status{color:#953810;padding:8px 14px}\n.status{background:#fff3db}\n.search{display:block;border:1px solid #c2d2d4;border-radius:9px;padding:8px 10px;margin:9px 12px;min-width:0;background:#f6f9f9}\n.list,.log,.choices,.editor{overflow:auto;overscroll-behavior:contain;min-height:0}\n.list{max-height:380px;padding:0 6px 6px}\n.entry{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:8px}\n.avatar{position:relative;display:grid;place-items:center;flex:none;background:#e2f0ed;color:#105854;font-weight:700;font-size:15px;width:36px;height:36px;border-radius:50%}\n.avatar i{position:absolute;right:-2px;bottom:-1px;width:13px;height:13px;background:#899c9f;border-radius:50%;border:2px solid white}\n.avatar .active{background:#16a361}.avatar .away{background:#efaa2e}\n.col{display:flex;flex:1;min-width:0;flex-direction:column}\n.col strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}\nsmall{font-size:12px;color:#5a7075}\n.badge,.friends b{color:white;background:#b74323;border-radius:15px;padding:2px 7px;font-size:12px}\nheader .badge,.friends b{color:#922e15;background:white}\nh3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#597177;margin:12px 8px 4px}\n.new{border-top:1px solid #dce7e8;border-radius:0;color:#105854;padding:12px;font-weight:650}\n.actions{display:flex;gap:6px;align-items:center;justify-content:flex-end}\n.editor{padding:14px}.editor .search{margin:8px 0;width:100%}.hint{padding:0}\n.choices{max-height:230px;margin:10px 0}.choices label{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}\n.primary,.send{color:white;background:#105854;font-weight:600}\n.chat{height:min(432px,74vh)}.chat header{cursor:grab;user-select:none;touch-action:none}\n.chat header:active{cursor:grabbing}\n.chat.mini{height:auto;width:min(234px,100vw - 16px)}.mini>:not(header){display:none}\n.log{flex:1;display:block;padding:12px;background:#f9fbfb;overflow-anchor:none}\n.earlier{display:block;font-size:12px;color:#105854;margin:auto;text-decoration:underline}\n.empty{text-align:center;padding:16px 0}\narticle{margin:0 0 12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px}\narticle.mine{align-items:flex-end}\narticle small{font-size:11px;margin:0 4px}\n.bubble{padding:8px 12px;border-radius:14px 14px 14px 3px;background:#e5eeee;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere}\n.mine .bubble{background:#105854;color:white;border-radius:14px 14px 3px 14px}\n.bubble a{display:block;color:inherit;font-weight:650;padding:2px 0}\n.compose{padding:8px 10px;border-top:1px solid #dce7e8}\ntextarea{resize:none;flex:1;min-width:0;border:1px solid #c3d2d2;border-radius:16px;padding:8px 12px;line-height:20px}\n.send{border-radius:50%;width:36px;height:36px;flex:none}\n.attach{color:#105854;font-size:12px;padding:4px 6px;margin-bottom:6px}\n.attach.selected{background:#e2f0ed;font-weight:650}\n");
   const anchor=el(root,'div','anchor');
-  const toggle=button(anchor,'','Messages',()=>showList(panel.hidden),'friends');
+  const toggle=button(anchor,'',caption,()=>showList(panel.hidden),'friends');
   toggle.id='friends';
   toggle.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M6 9h12M6 13h8"/></svg>';
   const total=el(toggle,'b');
   const panel=el(root,'aside','panel');
-  panel.hidden=true;panel.setAttribute('aria-label','Messages');
+  panel.hidden=true;panel.setAttribute('aria-label',caption);
   const head=el(panel,'header');
-  el(head,'strong','','Messages');
+  el(head,'strong','',caption);
   button(head,'×','Close messages',()=>showList(false));
   const info=el(panel,'div','info');
   const search=el(panel,'input','search');
@@ -9631,10 +9645,14 @@ function startMessenger(api,update){
     const bottom=Math.min(72,innerHeight*.1);
     if(rect.right>innerWidth/2&&rect.bottom>innerHeight-bottom-405)edge=rect.left-10;
     if(!panel.hidden&&box.right>innerWidth/2)edge=Math.min(edge,panel.offsetLeft-10);
+    // On a dual workstation start Tech conversations at the left edge.
+    let left=10;
     for(const w of windows.values()){
       const width=w.card.offsetWidth;
       if(edge<width+8)edge=innerWidth-10;
-      const x=clamp(w.x??edge-width,innerWidth-width);
+      if(left+width>innerWidth-8)left=10;
+      const x=clamp(w.x??(WT.besideOffice?left:edge-width),innerWidth-width);
+      left=x+width+10;
       const over=x<rect.right&&x+width>rect.left&&rect.bottom>innerHeight-bottom-405;
       const gap=over&&rect.top>innerHeight/2?Math.max(bottom,innerHeight-rect.top+8):bottom;
       w.card.style.left=x+'px';w.card.style.bottom=gap+'px';
@@ -9923,7 +9941,7 @@ function startMessenger(api,update){
     if(manual){w.input.focus();sync.fast();sync.wake();}
   }
   function renderChat(w,r,s){
-    w.title.textContent=title(s,r);w.card.setAttribute('aria-label',w.title.textContent);
+    w.title.textContent=(WT.besideOffice?'Tech · ':'')+title(s,r);w.card.setAttribute('aria-label',w.title.textContent);
     w.edit.hidden=r.owner!==s.me;
     w.badge.hidden=!unread(r);w.badge.textContent=String(unread(r));
     attachment(w);
@@ -9936,8 +9954,8 @@ function startMessenger(api,update){
     const s=sync.state();
     const count=s.rooms.reduce((sum,r)=>sum+unread(r),0);
     total.hidden=!count;total.textContent=String(count);
-    toggle.setAttribute('aria-label',count?'Messages, '+count+' unread':'Messages');
-    toggle.title=sync.offline()?'Messages · Offline, retrying':'Messages';
+    toggle.setAttribute('aria-label',count?caption+', '+count+' unread':caption);
+    toggle.title=sync.offline()?caption+' · Offline, retrying':caption;
     renderList(s);
     if(s.me&&restoredFor!==s.me){
       restoredFor=s.me;
@@ -9971,7 +9989,7 @@ function startMessenger(api,update){
     if(e.key==='Escape'&&!panel.hidden)showList(false);
     e.stopPropagation();
   }));
-  const menu=GM_registerMenuCommand('Open Woody’s Messenger',WT.guard(()=>showList(true)));
+  const menu=GM_registerMenuCommand(WT.person?'Open Technician Messenger':'Open Woody’s Messenger',WT.guard(()=>showList(true)));
   WT.onStop('messenger',()=>{
     if(typeof GM_unregisterMenuCommand==='function')GM_unregisterMenuCommand(menu);
     window.removeEventListener('resize',WT.guard(layout));
@@ -13314,14 +13332,16 @@ function button(parent,label,fn,cls){
   };return b;
 }
 function mount(){
-  if(document.getElementById('woodys-tools-host'))return;
-  const host=node('div',document.documentElement);host.id='woodys-tools-host';
+  const tech=edition==='tech',base=tech?'woodys-tech-tools':'woodys-tools';
+  const title=tech?'Technician Tools':'Woody’s Tools',icon=tech?'T':'W';
+  if(document.getElementById(base+'-host'))return;
+  const host=node('div',document.documentElement);host.id=base+'-host';
   const shadow=host.attachShadow({mode:'closed'});
   node('style',shadow,STYLE);
-  dialog=node('dialog',shadow);dialog.setAttribute('aria-label','Woody’s Shop-Ware Tools');
+  dialog=node('dialog',shadow);dialog.setAttribute('aria-label',tech?title:'Woody’s Shop-Ware Tools');
   const head=node('header',dialog);
-  const mark=node('div',head,'W','logo');mark.setAttribute('aria-hidden','true');
-  const heading=node('div',head);node('strong',heading,'Woody’s Tools');node('small',heading,(edition==='tech'?'Technician':'Office')+' / '+channel+'  /  v'+version);
+  const mark=node('div',head,icon,'logo');mark.setAttribute('aria-hidden','true');
+  const heading=node('div',head);node('strong',heading,title);node('small',heading,(edition==='tech'?'Technician':'Office')+' / '+channel+'  /  v'+version);
   button(head,'Close',()=>dialog.close(),'close');
   status=node('div',dialog,'','status');
   nav=node('nav',dialog);
@@ -13331,34 +13351,39 @@ function mount(){
   content=node('main',dialog);
   alertBox=node('footer',dialog);alertBox.setAttribute('role','status');
   const open=(page)=>{section=page||(!station?.approved||dirty?'Settings':'Features');notice='';render();if(!dialog.open)dialog.showModal();};
-  GM_registerMenuCommand('Open Woody’s Tools',()=>open());
-  const launcher=button(shadow,'Woody’s Tools',()=>open(),'launch');
+  GM_registerMenuCommand('Open '+title,()=>open());
+  const launcher=button(shadow,title,()=>open(),'launch');
   function attach(){
     const anchor=document.querySelector('nav a[href="/work_orders"]')?.closest('li');
-    const link=document.getElementById('woodys-tools-link');
+    const link=document.getElementById(base+'-link');
     launcher.hidden=!!anchor;
     if(!anchor||link)return;
-    const item=document.createElement('li');item.id='woodys-tools-link';item.title='Woody’s Tools';
-    const a=node('a',item);a.href='#woodys-tools';a.setAttribute('aria-label','Woody’s Tools');
+    const item=document.createElement('li');item.id=base+'-link';item.title=title;
+    const a=node('a',item);a.href='#'+base;a.setAttribute('aria-label',title);
     a.style.cssText='display:flex;align-items:center;gap:4px;height:48px;padding:0';
-    node('span',a,'W').style.cssText='font:900 19px system-ui;width:39px;text-align:center';
-    node('span',a,'Woody’s Tools','menu-text');
+    node('span',a,icon).style.cssText='font:900 19px system-ui;width:39px;text-align:center';
+    node('span',a,title,'menu-text');
     a.onclick=e=>{e.preventDefault();e.stopPropagation();open();};
-    (document.getElementById('woodys-today-menu')||anchor).after(item);
+    const officeLink=tech&&document.getElementById('woodys-tools-link');
+    (officeLink||document.getElementById('woodys-today-menu')||anchor).after(item);
   }
   let frame=0;
   new MutationObserver(()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;attach();});}).observe(document.body,{childList:true,subtree:true});
   attach();showStatus();
-  if(!started||!station?.approved)open('Settings');
+  if((!started||!station?.approved)&&!document.querySelector('[data-woodys-setup]')){
+    host.setAttribute('data-woodys-setup','');
+    dialog.addEventListener('close',()=>host.removeAttribute('data-woodys-setup'),{once:true});
+    open('Settings');
+  }
 }
 function showStatus(){
   if(!status)return;
   const latest=get('release',{}).version;
-  status.textContent=(!station?.token?'Register this computer':station.approved===false?'Pending approval':station.approved===undefined?'Updating registration':!onSite()&&!dirty?'Check your Shop-Ware location':dirty?'Save your work and reload to apply changes':checking?'Checking for updates…':
+  status.textContent=(!station?.token?'Register this computer':station.approved===false?'Pending approval':station.approved===undefined?'Updating registration':duplicateRole?'Both installers have the same role':!onSite()&&!dirty?'Check your Shop-Ware location':dirty?'Save your work and reload to apply changes':checking?'Checking for updates…':
     get('checkFailed',false)?'Update check unavailable':newer(latest,version)?'Version '+latest+' available':
     latest===version?'Up to date':latest?'Checking published version':'Waiting for the first update check')+
     '   ·   '+(station?.label||'Not registered')+(policy.disabled.length?'   ·   '+policy.disabled.length+' paused by admin':'');
-  alertBox.textContent=notice||'Preferences are stored in this browser profile.';
+  alertBox.textContent=notice||(duplicateRole?'Set one workstation to Office and the other to Technician, then reload.':'Preferences are stored in this browser profile.');
   if(nav)for(const b of nav.children)b.setAttribute('aria-pressed',String(section===b.textContent));
   if(content)for(const box of content.querySelectorAll('input[data-id]')){
     const id=box.dataset.id,f=names.get(id);
@@ -13368,6 +13393,7 @@ function showStatus(){
 }
 function stateOf(f){
   if(!station?.approved)return station?.token?'Awaiting approval':'Not registered';
+  if(duplicateRole)return 'Already running in the other installer';
   if(!activeStation())return dirty?'Pending reload':'Different shop';
   if(paused(f.id))return 'Paused by admin';
   if(isTech()&&f.id!=='inspection'&&!operatorValid())return 'Sign in to unlock';
@@ -13456,6 +13482,7 @@ function settings(){
   node('h3',content,'Workstation');
   if(!station?.token){
     node('p',content,'Enter a name your administrator will recognize. Registration sends this label, your Shop-Ware shop ID, version and channel to the private dashboard. Each check-in records the time.');
+    if(edition==='tech')node('p',content,'Use a separate name for this technician workstation, such as Bay 1 Tech. If you also use Office, keep its registration and permissions unchanged.');
     if(!started&&edition!=='tech')node('p',content,'Upgrading from individual scripts? Disable the old entries and import your backup below first. New computers can skip the import.');
     registration();
   }else{
@@ -13478,7 +13505,7 @@ function settings(){
     }
     button(content,station.approved?'Check in now':'Check approval',async()=>{await report(true);render();},'primary');
   }
-  if(isTech()||!station&&edition==='tech')return;
+  if(isTech())return;
   node('h3',content,'Move existing follow-ups');
   node('p',content,'Read a local Tampermonkey ZIP. This transfers reminders, history, button position and saved BG results without uploading the file.');
   upload('Import Tampermonkey backup','.zip',async file=>{
@@ -13537,7 +13564,7 @@ function render(){
   }
   showStatus();
 }
-const STYLE=":host {all:initial;color-scheme:light}\n*{box-sizing:border-box}\ndialog{border:0;border-radius:16px;padding:0;background:#fff;color:#172838;font:14px/1.45 system-ui,sans-serif;width:min(650px,94vw);max-height:91vh;box-shadow:0 18px 70px #05142c55;overflow:hidden}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#0e203878}\nheader,.row,nav{display:flex;align-items:center;gap:12px}\nheader{background:#122d44;color:#fff;padding:17px 21px;flex-shrink:0}\n.logo{display:grid;place-items:center;background:#ffbf56;color:#122d44;border-radius:10px;font:900 23px system-ui;width:42px;height:42px}\nstrong{font-size:20px;letter-spacing:-.5px}\nsmall{display:block;font-size:12px;color:#51667b;margin-top:2px;font-weight:400}\nheader small{color:#c7e0e9;text-transform:capitalize}\n.status,footer{padding:10px 22px;background:#e8f5f2;color:#0d594f;font-size:13px;font-weight:600}\nnav{gap:3px;padding:6px 12px 0;overflow:auto;border-bottom:1px solid #d8e0e8;flex-shrink:0}\nbutton,input,a{font:600 13px system-ui;cursor:pointer;border:1px solid #c6d4df;border-radius:7px;background:white;padding:9px 12px;color:#183e57;margin:3px}\nbutton:hover,a:hover{background:#edf5fa}\nbutton:disabled,input:disabled{cursor:default;opacity:.5}\nbutton.primary,.launch{background:#09695e;color:#fff;border-color:#09695e}\nbutton.primary:hover,.launch:hover{background:#075048}\n.close{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff66}\n.close:hover{background:#ffffff20}\nnav button{border-radius:0;border:0;border-bottom:3px solid transparent;margin:0;white-space:nowrap;padding:10px}\nnav button[aria-pressed=true]{color:#08695b;border-color:#08695b}\nmain{overflow:auto;min-height:150px;padding:6px 22px 19px;overscroll-behavior:contain}\n.row{justify-content:space-between;border-bottom:1px solid #e5ebf1;padding:10px 2px;font-weight:600}\n.row.child{padding-left:24px;font-weight:500}\n.row b{text-align:right;font-size:13px}\nlabel{cursor:pointer}\ninput[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:22px;background:#a4b2c0;border:0;padding:3px}\ninput[type=checkbox]:checked{background:#087764}\ninput[type=checkbox]::before{content:\"\";display:block;background:white;width:16px;height:16px;border-radius:100%}\ninput[type=checkbox]:checked::before{transform:translateX(16px)}\nsummary{cursor:pointer;font-weight:600;padding:12px 0;color:#09695e}\ninput[type=number]{width:125px;cursor:text;font-weight:400}\ninput[type=text]{cursor:text;width:min(280px,93%);font-weight:400}\nh3{font-size:15px;margin:18px 0 6px}\np{color:#475e72;margin:8px 0 13px}\n.registration-help,.registration-error{background:#fff4dc;color:#733d09;border-radius:7px;padding:10px 12px}\n.registration-help a{color:inherit;font-size:inherit;padding:0;margin:0;border:none;background:none}\n.registration-error{background:#fff0eb;color:#8a2d12}\n.registration-error:empty{display:none}\nfooter{background:#f1f5f9;color:#344b60}\n.launch{position:fixed;bottom:12px;left:12px;z-index:2147483000;box-shadow:0 3px 9px #10243230}\n";
+const STYLE=":host {all:initial;color-scheme:light}\n*{box-sizing:border-box}\ndialog{border:0;border-radius:16px;padding:0;background:#fff;color:#172838;font:14px/1.45 system-ui,sans-serif;width:min(650px,94vw);max-height:91vh;box-shadow:0 18px 70px #05142c55;overflow:hidden}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#0e203878}\nheader,.row,nav{display:flex;align-items:center;gap:12px}\nheader{background:#122d44;color:#fff;padding:17px 21px;flex-shrink:0}\n.logo{display:grid;place-items:center;background:#ffbf56;color:#122d44;border-radius:10px;font:900 23px system-ui;width:42px;height:42px}\nstrong{font-size:20px;letter-spacing:-.5px}\nsmall{display:block;font-size:12px;color:#51667b;margin-top:2px;font-weight:400}\nheader small{color:#c7e0e9;text-transform:capitalize}\n.status,footer{padding:10px 22px;background:#e8f5f2;color:#0d594f;font-size:13px;font-weight:600}\nnav{gap:3px;padding:6px 12px 0;overflow:auto;border-bottom:1px solid #d8e0e8;flex-shrink:0}\nbutton,input,a{font:600 13px system-ui;cursor:pointer;border:1px solid #c6d4df;border-radius:7px;background:white;padding:9px 12px;color:#183e57;margin:3px}\nbutton:hover,a:hover{background:#edf5fa}\nbutton:disabled,input:disabled{cursor:default;opacity:.5}\nbutton.primary,.launch{background:#09695e;color:#fff;border-color:#09695e}\nbutton.primary:hover,.launch:hover{background:#075048}\n.close{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff66}\n.close:hover{background:#ffffff20}\nnav button{border-radius:0;border:0;border-bottom:3px solid transparent;margin:0;white-space:nowrap;padding:10px}\nnav button[aria-pressed=true]{color:#08695b;border-color:#08695b}\nmain{overflow:auto;min-height:150px;padding:6px 22px 19px;overscroll-behavior:contain}\n.row{justify-content:space-between;border-bottom:1px solid #e5ebf1;padding:10px 2px;font-weight:600}\n.row.child{padding-left:24px;font-weight:500}\n.row b{text-align:right;font-size:13px}\nlabel{cursor:pointer}\ninput[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:22px;background:#a4b2c0;border:0;padding:3px}\ninput[type=checkbox]:checked{background:#087764}\ninput[type=checkbox]::before{content:\"\";display:block;background:white;width:16px;height:16px;border-radius:100%}\ninput[type=checkbox]:checked::before{transform:translateX(16px)}\nsummary{cursor:pointer;font-weight:600;padding:12px 0;color:#09695e}\ninput[type=number]{width:125px;cursor:text;font-weight:400}\ninput[type=text]{cursor:text;width:min(280px,93%);font-weight:400}\nh3{font-size:15px;margin:18px 0 6px}\np{color:#475e72;margin:8px 0 13px}\n.registration-help,.registration-error{background:#fff4dc;color:#733d09;border-radius:7px;padding:10px 12px}\n.registration-help a{color:inherit;font-size:inherit;padding:0;margin:0;border:none;background:none}\n.registration-error{background:#fff0eb;color:#8a2d12}\n.registration-error:empty{display:none}\nfooter{background:#f1f5f9;color:#344b60}\n:host(#woodys-tech-tools-host) .launch{left:auto;right:12px;background:#34495d}\n.launch{position:fixed;bottom:12px;left:12px;z-index:2147483000;box-shadow:0 3px 9px #10243230}\n";
 
 // Credentials live only in Tampermonkey tab state. Persistent storage contains
 // an invalidation generation, never a PIN, proof or reusable operator session.
@@ -13763,9 +13790,10 @@ function setFollowDock(dock){
 let onDockChange=null;
 const onSite=()=>location.hostname==='dashboard.bgprod.com'||(validId(initial?.shopId)&&initial.shopId===currentShopId());
 const sameRole=()=>(initial?.role||'office')===(station?.role||'office')&&(initial?.mode||'shared')===(station?.mode||'shared')&&(initial?.owner||'')===(station?.owner||'');
-const activeStation=()=>!!(sameRole()&&initial?.approved&&station?.approved&&initial.token===station.token&&initial.shopId===station.shopId&&onSite());
+let duplicateRole=false,claimedRole=false;
+const activeStation=()=>!!(!duplicateRole&&sameRole()&&initial?.approved&&station?.approved&&initial.token===station.token&&initial.shopId===station.shopId&&onSite());
 const started=get('started',false);
-const isTech=()=>station?.role==='tech';
+const isTech=()=>(station?.role||edition)==='tech';
 const available=id=>isTech()?['inspection','follow','messenger'].includes(id):id!=='inspection';
 const requiresShop=id=>!available(id)||(isTech()&&id!=='inspection'&&!operatorValid())||(id==='today'&&!shop?.hours)||(id==='hazard'&&!shop?.price)||
   (id==='messenger'&&(!station?.messenger||station.endpoint!==registrationURL));
@@ -13804,6 +13832,7 @@ function start(f){
   running.set(id,true);
   try{modules[id]({page,shop,shopPath:'/shops/'+initial.shopId,profileKey,mapping,canEdit,active,enabled,onStop,guard,track,
     person:who?.id,operatorName,switchOperator,
+    besideOffice:!!who&&document.documentElement.hasAttribute('data-woodys-office'),
     setFollowDock:id==='follow'?setFollowDock:null,
     messenger:id==='messenger'&&initial.endpoint===registrationURL?{
       ready:()=>active()&&station.messenger,shopId:initial.shopId,scope,
@@ -13832,7 +13861,8 @@ function jsonRequest(url,body){
       onerror:fail,onabort:fail,ontimeout:fail});
   });
 }
-const lock=(name,fn)=>navigator.locks?.request?navigator.locks.request(key(name),{ifAvailable:true},l=>l?fn():undefined):fn();
+// GM storage is per userscript. Web Locks are shared by every script on the same origin.
+const lock=(name,fn)=>navigator.locks?.request?navigator.locks.request(key(edition==='tech'?'tech.'+name:name),{ifAvailable:true},l=>l?fn():undefined):fn();
 const when=ms=>ms?new Date(ms).toLocaleString():'Never';
 async function check(force=false){
   if(checking)return;
@@ -14014,9 +14044,21 @@ receive('station',s=>{
   if(dialog?.open&&section==='Settings'&&!busy)render();showStatus();
 });
 receive('started',()=>{dirty=true;showStatus();});
-if(activeStation())for(const f of features)if(f.early)start(f);
+// A dashboard role change can leave both editions assigned the same role.
+// Only start each role once per page. Both managers still check in independently.
+function claimRole(){
+  if(!started||!activeStation())return false;
+  if(claimedRole||!document.documentElement)return true;
+  const marker=isTech()?'data-woodys-tech':'data-woodys-office';
+  if(document.documentElement.hasAttribute(marker)){
+    duplicateRole=true;return false;
+  }
+  document.documentElement.setAttribute(marker,'');
+  claimedRole=true;return true;
+}
+if(claimRole())for(const f of features)if(f.early)start(f);
 function activate(){
-  if(!activeStation())return;
+  if(!claimRole())return;
   shop=initial.shop;
   if(isTech()&&shopPage)mountOperators();
   for(const f of features)start(f);
