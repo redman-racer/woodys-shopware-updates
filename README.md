@@ -6,7 +6,14 @@
 
 [Technician installer](https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.user.js) · [Office installer](https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js)
 
-Use one enabled installer per Chrome profile. Register the workstation from Open Jobs and ask your administrator to verify its location and role. Role changes take effect after check-in and a page reload. The installation keeps its original update channel and edition. Save your work before reloading.
+Use one enabled copy of each edition. Register from Open Jobs and ask your administrator to verify the location and role. Save your work before reloading.
+
+### Using both editions on your own account
+
+1. Update Office in place and install Technician in the same Chrome profile. Leave the existing Office registration enabled. Each edition has its own update channel.
+2. Reload Open Jobs. **W** opens Woody’s Tools for Office. **T** opens Technician Tools. Under **T → Settings**, confirm the same shop ID and register a different workstation name, such as Desk Tech.
+3. Approve the new Technician row in Workstations and reload. Keep the original Office row set to Office. Changing its role removes Office editing rights and its chat identity.
+4. Quick Add is ready in supported findings. Signing in with a technician PIN adds a separate Tech follow-up and message bar. Locking Technician leaves Office active. Use both editions together only on a profile authorized for Office access.
 
 ### Technician stations
 
@@ -22,7 +29,7 @@ Use the speech bubble to find coworkers by location. Choose a direct conversatio
 
 1. In Chrome, open Tampermonkey → Dashboard → Utilities. Check **Include script storage** and choose **Zip → Export**. Keep the ZIP on this computer. It contains private data.
 2. Save your work and close Shop-Ware and BG tabs. In Installed Userscripts, disable the old shop scripts. Leave them installed for recovery. On a new computer, skip these first two steps.
-3. Open the stable link above in Chrome, review the requested access and install. Use only one channel in each Chrome profile.
+3. Open the stable link above in Chrome, review the requested access and install. Use only one channel per edition in each Chrome profile.
 4. In Tampermonkey Settings, enable **Automatic installation** and select **Every 6 Hours** under **Userscript Update**. These are profile-wide settings.
 5. Open Shop-Ware. Select **Woody’s Tools → Settings**. If upgrading, import the ZIP and verify the count under **Diagnostics**. On the Open Jobs page enter a recognizable **Workstation name** and click **Register**. The shop ID comes from Shop-Ware. Use a separate Chrome profile per person and location.
 6. Ask your administrator to approve your row in the private dashboard. Click **Check approval** or wait a minute. Save your work and reload. Already registered computers keep their connection.

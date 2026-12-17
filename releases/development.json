@@ -1,7 +1,12 @@
 {
-  "version": "1.0.17",
+  "version": "1.0.18",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.18",
+      "note": "Office and Technician can run together on one account. Keep the W Office registration and add Technician separately with T. Inspection Quick Adds now belong to Technician stations only. Each installer checks in independently.",
+      "date": "2026-12-17"
+    },
     {
       "version": "1.0.17",
       "note": "The designated Office development tester can try inspection Quick Adds in Create Finding and Edit Finding without switching roles or losing Office tools.",
@@ -85,6 +90,6 @@
   ],
   "candidate": {
     "base": "1.0.14",
-    "sha256": "0efc52c670c2548c30ebc75607541a84b45b79765bfb2be622a7d8ca8ea73888"
+    "sha256": "a125abe62f6a8f2b8a8ac730c8246dc03450711c3391c22d1ef75aaee639f0b4"
   }
 }
