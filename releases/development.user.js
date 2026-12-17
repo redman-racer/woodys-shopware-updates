@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.18
+// @version      1.0.19
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -36,8 +36,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.18","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
-const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.2","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.19","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
+const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.2","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.6","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 inspection:function(WT){
 
@@ -3804,7 +3804,8 @@ quick:function(WT){
       const notes = $$('.inspection-note .note-text', content);
       const photos = inspectionPhotos(content);
       const editing = notes.some(note => note.isContentEditable || $('textarea,input,[contenteditable="true"]', note));
-      const cleared = isExpanded(control, target) && !content.querySelector('[aria-busy="true"],.collapsing') &&
+      const cleared = operation?.openedInspection !== control && isExpanded(control, target) &&
+        !content.matches(loadingRow) && !content.querySelector(loadingRow) && !hasSavedFinding(state.owner) &&
         (state.liveNote || state.owner.querySelector('.add-note-button .icon-doc-add'));
       if (!editing && (current.length || photos.length || notes.some(note => clean(note.textContent)) || cleared)) {
         state.readLive = true;
@@ -4268,6 +4269,8 @@ quick:function(WT){
   let reader = null;
   const blankSince = new WeakMap();
   const loadingRow = '[aria-busy="true"],.collapsing,.loading,.spinner,.is-loading';
+  // Shop-Ware keeps the "Create Finding" title on both states of this button.
+  const hasSavedFinding = owner => !!$('.add-note-button .icon-file-check-1', owner);
 
   function inspectionLabel(owner, control, fallback) {
     const title = $('.inspection-item-name,.inspection-title,.item-name,.item-title,.service-item-name,.service-item-title', owner);
@@ -4293,6 +4296,7 @@ quick:function(WT){
       blankSince.delete(control);
       return {lines:$$('[data-woodys-maintenance]', content).map(span => span.textContent), findings:writtenFindings(notes), photos};
     }
+    if (hasSavedFinding(owner)) return null;
     const create = $('.add-note-button .icon-doc-add,[title="Create Finding"],[aria-label="Create Finding"]', owner) ||
       $$('.add-note-button,button,a', owner).some(b => /^create finding$/i.test(clean(b.textContent)));
     const empty = {lines:[], findings:[]};
@@ -4512,6 +4516,44 @@ quick:function(WT){
     throw new Error(message);
   }
 
+  function techRecommendation(entry) {
+    const {owner, source, id, label, findings, photoIds} = entry;
+    const target = source && detailTarget(source);
+    const content = target || owner;
+    const changed = 'This finding changed. Review the updated category before adding a recommendation.';
+    if (!owner.isConnected || (source && (!owner.contains(source) || rowId(source) !== id)) ||
+        !owner.contains(content) || inspectionLabel(owner, source, label) !== label) throw new Error(changed);
+    if (content.matches(loadingRow) || content.querySelector(loadingRow + ',textarea,[contenteditable="true"]')) return;
+
+    const actions = $$('.add-recommendation', owner).filter(b =>
+      !b.matches(':disabled,.disabled,[aria-disabled="true"]'));
+    if (actions.length > 1) throw new Error('This category has multiple recommendation buttons. Choose the finding in Shop-Ware.');
+    const trigger = actions[0];
+    const notes = $$('.inspection-note .note-text', content);
+    const photos = inspectionPhotos(content);
+    let actual;
+    if (photos.length || notes.some(n => clean(n.textContent))) {
+      actual = {findings:writtenFindings(notes), photos};
+    } else {
+      // A new finding can reach the background reader before this tab's details.
+      // Only the matching row's independent header action can work in that case.
+      const state = inspectionsByControl.get(source);
+      if (!trigger || target?.contains(trigger) || state?.owner !== owner ||
+          state.cached || state.unread || scanFailed) return;
+      actual = state;
+      if (state.readLive && isExpanded(source, target)) {
+        // A previously empty, open row keeps its local state during a refresh.
+        // Accept a newly verified finding, never one just removed from this tab.
+        if (state.liveNote || !snapshot || snapshot.before.some(row => row.id === id)) return;
+        actual = snapshot.groups.find(row => row.id === id && row.label === label);
+      }
+      if (!actual?.findings) return;
+    }
+    if (JSON.stringify(actual.findings) !== JSON.stringify(findings) ||
+        JSON.stringify(actual.photos.map(p => p.id)) !== JSON.stringify(photoIds)) throw new Error(changed);
+    return trigger;
+  }
+
   async function openPicker(op) {
     if ($$('.modal.in,dialog[open]').some(visible)) {
       throw new Error('Close the open dialog first.');
@@ -4519,24 +4561,15 @@ quick:function(WT){
 
     const source = op.entry.source;
     if (op.entry.tech) {
-      const {owner, findings} = op.entry;
-      if (source && !isExpanded(source, detailTarget(source))) {
+      const {owner} = op.entry;
+      // Recommend a Service is normally a sibling of the toggle. Opening the
+      // detail in that layout can unload the very finding being acted on.
+      if (source && !$('.add-recommendation', owner) && !isExpanded(source, detailTarget(source))) {
         op.openedInspection = source;
         (WT.active() && source.click());
       }
-      const trigger = await waitFor(op, () => {
-        const content = (source && detailTarget(source)) || owner;
-        const notes = $$('.inspection-note .note-text', content);
-        const photos = inspectionPhotos(content);
-        if ((!photos.length && !notes.some(n => clean(n.textContent))) || content.querySelector('[aria-busy="true"],.collapsing')) return;
-        if (JSON.stringify(writtenFindings(notes)) !== JSON.stringify(findings) ||
-            JSON.stringify(photos.map(p => p.id)) !== JSON.stringify(op.entry.photoIds)) {
-          throw new Error('This finding changed. Review the updated category before adding a recommendation.');
-        }
-        const actions = $$('.add-recommendation', owner).filter(b => !b.disabled && b.getAttribute('aria-disabled') !== 'true');
-        if (actions.length > 1) throw new Error('This category has multiple recommendation buttons. Choose the finding in Shop-Ware.');
-        return actions[0];
-      }, 'Shop-Ware did not make Add Recommendation available for this category. Check the inspection row and RO status.', 6000);
+      const trigger = await waitFor(op, () => techRecommendation(op.entry),
+        'Could not verify the finding or its recommendation button. Refresh the RO and check this category in Inspections.', 6000);
       op.entry = {...op.entry, trigger, source:null};
     } else if (source) {
       if (!isExpanded(source, detailTarget(source))) {
@@ -5888,6 +5921,9 @@ quick:function(WT){
         if (JSON.stringify(local.filter(sameRow)) !== JSON.stringify(snapshot.before.filter(sameRow))) changed.add(row.id);
       }
       groups = snapshot.groups.filter(row => !changed.has(row.id)).concat(local.filter(row => changed.has(row.id)));
+      // Keep newly loaded rows in inspection order instead of moving them to the bottom.
+      const order = new Map([...sources.keys()].map((id,index) => [id,index]));
+      if (groups.every(row => order.has(row.id))) groups.sort((a,b) => order.get(a.id) - order.get(b.id));
     }
     const busy = !!scan || !!reader || listLoading;
     // A missed background update doesn't undo a review. Keep the warning for
@@ -5922,8 +5958,15 @@ quick:function(WT){
     const panel = $('.wqa-findings', dashboard);
     panel.reviewKeys = keys;
     const cached = [...inspectionsByControl.values()].some(state => state.cached);
-    const version = JSON.stringify([annotated, busy, incomplete, problem, manualCheck, cached, closed, !!operation, !!scan?.close]);
-    if (panel.lastRender === version) return problem;
+    const addingDisabled = !!operation || !!scan?.close;
+    const version = JSON.stringify([annotated, busy, incomplete, problem, manualCheck, cached, closed]);
+    if (panel.lastRender === version) {
+      // Opening or dismissing a picker should leave the notes and photos in place.
+      for (const add of $$('.wqa-tech-add', panel)) {
+        if (add.disabled !== addingDisabled) add.disabled = addingDisabled;
+      }
+      return problem;
+    }
     panel.lastRender = version;
     hidePhotoPreview();
     panel.replaceChildren();
@@ -5951,12 +5994,12 @@ quick:function(WT){
           alert('This category could not be matched to a single inspection row. Refresh the RO and try again.');
           return;
         }
-        openJobSearch({tech:true, label, owner:row.owner, source:row.control,
+        openJobSearch({tech:true, id, label, owner:row.owner, source:row.control,
           trigger:row.owner, findings:notes.map(note => note.text).filter(Boolean), photoIds:photos.map(p => p.id)}, 'manual');
       });
       add.classList.add('wqa-add','wqa-tech-add');
       add.setAttribute('aria-label','Add recommendation for ' + label);
-      add.disabled = !!operation || !!scan?.close;
+      add.disabled = addingDisabled;
       add.title = closed ? 'Reopen the RO in Shop-Ware to add a recommendation.' : 'Search canned jobs for ' + label;
       heading.append(add);
       for (const {text,fresh} of notes) {

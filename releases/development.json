@@ -1,7 +1,12 @@
 {
-  "version": "1.0.18",
+  "version": "1.0.19",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.19",
+      "note": "Tech Findings + Add now opens the recommendation picker for the selected category without toggling its details. Notes and photos stay in place while the picker opens and while saved findings load.",
+      "date": "2026-12-17"
+    },
     {
       "version": "1.0.18",
       "note": "Office and Technician can run together on one account. Keep the W Office registration and add Technician separately with T. Inspection Quick Adds now belong to Technician stations only. Each installer checks in independently.",
@@ -90,6 +95,6 @@
   ],
   "candidate": {
     "base": "1.0.14",
-    "sha256": "a125abe62f6a8f2b8a8ac730c8246dc03450711c3391c22d1ef75aaee639f0b4"
+    "sha256": "c2b35764da45103441af668ce71914f160126a156e23769b54d92b78623f05e3"
   }
 }
