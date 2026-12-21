@@ -1,7 +1,12 @@
 {
-  "version": "1.0.19",
+  "version": "1.0.20",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.20",
+      "note": "Fluid Specs and the job picker now match Standard and limited-slip differential fluids to their capacities when BG adds extra codes to the fluid labels. Saved lookups also use the fix.",
+      "date": "2026-12-21"
+    },
     {
       "version": "1.0.19",
       "note": "Tech Findings + Add now opens the recommendation picker for the selected category without toggling its details. Notes and photos stay in place while the picker opens and while saved findings load.",
@@ -95,6 +100,6 @@
   ],
   "candidate": {
     "base": "1.0.14",
-    "sha256": "c2b35764da45103441af668ce71914f160126a156e23769b54d92b78623f05e3"
+    "sha256": "0721591aa0769fe1faa134ccf926c381422dedfa4144e51bb39ec624ded587aa"
   }
 }
