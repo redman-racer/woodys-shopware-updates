@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools — Technician
 // @namespace    woodys-automotive.tools
-// @version      1.0.5
+// @version      1.0.7
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.user.js
@@ -36,7 +36,7 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.5","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"tech"};
+const BUILD={"channel":"development","version":"1.0.7","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"tech"};
 const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.6","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.7","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 inspection:function(WT){
@@ -14492,16 +14492,23 @@ function render(){
 }
 const STYLE=":host {all:initial;color-scheme:light}\n*{box-sizing:border-box}\ndialog{border:0;border-radius:16px;padding:0;background:#fff;color:#172838;font:14px/1.45 system-ui,sans-serif;width:min(650px,94vw);max-height:91vh;box-shadow:0 18px 70px #05142c55;overflow:hidden}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#0e203878}\nheader,.row,nav{display:flex;align-items:center;gap:12px}\nheader{background:#122d44;color:#fff;padding:17px 21px;flex-shrink:0}\n.logo{display:grid;place-items:center;background:#ffbf56;color:#122d44;border-radius:10px;font:900 23px system-ui;width:42px;height:42px}\nstrong{font-size:20px;letter-spacing:-.5px}\nsmall{display:block;font-size:12px;color:#51667b;margin-top:2px;font-weight:400}\nheader small{color:#c7e0e9;text-transform:capitalize}\n.status,footer{padding:10px 22px;background:#e8f5f2;color:#0d594f;font-size:13px;font-weight:600}\nnav{gap:3px;padding:6px 12px 0;overflow:auto;border-bottom:1px solid #d8e0e8;flex-shrink:0}\nbutton,input,a{font:600 13px system-ui;cursor:pointer;border:1px solid #c6d4df;border-radius:7px;background:white;padding:9px 12px;color:#183e57;margin:3px}\nbutton:hover,a:hover{background:#edf5fa}\nbutton:disabled,input:disabled{cursor:default;opacity:.5}\nbutton.primary,.launch{background:#09695e;color:#fff;border-color:#09695e}\nbutton.primary:hover,.launch:hover{background:#075048}\n.close{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff66}\n.close:hover{background:#ffffff20}\nnav button{border-radius:0;border:0;border-bottom:3px solid transparent;margin:0;white-space:nowrap;padding:10px}\nnav button[aria-pressed=true]{color:#08695b;border-color:#08695b}\nmain{overflow:auto;min-height:150px;padding:6px 22px 19px;overscroll-behavior:contain}\n.row{justify-content:space-between;border-bottom:1px solid #e5ebf1;padding:10px 2px;font-weight:600}\n.row.child{padding-left:24px;font-weight:500}\n.row b{text-align:right;font-size:13px}\nlabel{cursor:pointer}\ninput[type=checkbox]{appearance:none;flex:none;width:38px;height:22px;border-radius:22px;background:#a4b2c0;border:0;padding:3px}\ninput[type=checkbox]:checked{background:#087764}\ninput[type=checkbox]::before{content:\"\";display:block;background:white;width:16px;height:16px;border-radius:100%}\ninput[type=checkbox]:checked::before{transform:translateX(16px)}\nsummary{cursor:pointer;font-weight:600;padding:12px 0;color:#09695e}\ninput[type=number]{width:125px;cursor:text;font-weight:400}\ninput[type=text]{cursor:text;width:min(280px,93%);font-weight:400}\nh3{font-size:15px;margin:18px 0 6px}\np{color:#475e72;margin:8px 0 13px}\n.registration-help,.registration-error{background:#fff4dc;color:#733d09;border-radius:7px;padding:10px 12px}\n.registration-help a{color:inherit;font-size:inherit;padding:0;margin:0;border:none;background:none}\n.registration-error{background:#fff0eb;color:#8a2d12}\n.registration-error:empty{display:none}\nfooter{background:#f1f5f9;color:#344b60}\n:host(#woodys-tech-tools-host) .launch{left:auto;right:12px;background:#34495d}\n.launch{position:fixed;bottom:12px;left:12px;z-index:2147483000;box-shadow:0 3px 9px #10243230}\n";
 
-// Credentials live only in Tampermonkey tab state. Persistent storage contains
-// an invalidation generation, never a PIN, proof or reusable operator session.
+// Tab-only by default. An assigned technician can keep the server session in
+// Tampermonkey until its original deadline. Never persist PINs or PIN proofs.
 let operator=null,operatorUI=null,restoreEpoch=0;
-const opKey='operatorGeneration';
+const opKey='operatorGeneration',rememberKey='rememberedOperator';
+const canRemember=id=>!!id&&station?.mode==='individual'&&station.owner===id;
+function forgetOperator(generation){
+  if(!generation)return;
+  if(get(rememberKey,null)?.generation===generation)save(rememberKey,null);
+  if(get(opKey,'')===generation)save(opKey,crypto.randomUUID());
+}
 const operatorValid=()=>!!operator&&operator.expires>Date.now()&&operator.limit>Date.now()&&
   (!operator.guest||Date.now()-get('operatorInput',0)<600000)&&get(opKey,'')===operator.generation;
 const ownerName=()=>station?.people?.find(p=>p.id===station.owner)?.label;
 const operatorName=()=>operatorValid()?operator.label+(operator.guest&&ownerName()?' · Borrowing':' · Active'):
   (ownerName()?ownerName()+' · Locked':'Choose technician');
 function roleChanged(){
+  forgetOperator(get(opKey,''));
   endOperator(false);
   stopChanged();
   operatorUI?.host.remove();
@@ -14530,7 +14537,7 @@ function endOperator(send=true,remote=false){
   ++restoreEpoch;operator=null;
   if(previous){
     detachPersonalTools();
-    if(!remote&&get(opKey,'')===previous.generation)save(opKey,crypto.randomUUID());
+    if(!remote)forgetOperator(previous.generation);
     if(send)operatorRequest('logout',{session:previous.session}).catch(()=>{});
   }
   if(operatorUI){
@@ -14550,6 +14557,19 @@ function mountOperators(){
   const root=host.attachShadow({mode:'closed'});document.documentElement.append(host);
   node('style',root,':host{all:initial;color:#183337;font:14px/1.4 system-ui,sans-serif;color-scheme:light;position:fixed;right:14px;top:10px;z-index:2147483646}*{box-sizing:border-box}button,input{font:inherit;border:1px solid #bfd4d2;border-radius:9px;padding:10px;color:inherit;background:white}button{font-weight:600;cursor:pointer;min-height:42px}button:hover{background:#e4f3f1}button:focus-visible{outline:3px solid #328db6}button:disabled{opacity:.5;cursor:default}form .active{width:100%;min-height:46px;font-size:16px}[hidden]{display:none!important}.bar{display:flex;align-items:center;gap:3px;box-shadow:0 2px 9px #0003;background:white;border-radius:11px;padding:3px}.bar button{min-height:36px;padding:7px 12px;border:none}.bar button:first-child,.active{background:#0e625d;color:white}.bar.locked button:first-child{background:#34495d}.bar.borrow button:first-child{background:#a44412}dialog{border:0;border-radius:17px;width:min(405px,95vw);max-height:92vh;padding:20px;color:inherit;box-shadow:0 12px 48px #10283244}dialog::backdrop{background:#132b3466}header{display:flex;align-items:center;justify-content:space-between;font-size:18px}.grid,.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}.keys{grid-template-columns:repeat(3,1fr)}.keys button{font-size:19px;min-height:48px}input{width:100%;text-align:center;font-size:22px;letter-spacing:8px}p{color:#586c71;margin:8px 0}.error{color:#973309}.grid{max-height:32vh;overflow:auto}button.active:hover{background:#074e49}footer{display:flex;gap:6px;justify-content:space-between}@media(max-width:600px){:host{top:4px;right:5px}.bar button{font-size:12px;padding:6px}}');
   node('style',root,':host{max-width:calc(100vw - 20px)}.bar button,header strong{overflow-wrap:anywhere}.bar button:first-child{min-width:0}.bar .change{flex:none}.changing label{display:grid;grid-template-columns:9em minmax(0,1fr);align-items:center;font-weight:600;margin:6px 0}.changing input{padding:6px;letter-spacing:4px}.changing input:focus{outline:2px solid #0e625d}.error:empty{display:none}');
+  node('style',root,'.stay{display:flex;align-items:center;gap:10px;min-height:48px;margin:6px 0;cursor:pointer}.stay input{width:21px;height:21px;flex:none;accent-color:#0e625d}.stay small{display:block;color:#586c71;font-size:13px}.keys button{touch-action:manipulation}');
+  node('style',root,`
+    .pending > p,.pending .stay,.pending footer,.pending .active,.progress:empty{display:none}
+    .pending input{background:#eef6f5;outline:none;cursor:wait;caret-color:transparent}
+    .progress{color:#0e625d;font-size:16px;font-weight:600;text-align:center;padding:10px 0;pointer-events:none}
+    .pending form:not(.changing){display:grid;margin-top:10px}
+    .pending form:not(.changing) > :is(label:first-child,.progress){grid-area:1/1;align-self:center}
+    .progress::after{content:"...";display:inline-block;margin-left:3px;font:bold 20px/1 monospace}
+    @media(prefers-reduced-motion:no-preference){
+      .progress::after{animation:pin-dots 1.2s steps(3,end) infinite}
+      @keyframes pin-dots{from{clip-path:inset(0 66.67% 0 0)}to{clip-path:inset(0 -33.33% 0 0)}}
+    }
+  `);
   function action(p,text,fn){const b=node('button',p,text);b.type='button';b.onclick=fn;return b;}
   const bar=node('div',root,'','bar'),user=action(bar,'',switchOperator);
   const change=action(bar,'Change PIN',changePin);change.className='change';
@@ -14565,12 +14585,18 @@ function mountOperators(){
     return field;
   });
   const [pin,next,confirmPin]=fields;
+  const progress=node('div',form,'','progress');progress.setAttribute('role','status');
   const pad=node('div',form,'','keys'),err=node('p',form,'','error');err.setAttribute('role','alert');
+  const stayLabel=node('label',form,'','stay'),stay=node('input',stayLabel);
+  stay.type='checkbox';stay.autocomplete='off';stay.setAttribute('aria-label','Stay signed in');
+  const stayText=node('span',stayLabel);node('strong',stayText,'Stay signed in');
+  node('small',stayText,'On this computer for up to 12 hours.').id='stay-detail';
+  stay.setAttribute('aria-describedby','stay-detail');
   const submit=node('button',form,'Unlock','active');submit.type='submit';
   const footer=node('footer',d);
   action(footer,'Other technician',()=>choose(''));
   action(footer,'Refresh names',async()=>{await report(true);if(d.open)choose('');});
-  let selected='',changing=false,target=pin,pending=false,last=0,checkingSession=false;
+  let selected='',changing=false,setup=null,target=pin,pending=false,last=0,checkingSession=false;
   function refresh(){
     user.textContent=operatorName()+' ▾';done.hidden=change.hidden=!operator;
     done.textContent=ownerName()&&operator?.guest?'Return to '+ownerName():operator?.guest?'Done':'Lock';
@@ -14578,10 +14604,10 @@ function mountOperators(){
   }
   function clearPins(){
     for(const field of fields)field.value='';
-    target=pin;
+    target=setup?next:pin;
   }
   function updatePin(){
-    const inputs=changing?fields:[pin];
+    const inputs=setup?[next,confirmPin]:changing?fields:[pin];
     const valid=inputs.every(f=>/^\d{4,}$/.test(f.value));
     const error=inputs.some(f=>/\D/.test(f.value))?'Use numbers only.':
       changing&&next.value&&next.value===pin.value?'Choose a different new PIN.':
@@ -14594,10 +14620,29 @@ function mountOperators(){
     d.setAttribute('aria-label',edit?'Change PIN':'Switch technician');
     close.setAttribute('aria-label',edit?'Cancel PIN change':'Close switcher');
     form.classList.toggle('changing',edit);
+    stay.checked=false;stayLabel.hidden=edit||!canRemember(selected);
+    pin.parentElement.hidden=!!setup;
     pin.parentElement.firstChild.hidden=next.parentElement.hidden=confirmPin.parentElement.hidden=!edit;
     if(edit)pin.removeAttribute('aria-label');else pin.setAttribute('aria-label','PIN (4 or more digits)');
     submit.textContent=edit?'Save PIN':'Unlock';footer.hidden=edit;
     updatePin();
+  }
+  function cancelSetup(){
+    if(!setup)return;
+    operatorRequest('logout',{session:setup.session}).catch(()=>{});
+    setup=null;
+  }
+  function requirePinChange(res,proof,remember){
+    // Keep the verified session private to this form. No tools or other tabs
+    // get a session until the replacement PIN has been saved and accepted.
+    forgetOperator(get(opKey,''));
+    GM_saveTab({});
+    setup={id:res.id,session:res.session,expires:res.expires,proof,remember};
+    setMode(true);
+    title.textContent='Create your PIN · '+res.label;
+    tip.textContent='Choose a different PIN with 4 or more digits to unlock messages and follow-ups.';
+    submit.textContent='Save PIN and unlock';
+    next.focus();
   }
   function changePin(){
     if(!activeStation()||!isTech()||!operatorValid()||pending)return;
@@ -14609,6 +14654,7 @@ function mountOperators(){
     d.showModal();pin.focus();
   }
   function choose(id){
+    cancelSetup();
     selected=id;setMode(false);
     const people=station.people||[],name=people.find(u=>u.id===id)?.label;
     title.textContent=name?'Unlock '+name:'Choose technician';
@@ -14620,36 +14666,80 @@ function mountOperators(){
     }
     if(name)pin.focus();
   }
+  function validLogin(res){
+    return activeStation()&&isTech()&&res.ok&&res.shopId===station.shopId&&res.id&&
+      res.session&&res.expires>Date.now()&&res.limit>Date.now();
+  }
+  function validSession(res){
+    return validLogin(res)&&res.hasChangedPin===true&&!!res.localSecret;
+  }
   function install(res,generation){
-    if(!activeStation()||!isTech()||get(opKey,'')!==generation||!res.ok||res.shopId!==station.shopId||!res.id||!res.localSecret||res.expires<=Date.now())return;
+    if(get(opKey,'')!==generation||!validSession(res))return;
     operator={...res,generation};
-    GM_saveTab({woodyGeneration:generation,woodySession:res.session});
+    GM_saveTab({woodyGeneration:generation,woodySession:res.session,pinChecked:true});
     d.close();refresh();showStatus();
     for(const id of ['follow','messenger']){stopped.delete(id);start(names.get(id));}
+  }
+  async function signIn(person,proof,remember,active){
+    const res=await operatorRequest('login',{person,proof});
+    if(!active())return;
+    if(res.revoked)return revokeStation(initial);
+    if(!validLogin(res)||res.id!==person){
+      err.textContent=res.retry?'Too many attempts. Wait before trying again.':'PIN not accepted. Try again.';
+      return;
+    }
+    if(res.hasChangedPin===false)return requirePinChange(res,proof,remember);
+    if(!validSession(res)){
+      err.textContent='Could not verify PIN change status. Ask your administrator to update the workstation service.';
+      return;
+    }
+    const generation=crypto.randomUUID(),{session,id,shopId,expires,limit}=res;
+    await new Promise(resolve=>GM_saveTab({woodyGeneration:generation,woodySession:session,pinChecked:true},resolve));
+    if(!active())return;
+    save('operatorInput',Date.now());
+    save(rememberKey,remember&&canRemember(id)&&res.guest===false?
+      {generation,session,id,shopId,until:Math.min(expires,limit)}:null);
+    save(opKey,generation);install(res,generation);
+  }
+  function setPending(message){
+    pending=!!message;
+    pad.hidden=stay.disabled=pending;
+    d.classList.toggle('pending',pending);
+    close.disabled=pending&&changing;
+    submit.disabled=true;
+    for(const field of fields)field.readOnly=pending;
+    for(const b of [...footer.children,...grid.children])b.disabled=pending;
+    progress.textContent=message;
   }
   async function submitPin(){
     updatePin();
     if(submit.disabled||!activeStation())return;
-    if(changing&&!operatorValid())return endOperator();
-    const current=changing?operator:null,person=current?.id||selected;
+    if(changing&&!setup&&!operatorValid())return endOperator();
+    const current=changing?setup||operator:null,person=current?.id||selected;
     if(!person)return;
     const epoch=++restoreEpoch;
-    const active=()=>d.open&&epoch===restoreEpoch&&activeStation()&&(!current||current===operator&&operatorValid());
-    pending=true;close.disabled=changing;submit.disabled=true;
-    for(const field of fields)field.readOnly=true;
-    for(const b of footer.children)b.disabled=true;
-    err.textContent=changing?'Saving PIN…':'Checking PIN…';
+    const active=()=>d.open&&epoch===restoreEpoch&&activeStation()&&(!current||current===setup||current===operator&&operatorValid());
+    setPending(changing?'Saving PIN':'Checking PIN');
     try{
-      const proofs=[pinProof(person,pin.value)];
-      if(current)proofs.push(pinProof(person,next.value));
+      const proofs=[setup?.proof||pinProof(person,pin.value),current?pinProof(person,next.value):null];
       clearPins();
       const [proof,newProof]=await Promise.all(proofs);
       if(!active())return;
       if(current){
+        if(proof===newProof){err.textContent='Choose a PIN different from your current PIN.';return;}
         const res=await operatorRequest('changePin',{session:current.session,proof,newProof});
         if(!active())return;
         if(res.revoked)return revokeStation(initial);
+        if(setup&&res.ok&&res.changed){
+          const remember=setup.remember;
+          setup=null;choose(person);stay.checked=remember;
+          tip.textContent='PIN changed. Unlock with your new PIN.';
+          progress.textContent='Unlocking';
+          await signIn(person,newProof,remember,()=>d.open&&epoch===restoreEpoch&&activeStation());
+          return;
+        }
         if((res.ok&&res.changed)||res.locked){
+          setup=null;
           endOperator(false);
           d.showModal();choose(person);
           tip.textContent=res.changed?'PIN changed. Unlock with your new PIN.':'Session ended. Unlock again before changing your PIN.';
@@ -14660,22 +14750,13 @@ function mountOperators(){
         }
         return;
       }
-      const res=await operatorRequest('login',{person,proof});
-      if(!active())return;
-      if(!res.ok){err.textContent=res.retry?'Too many attempts. Wait before trying again.':'PIN not accepted. Try again.';return;}
-      const generation=crypto.randomUUID();save('operatorInput',Date.now());
-      GM_saveTab({woodyGeneration:generation,woodySession:res.session},()=>{
-        if(epoch!==restoreEpoch||!d.open)return;
-        save(opKey,generation);install(res,generation);
-      });
+      await signIn(person,proof,stay.checked,active);
     }catch{
-      if(active())err.textContent=current?'Could not confirm the change. Check your connection and try unlocking with the new PIN.':'Could not sign in. Check your connection.';
+      if(epoch===restoreEpoch&&d.open)err.textContent=changing?'Could not confirm the change. Check your connection and try unlocking with the new PIN.':'Could not sign in. Check your connection.';
     }
     finally{
-      pending=false;close.disabled=false;submit.disabled=true;
-      for(const field of fields)field.readOnly=false;
-      for(const b of [...footer.children,...grid.children])b.disabled=false;
-      if(d.open&&!form.hidden)pin.focus();
+      setPending('');
+      if(d.open&&!form.hidden)target.focus();
     }
   }
   form.onsubmit=e=>{e.preventDefault();submitPin();};
@@ -14686,7 +14767,7 @@ function mountOperators(){
   });
   d.addEventListener('keydown',e=>e.stopPropagation());
   d.addEventListener('cancel',e=>{if(changing&&pending)e.preventDefault();});
-  d.addEventListener('close',()=>{if(!d.open)clearPins();});
+  d.addEventListener('close',()=>{if(!d.open){if(pending)++restoreEpoch;cancelSetup();clearPins();}});
   operatorUI={host,dialog:d,clearPins,changePin,refresh,open(){
     const switching=!!operator;
     if(switching)endOperator();
@@ -14697,11 +14778,20 @@ function mountOperators(){
     const epoch=++restoreEpoch,generation=get(opKey,'');
     if(!generation||!activeStation())return;
     GM_getTabs(async tabs=>{
-      const session=Object.values(tabs).find(t=>t?.woodyGeneration===generation)?.woodySession;
+      if(epoch!==restoreEpoch||get(opKey,'')!==generation)return;
+      const saved=get(rememberKey,null);
+      const remembered=saved?.generation===generation;
+      if(remembered&&(!canRemember(saved.id)||saved.shopId!==station.shopId||!(saved.until>Date.now())))return forgetOperator(generation);
+      const session=remembered?saved.session:Object.values(tabs).find(t=>t?.woodyGeneration===generation&&t.pinChecked)?.woodySession;
       if(!session)return;
       try{
         const res=await operatorRequest('resume',{session});
-        if(epoch===restoreEpoch&&res.ok&&(!res.guest||Date.now()-get('operatorInput',0)<600000))install(res,generation);
+        if(epoch!==restoreEpoch||get(opKey,'')!==generation)return;
+        if(res.revoked)return revokeStation(initial);
+        if(!validSession(res)||res.session!==session||res.guest&&Date.now()-get('operatorInput',0)>=600000||
+          remembered&&(res.guest!==false||res.id!==saved.id))return forgetOperator(generation);
+        if(remembered)res.limit=Math.min(res.limit,saved.until);
+        install(res,generation);
       }catch{} // Offline pages remain locked.
     });
   }
@@ -14713,6 +14803,9 @@ function mountOperators(){
   }
   for(const type of ['pointerdown','keydown','wheel'])document.addEventListener(type,activity,{capture:true,passive:true});
   async function verify(){
+    if(setup&&!pending&&setup.expires<=Date.now()){
+      choose(setup.id);tip.textContent='Session ended. Enter your PIN again.';
+    }
     if(!operator)return;
     if(!activeStation()||!operatorValid())return endOperator();
     if(checkingSession||Date.now()-last<30000)return;
@@ -14722,7 +14815,7 @@ function mountOperators(){
     try{
       const r=await operatorRequest(touch?'touch':'resume',{session:current.session});
       if(current!==operator)return;
-      if(!r.ok){endOperator(false);report(true);return;}
+      if(!validSession(r)||r.id!==current.id||r.session!==current.session){endOperator(false);report(true);return;}
       current.expires=r.expires;
     }catch{}finally{checkingSession=false;}
   }
@@ -14927,6 +15020,7 @@ async function report(force=false){
 }
 function revokeStation(device){
   if(get('station',null)?.token!==device.token)return;
+  forgetOperator(get(opKey,''));
   GM_setValue(key('messenger.'+device.shopId),null);
   GM_setValue(key('messenger.out.'+device.shopId),null);
   endOperator(false);operatorUI?.host.remove();save('station',null);station=null;save('started',false);dirty=true;stopChanged();

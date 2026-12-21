@@ -1,8 +1,13 @@
 {
   "edition": "tech",
-  "version": "1.0.5",
+  "version": "1.0.7",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.7",
+      "note": "Technicians choose a personal PIN on first sign-in and after a reset. Accounts without PIN change history get a one-time prompt. The keypad hides while checking your PIN. Assigned technicians can stay signed in for up to 12 hours.",
+      "date": "2026-12-21"
+    },
     {
       "version": "1.0.5",
       "note": "Choose multiple dent or scratch locations before adding the note. Record inner and outer brake pad readings by wheel. Check findings, exclude inspection rows, drag priorities into order and tap Done. Collapse and reopen the list without losing your selections.",
@@ -36,6 +41,6 @@
   ],
   "candidate": {
     "base": "0.0.0",
-    "sha256": "38c87d1e48044ac84d18a469bdf57b68924997fa82f3301e77ee8df85f9086a2"
+    "sha256": "3c75ae375e0aba5bd0b57a986a680c3ae331a970d040111a0b40520bff1cfd63"
   }
 }
