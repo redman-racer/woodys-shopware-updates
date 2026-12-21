@@ -1,8 +1,13 @@
 {
   "edition": "tech",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.4",
+      "note": "Quick Add now shows vehicle and light maps, separate columns for paired readings, and clearer steps for tire wear and other findings. Choose saved findings in Priority list. Show more appears only when the buttons wrap.",
+      "date": "2026-12-21"
+    },
     {
       "version": "1.0.3",
       "note": "After unlocking Technician Tools, choose Change PIN beside your name or in Settings. Enter your current PIN, then enter a different PIN of at least four digits twice. Save PIN signs you out on all workstations. Unlock with your new PIN.",
@@ -26,6 +31,6 @@
   ],
   "candidate": {
     "base": "0.0.0",
-    "sha256": "e31e4d69d3ee7cae8c868a3e38ba69ae58c0288990bb13193a62e6446d4208cc"
+    "sha256": "76bf98a87c993e3161d1e4a96054aaf989ece1f46d7190e14ca2691e8b80cd1f"
   }
 }
