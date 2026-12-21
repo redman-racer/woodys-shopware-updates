@@ -1,8 +1,13 @@
 {
   "edition": "tech",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.5",
+      "note": "Choose multiple dent or scratch locations before adding the note. Record inner and outer brake pad readings by wheel. Check findings, exclude inspection rows, drag priorities into order and tap Done. Collapse and reopen the list without losing your selections.",
+      "date": "2026-12-21"
+    },
     {
       "version": "1.0.4",
       "note": "Quick Add now shows vehicle and light maps, separate columns for paired readings, and clearer steps for tire wear and other findings. Choose saved findings in Priority list. Show more appears only when the buttons wrap.",
@@ -31,6 +36,6 @@
   ],
   "candidate": {
     "base": "0.0.0",
-    "sha256": "76bf98a87c993e3161d1e4a96054aaf989ece1f46d7190e14ca2691e8b80cd1f"
+    "sha256": "38c87d1e48044ac84d18a469bdf57b68924997fa82f3301e77ee8df85f9086a2"
   }
 }
