@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools — Technician
 // @namespace    woodys-automotive.tools
-// @version      1.0.7
+// @version      1.0.8
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.user.js
@@ -36,8 +36,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.7","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"tech"};
-const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.6","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.7","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.8","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"tech"};
+const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.6","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.2","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.7","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 inspection:function(WT){
 
@@ -10270,7 +10270,12 @@ function startMessenger(api,update){
   const prefix='woody-tools.v1.messenger.',scope=prefix+api.scope,outKey=prefix+'out.'+api.scope;
   const pollKey=scope+'.sync',fastKey=scope+'.fast';
   const now=()=>Date.now(),active=()=>WT.active()&&api.ready();
-  const state=()=>GM_getValue(scope,null)||{rooms:[],users:[],presence:{},cursor:''};
+  // Never restore a directory or conversation from before test chat isolation.
+  // Keep drafts and the outbox until a fresh sync confirms room membership.
+  const state=()=>{
+    const s=GM_getValue(scope,null);
+    return s?.directory===2?s:{directory:2,rooms:[],users:[],presence:{},cursor:''};
+  };
   const out=()=>GM_getValue(outKey,null)||[];
   const find=id=>state().rooms.find(r=>r.id===id);
   const serial=(fn)=>navigator.locks.request(scope,()=>active()?fn():undefined);
@@ -10397,9 +10402,9 @@ function startMessenger(api,update){
     try{
       await serial(async()=>{
         const s=state(),p=GM_getValue(pollKey,{}),t=now();
-        const pending=out().find(m=>!m.review);
+        const pending=s.me&&out().find(m=>!m.review);
         if(!force&&p.retry>t)return;
-        if(!pending&&t-(p.last||0)<(force?1250:nextDelay())-30)return;
+        if(s.me&&!pending&&t-(p.last||0)<(force?1250:nextDelay())-30)return;
         try{
           if(pending){
             await sendOne(pending);
@@ -14301,7 +14306,7 @@ function mount(){
 }
 function showStatus(){
   if(!status)return;
-  const latest=get('release',{}).version;
+  const latest=currentRelease().version;
   status.textContent=(!station?.token?'Register this computer':station.approved===false?'Pending approval':station.approved===undefined?'Updating registration':duplicateRole?'Both installers have the same role':!onSite()&&!dirty?'Check your Shop-Ware location':dirty?'Save your work and reload to apply changes':checking?'Checking for updates…':
     get('checkFailed',false)?'Update check unavailable':newer(latest,version)?'Version '+latest+' available':
     latest===version?'Up to date':latest?'Checking published version':'Waiting for the first update check')+
@@ -14332,7 +14337,7 @@ function line(label,value){
 }
 function setPrefs(p){prefs=p;save('prefs',prefs);dirty=true;stopChanged();notice='Save your work and reload open tabs before continuing.';}
 function support(){
-  return {version,channel,latest:get('release',{}).version,checked:when(get('checked')),policy:policy.revision,
+  return {version,channel,latest:currentRelease().version,checked:when(get('checked')),policy:policy.revision,
     updates:GM_info.scriptWillUpdate,modules:Object.fromEntries(features.map(f=>[f.id,stateOf(f)]))};
 }
 function upload(label,accept,fn){
@@ -14458,7 +14463,7 @@ function settings(){
 const featureLabel=f=>isTech()&&f.id==='follow'?'Technician follow-ups':f.label;
 function render(){
   content.replaceChildren();content.scrollTop=0;
-  const release=get('release',{}),seen=get('seen',null);
+  const release=currentRelease(),seen=get('seen',null);
   if(section==='Features'){
     node('p',content,'Choose which tools to use. Save any edits before reloading Shop-Ware.');
     for(const f of features.filter(f=>available(f.id))){
@@ -14469,7 +14474,8 @@ function render(){
   }else if(section==='Settings')settings();
   else if(section==='Updates'){
     line('Installed',version);line('Release channel',channel);line('Published',release.version||'Unknown');
-    line('Last successful check',when(get('checked')));line('Tampermonkey updates',GM_info.scriptWillUpdate===false?'Check script settings':GM_info.scriptWillUpdate?'Enabled':'Verify in Dashboard');
+    line('Last successful check',when(release.version&&get('checked')));line('Tampermonkey updates',GM_info.scriptWillUpdate===false?'Check script settings':GM_info.scriptWillUpdate?'Enabled':'Verify in Dashboard');
+    node('p',content,'This installer checks for '+channel+' releases on startup, every five minutes in an active Shop-Ware tab and when you return.');
     node('p',content,'Tampermonkey installs updates. For immediate installation, open its Dashboard and choose Check for userscript updates. Reload Shop-Ware after saving your work.');
     button(content,'Check now',()=>check(true),'primary');
     const link=node('a',content,'Open official installer');link.href=releaseRoot+channel+'.user.js';link.target='_blank';link.rel='noopener noreferrer';
@@ -14854,6 +14860,12 @@ const get=(name,fallback)=>GM_getValue(key(name),fallback);
 const save=(name,value)=>GM_setValue(key(name),value);
 const {version,channel,root,edition}=BUILD;
 const releaseRoot=root+'releases/'+(edition==='tech'?'technician/':'');
+// Older Office manifests predate the edition field. Technician must always match.
+const sameTrack=r=>r?.channel===channel&&(r.edition??'office')===edition;
+function currentRelease(){
+  const r=get('release',null);
+  return sameTrack(r)?r:{};
+}
 const names=new Map(features.map(f=>[f.id,f]));
 const validVersion=v=>typeof v==='string'&&/^\d+\.\d+\.\d+$/.test(v);
 const newer=(a,b)=>{if(!validVersion(a)||!validVersion(b))return false;
@@ -14953,21 +14965,21 @@ async function check(force=false){
   checking=true;showStatus();
   try{
     await lock('poll',async()=>{
-      if(!force&&Date.now()-get('checked',0)<60000)return;
+      if(!force&&currentRelease().version&&Date.now()-get('checked',0)<60000)return;
       const next=await jsonRequest(root+'config/features.json?t='+Math.floor(Date.now()/60000));
       if(!Number.isSafeInteger(next.revision)||next.revision<get('policy',policy).revision||
         !Array.isArray(next.disabled)||!next.disabled.every(x=>typeof x==='string'))throw Error('Invalid feature configuration');
       policy={revision:next.revision,disabled:next.disabled};save('policy',policy);stopChanged();
       save('policyTime',Date.now());
       const release=await jsonRequest(releaseRoot+channel+'.json?t='+Math.floor(Date.now()/60000));
-      if(release.channel!==channel||!validVersion(release.version)||!Array.isArray(release.history)||
+      if(!sameTrack(release)||!validVersion(release.version)||!Array.isArray(release.history)||
         !release.history.every(h=>validVersion(h.version)&&typeof h.note==='string'))throw Error('Invalid release');
-      if(get('release',{}).channel!==channel||!newer(get('release',{}).version,release.version))save('release',release);
+      if(!newer(currentRelease().version,release.version))save('release',release);
       save('checked',Date.now());save('checkFailed',false);
       if(force)notice='Checked the published release and emergency settings.';
     });
   }catch{save('checkFailed',true);if(force)notice='Check failed. The last verified settings remain in effect.';}
-  finally{checking=false;showStatus();if(force&&dialog?.open)render();}
+  finally{checking=false;showStatus();if(dialog?.open&&(force||section==='Updates'))render();}
 }
 function storeRegistration(device,result){
   if(!result.ok||typeof result.approved!=='boolean'||!validId(result.shopId)||typeof result.label!=='string'||

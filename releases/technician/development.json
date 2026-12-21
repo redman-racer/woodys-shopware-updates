@@ -1,8 +1,13 @@
 {
   "edition": "tech",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.8",
+      "note": "Technician checks its own release channel before sign-in and refreshes the Updates panel automatically. Messenger refreshes saved contacts before opening chats. Test accounts use a private chat separate from staff conversations.",
+      "date": "2026-12-21"
+    },
     {
       "version": "1.0.7",
       "note": "Technicians choose a personal PIN on first sign-in and after a reset. Accounts without PIN change history get a one-time prompt. The keypad hides while checking your PIN. Assigned technicians can stay signed in for up to 12 hours.",
@@ -41,6 +46,6 @@
   ],
   "candidate": {
     "base": "0.0.0",
-    "sha256": "3c75ae375e0aba5bd0b57a986a680c3ae331a970d040111a0b40520bff1cfd63"
+    "sha256": "d8e4d3693681f5cca8d2fbcd23d0ca542be18793269f9c71316116977d5cd0af"
   }
 }
