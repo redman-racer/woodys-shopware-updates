@@ -19,6 +19,7 @@ Use one enabled copy of each edition. Register from Open Jobs and ask your admin
 
 - In **Create Finding** or **Edit Finding**, tap a suggestion under **Quick Add**. **More** shows additional responses. Complete the prompts to add the wording to the existing Note. Review and edit it in Shop-Ware. Saving or publishing is always your choice.
 - Quick Add is available while locked. Choose your name, enter your PIN and tap **Unlock** or press Enter for follow-ups and messages. PINs can contain four or more digits with no fixed maximum. Existing six-digit PINs keep working. Check the name before you start. Use **Return**, **Done** or **Lock** when finished. Borrowed and shared sessions lock after ten minutes of inactivity. Switching technicians leaves the Shop-Ware login and unsaved finding in place.
+- To replace the PIN your administrator gave you, unlock your tools and tap **Change PIN** beside your name or in **Technician Tools → Settings**. Enter your current PIN, then enter a different PIN of at least four digits twice. Tap **Save PIN**. This signs you out on every workstation. Unlock again with your new PIN. If you forget your PIN, ask your administrator to reset it.
 - **Just me** keeps a follow-up in your queue across approved technician stations at this location. **Everyone in the shop** shares it with technicians here. Office staff have a separate queue.
 
 ### Messages

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools — Technician
 // @namespace    woodys-automotive.tools
-// @version      1.0.2
+// @version      1.0.3
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/technician/development.user.js
@@ -36,8 +36,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.2","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"tech"};
-const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.2","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.5","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.6","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.3","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"tech"};
+const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.2","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.6","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.7","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 inspection:function(WT){
 
@@ -3804,7 +3804,8 @@ quick:function(WT){
       const notes = $$('.inspection-note .note-text', content);
       const photos = inspectionPhotos(content);
       const editing = notes.some(note => note.isContentEditable || $('textarea,input,[contenteditable="true"]', note));
-      const cleared = isExpanded(control, target) && !content.querySelector('[aria-busy="true"],.collapsing') &&
+      const cleared = operation?.openedInspection !== control && isExpanded(control, target) &&
+        !content.matches(loadingRow) && !content.querySelector(loadingRow) && !hasSavedFinding(state.owner) &&
         (state.liveNote || state.owner.querySelector('.add-note-button .icon-doc-add'));
       if (!editing && (current.length || photos.length || notes.some(note => clean(note.textContent)) || cleared)) {
         state.readLive = true;
@@ -4268,6 +4269,8 @@ quick:function(WT){
   let reader = null;
   const blankSince = new WeakMap();
   const loadingRow = '[aria-busy="true"],.collapsing,.loading,.spinner,.is-loading';
+  // Shop-Ware keeps the "Create Finding" title on both states of this button.
+  const hasSavedFinding = owner => !!$('.add-note-button .icon-file-check-1', owner);
 
   function inspectionLabel(owner, control, fallback) {
     const title = $('.inspection-item-name,.inspection-title,.item-name,.item-title,.service-item-name,.service-item-title', owner);
@@ -4293,6 +4296,7 @@ quick:function(WT){
       blankSince.delete(control);
       return {lines:$$('[data-woodys-maintenance]', content).map(span => span.textContent), findings:writtenFindings(notes), photos};
     }
+    if (hasSavedFinding(owner)) return null;
     const create = $('.add-note-button .icon-doc-add,[title="Create Finding"],[aria-label="Create Finding"]', owner) ||
       $$('.add-note-button,button,a', owner).some(b => /^create finding$/i.test(clean(b.textContent)));
     const empty = {lines:[], findings:[]};
@@ -4512,6 +4516,44 @@ quick:function(WT){
     throw new Error(message);
   }
 
+  function techRecommendation(entry) {
+    const {owner, source, id, label, findings, photoIds} = entry;
+    const target = source && detailTarget(source);
+    const content = target || owner;
+    const changed = 'This finding changed. Review the updated category before adding a recommendation.';
+    if (!owner.isConnected || (source && (!owner.contains(source) || rowId(source) !== id)) ||
+        !owner.contains(content) || inspectionLabel(owner, source, label) !== label) throw new Error(changed);
+    if (content.matches(loadingRow) || content.querySelector(loadingRow + ',textarea,[contenteditable="true"]')) return;
+
+    const actions = $$('.add-recommendation', owner).filter(b =>
+      !b.matches(':disabled,.disabled,[aria-disabled="true"]'));
+    if (actions.length > 1) throw new Error('This category has multiple recommendation buttons. Choose the finding in Shop-Ware.');
+    const trigger = actions[0];
+    const notes = $$('.inspection-note .note-text', content);
+    const photos = inspectionPhotos(content);
+    let actual;
+    if (photos.length || notes.some(n => clean(n.textContent))) {
+      actual = {findings:writtenFindings(notes), photos};
+    } else {
+      // A new finding can reach the background reader before this tab's details.
+      // Only the matching row's independent header action can work in that case.
+      const state = inspectionsByControl.get(source);
+      if (!trigger || target?.contains(trigger) || state?.owner !== owner ||
+          state.cached || state.unread || scanFailed) return;
+      actual = state;
+      if (state.readLive && isExpanded(source, target)) {
+        // A previously empty, open row keeps its local state during a refresh.
+        // Accept a newly verified finding, never one just removed from this tab.
+        if (state.liveNote || !snapshot || snapshot.before.some(row => row.id === id)) return;
+        actual = snapshot.groups.find(row => row.id === id && row.label === label);
+      }
+      if (!actual?.findings) return;
+    }
+    if (JSON.stringify(actual.findings) !== JSON.stringify(findings) ||
+        JSON.stringify(actual.photos.map(p => p.id)) !== JSON.stringify(photoIds)) throw new Error(changed);
+    return trigger;
+  }
+
   async function openPicker(op) {
     if ($$('.modal.in,dialog[open]').some(visible)) {
       throw new Error('Close the open dialog first.');
@@ -4519,24 +4561,15 @@ quick:function(WT){
 
     const source = op.entry.source;
     if (op.entry.tech) {
-      const {owner, findings} = op.entry;
-      if (source && !isExpanded(source, detailTarget(source))) {
+      const {owner} = op.entry;
+      // Recommend a Service is normally a sibling of the toggle. Opening the
+      // detail in that layout can unload the very finding being acted on.
+      if (source && !$('.add-recommendation', owner) && !isExpanded(source, detailTarget(source))) {
         op.openedInspection = source;
         (WT.active() && source.click());
       }
-      const trigger = await waitFor(op, () => {
-        const content = (source && detailTarget(source)) || owner;
-        const notes = $$('.inspection-note .note-text', content);
-        const photos = inspectionPhotos(content);
-        if ((!photos.length && !notes.some(n => clean(n.textContent))) || content.querySelector('[aria-busy="true"],.collapsing')) return;
-        if (JSON.stringify(writtenFindings(notes)) !== JSON.stringify(findings) ||
-            JSON.stringify(photos.map(p => p.id)) !== JSON.stringify(op.entry.photoIds)) {
-          throw new Error('This finding changed. Review the updated category before adding a recommendation.');
-        }
-        const actions = $$('.add-recommendation', owner).filter(b => !b.disabled && b.getAttribute('aria-disabled') !== 'true');
-        if (actions.length > 1) throw new Error('This category has multiple recommendation buttons. Choose the finding in Shop-Ware.');
-        return actions[0];
-      }, 'Shop-Ware did not make Add Recommendation available for this category. Check the inspection row and RO status.', 6000);
+      const trigger = await waitFor(op, () => techRecommendation(op.entry),
+        'Could not verify the finding or its recommendation button. Refresh the RO and check this category in Inspections.', 6000);
       op.entry = {...op.entry, trigger, source:null};
     } else if (source) {
       if (!isExpanded(source, detailTarget(source))) {
@@ -5888,6 +5921,9 @@ quick:function(WT){
         if (JSON.stringify(local.filter(sameRow)) !== JSON.stringify(snapshot.before.filter(sameRow))) changed.add(row.id);
       }
       groups = snapshot.groups.filter(row => !changed.has(row.id)).concat(local.filter(row => changed.has(row.id)));
+      // Keep newly loaded rows in inspection order instead of moving them to the bottom.
+      const order = new Map([...sources.keys()].map((id,index) => [id,index]));
+      if (groups.every(row => order.has(row.id))) groups.sort((a,b) => order.get(a.id) - order.get(b.id));
     }
     const busy = !!scan || !!reader || listLoading;
     // A missed background update doesn't undo a review. Keep the warning for
@@ -5922,8 +5958,15 @@ quick:function(WT){
     const panel = $('.wqa-findings', dashboard);
     panel.reviewKeys = keys;
     const cached = [...inspectionsByControl.values()].some(state => state.cached);
-    const version = JSON.stringify([annotated, busy, incomplete, problem, manualCheck, cached, closed, !!operation, !!scan?.close]);
-    if (panel.lastRender === version) return problem;
+    const addingDisabled = !!operation || !!scan?.close;
+    const version = JSON.stringify([annotated, busy, incomplete, problem, manualCheck, cached, closed]);
+    if (panel.lastRender === version) {
+      // Opening or dismissing a picker should leave the notes and photos in place.
+      for (const add of $$('.wqa-tech-add', panel)) {
+        if (add.disabled !== addingDisabled) add.disabled = addingDisabled;
+      }
+      return problem;
+    }
     panel.lastRender = version;
     hidePhotoPreview();
     panel.replaceChildren();
@@ -5951,12 +5994,12 @@ quick:function(WT){
           alert('This category could not be matched to a single inspection row. Refresh the RO and try again.');
           return;
         }
-        openJobSearch({tech:true, label, owner:row.owner, source:row.control,
+        openJobSearch({tech:true, id, label, owner:row.owner, source:row.control,
           trigger:row.owner, findings:notes.map(note => note.text).filter(Boolean), photoIds:photos.map(p => p.id)}, 'manual');
       });
       add.classList.add('wqa-add','wqa-tech-add');
       add.setAttribute('aria-label','Add recommendation for ' + label);
-      add.disabled = !!operation || !!scan?.close;
+      add.disabled = addingDisabled;
       add.title = closed ? 'Reopen the RO in Shop-Ware to add a recommendation.' : 'Search canned jobs for ' + label;
       heading.append(add);
       for (const {text,fresh} of notes) {
@@ -10477,12 +10520,23 @@ fluids:function(WT){
     return svg;
   }
 
+  // BG can append a short code to the differential fluid badge but omit it on the capacity.
+  function differentialVariant(variant) {
+    const label = clean(variant);
+    if (/^standard(?: std)?$/i.test(label)) return 'Standard';
+    if (/^w\s*\/\s*lsd(?: lsd)?$/i.test(label)) return 'W/ LSD';
+    return variant;
+  }
+
   // Only combine specifications that BG identifies as the same component and variant.
   function specRows(groups) {
     const rows = new Map();
     for (const g of groups) {
-      const key = JSON.stringify([g.component || '', g.variant || '']);
-      if (!rows.has(key)) rows.set(key, { component: g.component, variant: g.variant, fluids: [], capacities: [] });
+      const differential = g.target === 'Front differential' || g.target === 'Rear differential';
+      const component = differential ? clean(g.component).toLowerCase() : g.component;
+      const variant = differential ? differentialVariant(g.variant) : g.variant;
+      const key = JSON.stringify([component || '', variant || '']);
+      if (!rows.has(key)) rows.set(key, { component: g.component, variant, fluids: [], capacities: [] });
       const row = rows.get(key);
       if (g.capacity) {
         if (!row.capacities.includes(g.capacity)) row.capacities.push(g.capacity);
@@ -13497,7 +13551,10 @@ function settings(){
       node('p',content,'This workstation belongs to a different shop. Switch back to the registered shop or use a separate browser profile.');
     }else{
       line('Access','Approved');
-      if(isTech())button(content,operatorName(),switchOperator);else{
+      if(isTech()){
+        button(content,operatorName(),switchOperator);
+        if(operatorValid())button(content,'Change PIN',operatorUI.changePin);
+      }else{
       line('Can edit',station.rights.map(k=>areaLabels[k]).join(', ')||'Use only');
       line('Shared mappings',Object.keys(station.jobs||{}).length+' jobs · '+Object.keys(station.fluids||{}).length+' fluids');
       if(!station.shop?.hours||!station.shop?.price)node('p',content,'Today requires published goals. Road Hazard requires published rates.');
@@ -13593,6 +13650,12 @@ function detachPersonalTools(){
 function operatorRequest(cmd,fields){
   return jsonRequest(registrationURL,{action:'operator',cmd,shopId:initial.shopId,token:initial.token,version,channel,...fields});
 }
+async function pinProof(person,value){
+  const enc=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',enc.encode(value),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('woody-pin-v1:'+person),iterations:600000,hash:'SHA-256'},key,256);
+  return Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,'0')).join('');
+}
 function endOperator(send=true,remote=false){
   const previous=operator;
   ++restoreEpoch;operator=null;
@@ -13603,7 +13666,7 @@ function endOperator(send=true,remote=false){
   }
   if(operatorUI){
     GM_saveTab({});
-    operatorUI.pin.value='';operatorUI.dialog.close();operatorUI.refresh();
+    operatorUI.clearPins();operatorUI.dialog.close();operatorUI.refresh();
     showStatus();
   }
 }
@@ -13617,32 +13680,67 @@ function mountOperators(){
   const host=document.createElement('div');host.id='woodys-operator';
   const root=host.attachShadow({mode:'closed'});document.documentElement.append(host);
   node('style',root,':host{all:initial;color:#183337;font:14px/1.4 system-ui,sans-serif;color-scheme:light;position:fixed;right:14px;top:10px;z-index:2147483646}*{box-sizing:border-box}button,input{font:inherit;border:1px solid #bfd4d2;border-radius:9px;padding:10px;color:inherit;background:white}button{font-weight:600;cursor:pointer;min-height:42px}button:hover{background:#e4f3f1}button:focus-visible{outline:3px solid #328db6}button:disabled{opacity:.5;cursor:default}form .active{width:100%;min-height:46px;font-size:16px}[hidden]{display:none!important}.bar{display:flex;align-items:center;gap:3px;box-shadow:0 2px 9px #0003;background:white;border-radius:11px;padding:3px}.bar button{min-height:36px;padding:7px 12px;border:none}.bar button:first-child,.active{background:#0e625d;color:white}.bar.locked button:first-child{background:#34495d}.bar.borrow button:first-child{background:#a44412}dialog{border:0;border-radius:17px;width:min(405px,95vw);max-height:92vh;padding:20px;color:inherit;box-shadow:0 12px 48px #10283244}dialog::backdrop{background:#132b3466}header{display:flex;align-items:center;justify-content:space-between;font-size:18px}.grid,.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}.keys{grid-template-columns:repeat(3,1fr)}.keys button{font-size:19px;min-height:48px}input{width:100%;text-align:center;font-size:22px;letter-spacing:8px}p{color:#586c71;margin:8px 0}.error{color:#973309}.grid{max-height:32vh;overflow:auto}button.active:hover{background:#074e49}footer{display:flex;gap:6px;justify-content:space-between}@media(max-width:600px){:host{top:4px;right:5px}.bar button{font-size:12px;padding:6px}}');
+  node('style',root,':host{max-width:calc(100vw - 20px)}.bar button,header strong{overflow-wrap:anywhere}.bar button:first-child{min-width:0}.bar .change{flex:none}.changing label{display:grid;grid-template-columns:9em minmax(0,1fr);align-items:center;font-weight:600;margin:6px 0}.changing input{padding:6px;letter-spacing:4px}.changing input:focus{outline:2px solid #0e625d}.error:empty{display:none}');
   function action(p,text,fn){const b=node('button',p,text);b.type='button';b.onclick=fn;return b;}
   const bar=node('div',root,'','bar'),user=action(bar,'',switchOperator);
+  const change=action(bar,'Change PIN',changePin);change.className='change';
   const done=action(bar,'',()=>{endOperator();switchOperator();});
   const d=node('dialog',root);d.setAttribute('aria-label','Switch technician');
   const head=node('header',d),title=node('strong',head);
-  action(head,'×',()=>d.close()).setAttribute('aria-label','Close switcher');
+  const close=action(head,'×',()=>d.close());
   const tip=node('p',d),grid=node('div',d,'','grid'),form=node('form',d);
-  const pin=node('input',form);pin.type='password';pin.inputMode='none';
-  pin.setAttribute('aria-label','PIN (4 or more digits)');pin.autocomplete='off';
-  const pad=node('div',form,'','keys'),err=node('p',d,'','error');err.setAttribute('role','alert');
+  const fields=['Current PIN','New PIN','Confirm new PIN'].map(text=>{
+    const label=node('label',form);node('span',label,text);
+    const field=node('input',label);field.type='password';field.inputMode='none';field.autocomplete='off';
+    field.oninput=updatePin;field.onfocus=()=>target=field;
+    return field;
+  });
+  const [pin,next,confirmPin]=fields;
+  const pad=node('div',form,'','keys'),err=node('p',form,'','error');err.setAttribute('role','alert');
   const submit=node('button',form,'Unlock','active');submit.type='submit';
   const footer=node('footer',d);
   action(footer,'Other technician',()=>choose(''));
   action(footer,'Refresh names',async()=>{await report(true);if(d.open)choose('');});
-  let selected='',pending=false,last=0,checkingSession=false;
+  let selected='',changing=false,target=pin,pending=false,last=0,checkingSession=false;
   function refresh(){
-    user.textContent=operatorName()+' ▾';done.hidden=!operator;
+    user.textContent=operatorName()+' ▾';done.hidden=change.hidden=!operator;
     done.textContent=ownerName()&&operator?.guest?'Return to '+ownerName():operator?.guest?'Done':'Lock';
     bar.className='bar '+(!operator?'locked':operator.guest?'borrow':'');
   }
+  function clearPins(){
+    for(const field of fields)field.value='';
+    target=pin;
+  }
   function updatePin(){
-    submit.disabled=pending||!/^\d{4,}$/.test(pin.value);
-    if(!pending)err.textContent=/\D/.test(pin.value)?'Use numbers only.':'';
+    const inputs=changing?fields:[pin];
+    const valid=inputs.every(f=>/^\d{4,}$/.test(f.value));
+    const error=inputs.some(f=>/\D/.test(f.value))?'Use numbers only.':
+      changing&&next.value&&next.value===pin.value?'Choose a different new PIN.':
+      changing&&valid&&next.value!==confirmPin.value?'The new PINs don’t match.':'';
+    submit.disabled=pending||!valid||!!error;
+    if(!pending)err.textContent=error;
+  }
+  function setMode(edit){
+    changing=edit;clearPins();err.textContent='';
+    d.setAttribute('aria-label',edit?'Change PIN':'Switch technician');
+    close.setAttribute('aria-label',edit?'Cancel PIN change':'Close switcher');
+    form.classList.toggle('changing',edit);
+    pin.parentElement.firstChild.hidden=next.parentElement.hidden=confirmPin.parentElement.hidden=!edit;
+    if(edit)pin.removeAttribute('aria-label');else pin.setAttribute('aria-label','PIN (4 or more digits)');
+    submit.textContent=edit?'Save PIN':'Unlock';footer.hidden=edit;
+    updatePin();
+  }
+  function changePin(){
+    if(!activeStation()||!isTech()||!operatorValid()||pending)return;
+    if(dialog?.open)dialog.close();
+    setMode(true);
+    title.textContent='Change PIN · '+operator.label;
+    tip.textContent='Use 4 or more digits. Saving signs you out on all workstations.';
+    grid.hidden=true;form.hidden=false;
+    d.showModal();pin.focus();
   }
   function choose(id){
-    selected=id;pin.value='';updatePin();
+    selected=id;setMode(false);
     const people=station.people||[],name=people.find(u=>u.id===id)?.label;
     title.textContent=name?'Unlock '+name:'Choose technician';
     tip.textContent=name?'Enter your PIN (4 or more digits).':people.length?'Select your name to unlock messages and follow-ups.':'Ask the dashboard owner to add technicians at this location.';
@@ -13660,43 +13758,67 @@ function mountOperators(){
     d.close();refresh();showStatus();
     for(const id of ['follow','messenger']){stopped.delete(id);start(names.get(id));}
   }
-  async function unlock(){
+  async function submitPin(){
     updatePin();
-    if(!selected||submit.disabled)return;
-    pending=true;const person=selected,epoch=++restoreEpoch;
-    const enc=new TextEncoder(),value=enc.encode(pin.value);
-    pin.value='';pin.readOnly=true;submit.disabled=true;err.textContent='Checking PIN…';
+    if(submit.disabled||!activeStation())return;
+    if(changing&&!operatorValid())return endOperator();
+    const current=changing?operator:null,person=current?.id||selected;
+    if(!person)return;
+    const epoch=++restoreEpoch;
+    const active=()=>d.open&&epoch===restoreEpoch&&activeStation()&&(!current||current===operator&&operatorValid());
+    pending=true;close.disabled=changing;submit.disabled=true;
+    for(const field of fields)field.readOnly=true;
     for(const b of footer.children)b.disabled=true;
+    err.textContent=changing?'Saving PIN…':'Checking PIN…';
     try{
-      const k=await crypto.subtle.importKey('raw',value,'PBKDF2',false,['deriveBits']);
-      const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('woody-pin-v1:'+person),iterations:600000,hash:'SHA-256'},k,256);
-      if(!d.open||epoch!==restoreEpoch)return;
-      const proof=Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,'0')).join('');
+      const proofs=[pinProof(person,pin.value)];
+      if(current)proofs.push(pinProof(person,next.value));
+      clearPins();
+      const [proof,newProof]=await Promise.all(proofs);
+      if(!active())return;
+      if(current){
+        const res=await operatorRequest('changePin',{session:current.session,proof,newProof});
+        if(!active())return;
+        if(res.revoked)return revokeStation(initial);
+        if((res.ok&&res.changed)||res.locked){
+          endOperator(false);
+          d.showModal();choose(person);
+          tip.textContent=res.changed?'PIN changed. Unlock with your new PIN.':'Session ended. Unlock again before changing your PIN.';
+        }else{
+          err.textContent=res.retry?'Too many attempts. Wait before trying again.':
+            res.wrongPin?'Current PIN not accepted. Try again.':res.unchanged?'Choose a different new PIN.':
+            'Could not confirm the change. Check with your administrator.';
+        }
+        return;
+      }
       const res=await operatorRequest('login',{person,proof});
-      if(!d.open||epoch!==restoreEpoch||!activeStation())return;
+      if(!active())return;
       if(!res.ok){err.textContent=res.retry?'Too many attempts. Wait before trying again.':'PIN not accepted. Try again.';return;}
       const generation=crypto.randomUUID();save('operatorInput',Date.now());
       GM_saveTab({woodyGeneration:generation,woodySession:res.session},()=>{
         if(epoch!==restoreEpoch||!d.open)return;
         save(opKey,generation);install(res,generation);
       });
-    }catch{err.textContent='Could not sign in. Check your connection.';}
+    }catch{
+      if(active())err.textContent=current?'Could not confirm the change. Check your connection and try unlocking with the new PIN.':'Could not sign in. Check your connection.';
+    }
     finally{
-      pending=false;pin.readOnly=false;pin.value='';submit.disabled=true;
+      pending=false;close.disabled=false;submit.disabled=true;
+      for(const field of fields)field.readOnly=false;
       for(const b of [...footer.children,...grid.children])b.disabled=false;
       if(d.open&&!form.hidden)pin.focus();
     }
   }
-  pin.oninput=updatePin;
-  form.onsubmit=e=>{e.preventDefault();unlock();};
+  form.onsubmit=e=>{e.preventDefault();submitPin();};
   for(const label of ['1','2','3','4','5','6','7','8','9','Clear','0','⌫'])action(pad,label,()=>{
     if(pending)return;
-    pin.value=label==='Clear'?'':label==='⌫'?pin.value.slice(0,-1):pin.value+label;
-    updatePin();pin.focus();
+    target.value=label==='Clear'?'':label==='⌫'?target.value.slice(0,-1):target.value+label;
+    updatePin();target.focus();
   });
   d.addEventListener('keydown',e=>e.stopPropagation());
-  d.addEventListener('close',()=>{pin.value='';});
-  operatorUI={host,dialog:d,pin,refresh,open(){
+  d.addEventListener('cancel',e=>{if(changing&&pending)e.preventDefault();});
+  d.addEventListener('close',()=>{if(!d.open)clearPins();});
+  operatorUI={host,dialog:d,clearPins,changePin,refresh,open(){
     const switching=!!operator;
     if(switching)endOperator();
     if(!d.open)d.showModal();

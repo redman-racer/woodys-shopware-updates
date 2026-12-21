@@ -1,8 +1,13 @@
 {
   "edition": "tech",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.3",
+      "note": "After unlocking Technician Tools, choose Change PIN beside your name or in Settings. Enter your current PIN, then enter a different PIN of at least four digits twice. Save PIN signs you out on all workstations. Unlock with your new PIN.",
+      "date": "2026-12-21"
+    },
     {
       "version": "1.0.2",
       "note": "Run Technician alongside Office in the same browser. Use T to register a separate workstation at the same shop. After approval, reload for inspection Quick Adds. Sign in for your Tech follow-ups and messages.",
@@ -21,6 +26,6 @@
   ],
   "candidate": {
     "base": "0.0.0",
-    "sha256": "d54573beeade5a0dd1c85c0b5bf37c338016edbe4c5c35b6897a09c746d05be7"
+    "sha256": "e31e4d69d3ee7cae8c868a3e38ba69ae58c0288990bb13193a62e6446d4208cc"
   }
 }
