@@ -1,5 +1,9 @@
 # Stable updates
 
+## 1.0.20 · 2026-12-21
+
+Fluid Specs and the job picker now match Standard and limited-slip differential fluids to their capacities when BG adds extra codes to the fluid labels. Saved lookups also use the fix.
+
 ## 1.0.14 · 2026-12-16
 
 Workstation setup now reads the active Shop-Ware location when the shop link is missing. Settings keeps the entered name while loading, shows what to do if the Shop ID is missing and explains registration errors beside Register.
