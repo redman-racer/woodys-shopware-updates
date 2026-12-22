@@ -1,5 +1,9 @@
 # Stable updates
 
+## 1.0.24 · 2026-12-22
+
+Quick Add can remove the last maintenance reminder. A single period keeps otherwise empty notes from being blank and is ignored in Tech Findings.
+
 ## 1.0.20 · 2026-12-21
 
 Fluid Specs and the job picker now match Standard and limited-slip differential fluids to their capacities when BG adds extra codes to the fluid labels. Saved lookups also use the fix.
