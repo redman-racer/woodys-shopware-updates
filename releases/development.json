@@ -1,7 +1,12 @@
 {
-  "version": "1.0.22",
+  "version": "1.0.23",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.23",
+      "note": "Office Quick Add adds a separate dual-clutch transmission service assignment and preselects it when the vehicle identifies a DCT, regardless of mileage.",
+      "date": "2026-12-22"
+    },
     {
       "version": "1.0.22",
       "note": "Quick Add now shows a dedicated Assign job button and confirms the saved choice. Editors can assign an unassigned transmission service directly from the service selection dialog.",
@@ -110,6 +115,6 @@
   ],
   "candidate": {
     "base": "1.0.20",
-    "sha256": "1be6f63fa5973a025460ce099c945b62d3cbd4df4c10e92d142d9678b2a7ab1b"
+    "sha256": "898cc5c3a7876908b405f332c29e3fde4dfb28efd9f74e66850b5a9607c24513"
   }
 }
