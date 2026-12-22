@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.21
+// @version      1.0.22
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -36,8 +36,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.21","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
-const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.2","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.21.0","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.7","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.22","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
+const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.2","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.21.1","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.7","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 inspection:function(WT){
 
@@ -4844,6 +4844,11 @@ quick:function(WT){
   function finish(op, close = true) {
     if (operation !== op) return;
 
+    op.assignmentObserver?.disconnect();
+    if (op.mode === 'choose' && op.modal) {
+      for (const btn of $$('.wqa-assign-job', op.modal)) btn.remove();
+      if (op.heading) op.heading.textContent = op.oldHeading;
+    }
     op.modal?.classList.remove('wqa-picking');
     $('.wqa-picker-message', op.modal || document)?.remove();
 
@@ -4935,10 +4940,30 @@ quick:function(WT){
         return;
       }
       m.classList.add('wqa-picking');
+      op.heading = $('.modal-header h4', m);
+      if (op.heading) {
+        op.oldHeading = op.heading.textContent;
+        op.heading.textContent = 'Assign canned job';
+      }
+      // Shop-Ware replaces the result rows after each search or filter change.
+      const refreshAssignments = () => {
+        if (operation !== op) return;
+        for (const row of rows(m)) {
+          const native = $('.js-action-btn', row);
+          if (!native || $('.wqa-assign-job', row)) continue;
+          const assign = button('Assign job', () => assignJob(op, row));
+          assign.classList.add('wqa-assign-job', 'btn', 'btn-primary');
+          assign.title = 'Assign to ' + entry.label;
+          native.after(assign);
+        }
+      };
+      op.assignmentObserver = WT.track(new MutationObserver(WT.guard(refreshAssignments)));
+      op.assignmentObserver.observe(m, {childList:true, subtree:true});
+      refreshAssignments();
 
       const message = node(
         'div',
-        'Choose a canned job for “' + entry.label + '”. This saves the assignment only; it does not add a job to the RO.',
+        'Assigning to “' + entry.label + '”. Select Assign job to save your choice. The repair order will stay unchanged.',
         'wqa-picker-message'
       );
 
@@ -4973,26 +4998,21 @@ quick:function(WT){
     const picker = op.modal || modal();
     if (!picker || !picker.contains(event.target)) return;
 
+    const row = event.target.closest('#canned-jobs .search_results_row');
     const target = event.target.closest('button,a,.canned-job-preview-icon');
-    if (!target) return;
+    const blocked = target && (target.matches('.js-action-btn,.blank-service-btn,.canned-job-preview-icon') ||
+      (target.closest('.search-options-container') && !target.matches('a[href="#canned-jobs"]')));
+    if (!row && !blocked) return;
 
-    const add = target.closest('.js-action-btn');
-
-    const forbidden =
-      target.matches('.blank-service-btn,.canned-job-preview-icon') ||
-      target.closest('.search-options-container') &&
-      !target.matches('a[href="#canned-jobs"]');
-
-    if (!add && !forbidden) return;
-
+    // Never let a result click reach Shop-Ware's delegated recommendation handler.
     event.preventDefault();
     event.stopImmediatePropagation();
+    if (row && target?.matches('.wqa-assign-job')) assignJob(op, row);
+  }), true);
 
-    if (!add) return;
-
-    const row = add.closest('#canned-jobs .search_results_row');
-    if (!row) return;
-
+  function assignJob(op, row) {
+    const picker = op.modal;
+    if (operation !== op || !picker?.contains(row) || !visible(picker)) return;
     const job = jobOf(row);
 
     if (!job.title || matches(picker, job).length !== 1) {
@@ -5011,11 +5031,19 @@ quick:function(WT){
       });
 
       finish(op);
-      setTimeout(WT.guard(openSettings), 350);
+      setTimeout(WT.guard(() => {
+        if (op.path !== location.pathname) return;
+        openSettings();
+        const saved = settings && $$('.wqa-setting', settings).find(el => $('strong', el)?.textContent === op.entry.label);
+        if (saved) {
+          saved.scrollIntoView({block:'center'});
+          $('strong', saved).after(node('span', ' ✓ Saved', 'wqa-saved'));
+        }
+      }), 350);
     } catch (err) {
       alert('Could not save the assignment: ' + err.message);
     }
-  }), true);
+  }
 
   function findingEditor() {
     const root = $('inspection-note-modal')?.shadowRoot;
@@ -5134,6 +5162,7 @@ quick:function(WT){
   function chooseTransmission(entry) {
     const path = location.pathname;
     const info = transmissionInfo();
+    const canAssign = typeof WT === 'undefined' || WT.canEdit('jobs');
     const d = node('dialog', '', 'wqa-dialog wqa-transmission');
     d.setAttribute('aria-label', 'Confirm transmission service');
     d.append(node('h3', 'Confirm transmission service'),
@@ -5149,6 +5178,7 @@ quick:function(WT){
         return;
       }
       if (mappings[selected.key]) add(entry, mappings[selected.key]);
+      else if (canAssign) openJobSearch({...entry, ...selected, sourceKey:entry.key}, 'choose');
       else openJobSearch(entry, 'manual');
     });
     proceed.disabled = true;
@@ -5161,12 +5191,12 @@ quick:function(WT){
       const select = () => {
         selected = option;
         proceed.disabled = false;
-        proceed.textContent = job ? 'Continue' : 'Search jobs';
+        proceed.textContent = job ? 'Continue' : canAssign ? 'Assign job' : 'Search jobs';
       };
       radio.addEventListener('change', WT.guard(select));
       if (info.selected === i) { radio.checked = true; select(); }
       const detail = node('span');
-      detail.append(node('strong', option.label), node('small', job?.title || 'Unassigned · Search Shop-Ware manually'));
+      detail.append(node('strong', option.label), node('small', job?.title || (canAssign ? 'Unassigned · Choose a canned job' : 'Unassigned · Search Shop-Ware manually')));
       row.append(radio, detail);
       d.append(row);
     });
@@ -6832,8 +6862,10 @@ quick:function(WT){
       .wqa-fluid-card>span:last-child b{font-size:18px}
       @container(max-width:650px){.wqa-fluid-card{grid-template-columns:1fr 1fr;gap:6px}.wqa-fluid-card>span{border:0;padding:0}}
     }
-    .wqa-picking .action .js-action-btn{font-size:0}
-    .wqa-picking .action .js-action-btn::after{content:'Use this job';font-size:14px}
+    .wqa-picking #canned-jobs .js-action-btn{display:none!important}
+    .wqa-picking .wqa-assign-job{white-space:nowrap}
+    .wqa-setting:has(.wqa-saved){background:#e5f7ef}
+    .wqa-saved{color:#136340;font-weight:700;margin-right:6px}
     .wqa-picking .blank-service-btn,.wqa-picking .canned-job-preview-icon,
     .wqa-picking .search-options-container button,.wqa-picking .nav-tabs li:not(:first-child){display:none!important}
   `;

@@ -1,7 +1,12 @@
 {
-  "version": "1.0.21",
+  "version": "1.0.22",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.22",
+      "note": "Quick Add now shows a dedicated Assign job button and confirms the saved choice. Editors can assign an unassigned transmission service directly from the service selection dialog.",
+      "date": "2026-12-22"
+    },
     {
       "version": "1.0.21",
       "note": "Office Quick Add can remove a single maintenance reminder from an inspection finding. Confirm a transmission flush, drain and fill, manual or CVT service before adding. Assign each job in Quick Add Settings.",
@@ -105,6 +110,6 @@
   ],
   "candidate": {
     "base": "1.0.20",
-    "sha256": "7bcadc1c4629043a0daf8db9d22e148f661798e050c16fbe8215fb6a84682300"
+    "sha256": "1be6f63fa5973a025460ce099c945b62d3cbd4df4c10e92d142d9678b2a7ab1b"
   }
 }
