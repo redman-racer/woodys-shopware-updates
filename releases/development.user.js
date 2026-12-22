@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Woody's Shop-Ware Tools
 // @namespace    woodys-automotive.tools
-// @version      1.0.20
+// @version      1.0.21
 // @description  Development build. Manage Woody’s Shop-Ware features, updates and workstation preferences.
 // @updateURL    https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.meta.js
 // @downloadURL  https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/releases/development.user.js
@@ -36,8 +36,8 @@
 
 (()=>{
 'use strict';
-const BUILD={"channel":"development","version":"1.0.20","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
-const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.2","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.20.6","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.7","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
+const BUILD={"channel":"development","version":"1.0.21","root":"https://raw.githubusercontent.com/redman-racer/woodys-shopware-updates/main/","edition":"office"};
+const features=[{"id":"inspection","label":"Inspection Quick Adds","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.2","early":false,"top":true},{"id":"due","label":"Due In confirmation","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.2.0","early":true,"top":true},{"id":"titles","label":"Quick insert and resizable titles","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.5.0","early":false,"top":false},{"id":"notes","label":"Quick notes and RO note manager","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.9.1","early":false,"top":true},{"id":"colors","label":"Maintenance colors","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":false},{"id":"oil","label":"VIN and oil filter lookup","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"quick","label":"Recommendation Quick Add","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.21.0","early":false,"top":true},{"id":"sections","label":"Expand and collapse RO sections","matches":["https://*.shop-ware.com/work_orders/*"],"version":"1.2.0","early":false,"top":true},{"id":"follow","label":"Front desk follow-ups","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.22.1","early":false,"top":true},{"id":"messenger","label":"Woody’s Messenger","matches":["https://app.shop-ware.com/*","https://woody-s-automotive.shop-ware.com/*"],"version":"1.1.1","early":false,"top":true},{"id":"today","label":"Today dashboard","parent":"follow"},{"id":"fluids","label":"BG fluid specifications","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*","https://dashboard.bgprod.com/bg/tool/serviceguides*"],"version":"2.8.7","early":false,"top":true},{"id":"workflow","label":"Workflow and scheduling tools","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"2.2.0","early":false,"top":true},{"id":"boards","label":"Schedule boards","parent":"workflow"},{"id":"badges","label":"Advisor badges","parent":"workflow"},{"id":"hazard","label":"Road Hazard automation","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.0.4","early":false,"top":true},{"id":"tabs","label":"Open repair orders in new tabs","matches":["https://woody-s-automotive.shop-ware.com/*"],"version":"1.0.0","early":false,"top":false},{"id":"counts","label":"RO recommendation counts","matches":["https://woody-s-automotive.shop-ware.com/work_orders/*"],"version":"1.1.0","early":false,"top":true}];
 const modules={
 inspection:function(WT){
 
@@ -3705,6 +3705,7 @@ quick:function(WT){
   const shop = WT.shopPath;
   const storeKey = WT.profileKey('woodys.quick-add.v1.' + shop);
   const attemptKey = () => storeKey + '.unverified.' + location.pathname;
+  // begin shared findings
   const defaults = ['Wheel Alignment', 'Fuel Induction Service', 'Brake Fluid Service',
     'Coolant Service', 'Transmission Fluid Service', 'Power Steering Fluid Service',
     'Tire Rotation', 'Wipers Replacement', 'Cabin Filter Replacement',
@@ -3717,6 +3718,7 @@ quick:function(WT){
     'Rear Differential Fluid Service', 'Transfer Case Fluid Service', 'Oil Change',
     'Engine Oil Change', 'Air Filter', 'Cabin Air Filter Replacement', 'Drive Belt'
   ].map(keyOf));
+  // end shared findings
   let mappings = WT.mapping('jobs',storeKey);
   let operation = null, settings = null, queued = false;
   const watchedRoots = new WeakSet();
@@ -3864,6 +3866,7 @@ quick:function(WT){
     return ['red','yellow','green'].find(color => owner.classList.contains('item-' + color)) || 'neutral';
   }
 
+  // begin shared findings
   const reminderStatus = /\s+(?:is|are)\s+(not\s+(?:yet\s+)?due|over\s*due|past\s+due|due(?:\s+(?:soon|now|today))?)\b(?!\s+to\b)/gi;
   const duration = String.raw`\d[\d,.]*\s*(?:miles?|mi|kms?|days?|weeks?|months?|mos?|years?|yrs?)\b\.?`;
   const reminderInterval = new RegExp(String.raw`^(?:(?:by|in|for|at)\s+)?${duration}`, 'i');
@@ -3969,6 +3972,7 @@ quick:function(WT){
     }
     return findings;
   }
+  // end shared findings
 
   // Take over wrapping from Maintenance Colors and BG, including any spans they
   // created before Quick Add started. Never color a technician comment as a job.
@@ -4603,7 +4607,7 @@ quick:function(WT){
         check(op);
       }
 
-      if (duplicate(mappings[op.entry.key], op.entry.key)) {
+      if (op.entry.key === transmissionKey ? transmissionAdded() : duplicate(op.job, op.entry.key)) {
         throw new Error('This canned job is already on the RO.');
       }
     }
@@ -5013,24 +5017,185 @@ quick:function(WT){
     }
   }), true);
 
-  async function add(entry) {
+  function findingEditor() {
+    const root = $('inspection-note-modal')?.shadowRoot;
+    return root && $$('[role="dialog"],.ant-modal', root).find(visible);
+  }
+
+  async function deleteReminder(entry) {
+    if (operation || findingEditor()) return;
+    const line = entry.span.textContent;
+    const openedText = entry.span.closest('.note-text')?.textContent;
+    const op = {mode:'delete', entry, path:location.pathname};
+    operation = op;
+    schedule();
+    try {
+      const source = entry.source;
+      if (source && !isExpanded(source, detailTarget(source))) {
+        op.openedInspection = source;
+        (WT.active() && source.click());
+      }
+      const span = source ? await waitFor(op, () => {
+        const sections = inspectionSections();
+        sections.forEach(prepareLines);
+        const owner = detailTarget(source) || inspectionsByControl.get(source)?.owner;
+        const live = entries(sections).filter(e => !e.source && owner?.contains(e.span) && e.span.textContent === line);
+        return live.length === 1 && live[0].span;
+      }, 'Could not verify this line. Expand the inspection and try again.', 5000) : entry.span;
+      check(op);
+      const note = span.closest('.inspection-note');
+      const text = span.closest('.note-text');
+      const edit = note && $('.js-note-edit-btn', note);
+      const status = clean(note && $('.signature-table .left-sig', note)?.textContent);
+      const saveLabel = /^Published\b/i.test(status) ? 'Publish Finding' : /^Draft\b/i.test(status) ? 'Save As Draft' : '';
+      if (!span.isConnected || !edit || !saveLabel || findingEditor()) {
+        throw new Error('Could not verify the finding or its publication status. Review it in Shop-Ware.');
+      }
+      if (!source && text.textContent !== openedText) throw new Error('The finding changed. Review it and try again.');
+      const original = text.textContent.replace(/\r\n?/g, '\n');
+      const lines = original.split('\n');
+      const index = lines.findIndex(value => value.trim() === line.trim());
+      if (index < 0 || lines.filter(value => value.trim() === line.trim()).length !== 1) {
+        throw new Error('This reminder shares a line or appears more than once. Edit the finding in Shop-Ware.');
+      }
+      lines.splice(index, 1);
+      while (index < lines.length && !lines[index].trim()) lines.splice(index, 1);
+      if (index === lines.length) while (lines.length && !lines.at(-1).trim()) lines.pop();
+      const next = lines.join('\n');
+      if (!next.trim() && !$('.attachment,img[alt="Image attachment"]', note)) {
+        throw new Error('This is the only content in the finding. Review it in Shop-Ware before deleting the entire finding.');
+      }
+      if (!confirm('Remove this line from the ' + (saveLabel === 'Publish Finding' ? 'published' : 'draft') +
+        ' inspection finding?\n\n' + line + '\n\nExisting jobs and other lines will stay in place.')) return;
+      check(op);
+      (WT.active() && edit.click());
+      const field = await waitFor(op, () => {
+        const dialog = findingEditor();
+        if (!dialog || clean($('.ant-modal-title,[role=heading]', dialog)?.textContent) !== 'Edit Finding') return;
+        const input = $('textarea[placeholder="Write a new note"]', dialog);
+        return input && !input.disabled && !input.readOnly && input.value === original && input;
+      }, 'The editor did not match this finding. No changes saved.', 5000);
+      const unchanged = () => span.isConnected && text.textContent.replace(/\r\n?/g, '\n') === original &&
+        clean($('.signature-table .left-sig', note)?.textContent) === status;
+      if (!unchanged() || field.value !== original) throw new Error('The inspection changed. No changes saved.');
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(field, next);
+      (WT.active() && field.dispatchEvent(new Event('input', {bubbles:true})));
+      await new Promise(resolve => setTimeout(WT.guard(resolve), 150));
+      check(op);
+      const dialog = findingEditor();
+      const save = dialog && $$('button', dialog).find(btn => visible(btn) && clean(btn.textContent) === saveLabel);
+      if (!save || save.disabled || !dialog.contains(field) || field.value !== next || !unchanged()) {
+        throw new Error('Could not safely save this edit. Review the finding in Shop-Ware.');
+      }
+      op.submitted = true;
+      (WT.active() && save.click());
+      await waitFor(op, () => !findingEditor() && inspectionSections().some(section =>
+        $$('.inspection-note', section).some(n => (note.id ? n.id === note.id : n === note) &&
+          clean($('.note-text', n)?.textContent) === clean(next))),
+        'Could not confirm the save. Check the finding in Shop-Ware before retrying.', 10000);
+      render();
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      if (findingEditor()) op.openedInspection = null;
+      finish(op, false);
+    }
+  }
+
+  const transmissionKey = 'transmission fluid service';
+  const transmissionOptions = [
+    {key:'automatic transmission flush', label:'Automatic transmission flush'},
+    {key:'automatic transmission drain and fill', label:'Automatic transmission drain and fill'},
+    {key:'manual transmission service', label:'Manual transmission service'},
+    {key:'cvt transmission service', label:'CVT transmission service'}
+  ];
+
+  function transmissionInfo() {
+    const card = $('.job-detail-vehicle-container .js-job-header-vehicle-toggle-section');
+    const label = card && $$('.job-header-item > strong', card).find(el => /^transmission\s*:/i.test(clean(el.textContent)));
+    const type = clean(label?.nextElementSibling?.textContent);
+    const raw = clean($('#work_order_odometer_in')?.textContent);
+    const miles = /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw) ? Number(raw.replaceAll(',', '')) : null;
+    const manual = /\b(?:manual|m\/?t)\b/i.test(type);
+    const automatic = /\b(?:automatic|auto|a\/?t)\b/i.test(type);
+    const cvt = /\b(?:(?:e-?)?cvt|continuously variable)\b/i.test(type);
+    let selected = -1;
+    if (cvt && !manual) selected = 3;
+    else if (manual && !automatic && !cvt && !/automated/i.test(type)) selected = 2;
+    else if (automatic && !manual && miles !== null) selected = miles < 100000 ? 0 : 1;
+    return {type, miles, selected};
+  }
+
+  function transmissionAdded() {
+    return [transmissionKey, ...transmissionOptions.map(option => option.key)]
+      .some(key => mappings[key] && duplicate(mappings[key], transmissionKey));
+  }
+
+  function chooseTransmission(entry) {
+    const path = location.pathname;
+    const info = transmissionInfo();
+    const d = node('dialog', '', 'wqa-dialog wqa-transmission');
+    d.setAttribute('aria-label', 'Confirm transmission service');
+    d.append(node('h3', 'Confirm transmission service'),
+      node('p', (info.type || 'Transmission unknown') + ' · ' +
+        (info.miles === null ? 'Mileage unknown' : info.miles.toLocaleString('en-US') + ' miles')));
+    if (info.selected < 0) d.append(node('p', 'Check the vehicle details and choose a service.'));
+    let selected;
+    const proceed = button('Continue', () => {
+      d.close();
+      if (!selected || operation || path !== location.pathname || !entry.span.isConnected ||
+          JSON.stringify(info) !== JSON.stringify(transmissionInfo())) {
+        alert('The vehicle or inspection changed. Review it and try again.');
+        return;
+      }
+      if (mappings[selected.key]) add(entry, mappings[selected.key]);
+      else openJobSearch(entry, 'manual');
+    });
+    proceed.disabled = true;
+    transmissionOptions.forEach((option, i) => {
+      const row = node('label');
+      const radio = node('input');
+      radio.type = 'radio';
+      radio.name = 'wqa-service';
+      const job = mappings[option.key];
+      const select = () => {
+        selected = option;
+        proceed.disabled = false;
+        proceed.textContent = job ? 'Continue' : 'Search jobs';
+      };
+      radio.addEventListener('change', WT.guard(select));
+      if (info.selected === i) { radio.checked = true; select(); }
+      const detail = node('span');
+      detail.append(node('strong', option.label), node('small', job?.title || 'Unassigned · Search Shop-Ware manually'));
+      row.append(radio, detail);
+      d.append(row);
+    });
+    d.append(button('Quick Add Settings', () => { d.close(); openSettings(); }),
+      button('Cancel', () => d.close()), proceed);
+    d.addEventListener('close', WT.guard(() => d.remove()));
+    document.body.append(d);
+    d.showModal();
+  }
+
+  async function add(entry, selectedJob) {
     if (operation) return;
 
-    const job = mappings[entry.key];
+    if (entry.key === transmissionKey && !selectedJob) return chooseTransmission(entry);
+    const job = selectedJob || mappings[entry.key];
 
     if (!job) {
       openSettings();
       return;
     }
 
-    if (duplicate(job, entry.key) || attempts()[entry.key]) {
+    if ((selectedJob ? transmissionAdded() : duplicate(job, entry.key)) || attempts()[entry.key]) {
       schedule();
       return;
     }
 
     const op = {
       mode: 'add',
-      entry,
+      job, entry,
       path: location.pathname,
       submitted: false
     };
@@ -5063,7 +5228,7 @@ quick:function(WT){
         !row.isConnected ||
         modal() !== op.modal ||
         !$('#canned-jobs.active', op.modal) ||
-        duplicate(job, entry.key)
+        (selectedJob ? transmissionAdded() : duplicate(job, entry.key))
       ) {
         throw new Error('The recommendation or job changed. Please review the RO.');
       }
@@ -5479,15 +5644,19 @@ quick:function(WT){
     );
 
     const list = node('div', '', 'wqa-list');
+    labels.delete(transmissionKey);
+    if (mappings[transmissionKey]) labels.set(transmissionKey, 'Transmission Fluid Service (previous assignment, duplicate checks only)');
+    for (const option of transmissionOptions) labels.set(option.key, option.label);
 
     const fallback = all.find(e => e.trigger?.isConnected) || all.find(e => e.trigger || e.source);
+    const transmission = all.find(e => e.key === transmissionKey && (e.trigger || e.source));
     for (const [key, label] of labels) {
+      const origin = (transmissionOptions.some(o => o.key === key) && transmission) || fallback;
       const entry = all.find(e => e.key === key) || {
-        label,
-        key,
-        trigger: fallback?.trigger || inspectionSections().map(section => $('.add-recommendation', section)).find(Boolean),
-        source: fallback?.source,
-        sourceKey: fallback?.key
+        label, key,
+        trigger: origin?.trigger || inspectionSections().map(section => $('.add-recommendation', section)).find(Boolean),
+        source: origin?.source,
+        sourceKey: origin?.key
       };
 
       const row = node('div', '', 'wqa-setting');
@@ -5512,7 +5681,8 @@ quick:function(WT){
       );
 
       pick.disabled = !WT.canEdit('jobs') || !(entry.trigger || entry.source);
-      row.append(info, pick);
+      row.append(info);
+      if (key !== transmissionKey) row.append(pick);
 
       if (job && WT.canEdit('jobs')) {
         row.append(button('Clear', () => {
@@ -5609,8 +5779,9 @@ quick:function(WT){
   const cards = new Map();
 
   function actionFor(e, pending) {
-    const job = mappings[e.key];
-    const exists = job && duplicate(job, e.key);
+    const transmission = e.key === transmissionKey;
+    const job = transmission ? {title:'Choose transmission service'} : mappings[e.key];
+    const exists = transmission ? transmissionAdded() : job && duplicate(job, e.key);
     const uncertain = !!pending[e.key];
     const adding = operation?.mode === 'add' && operation.entry.key === e.key;
     let label = job ? '+ Add' : 'Assign job';
@@ -6375,7 +6546,7 @@ quick:function(WT){
       const list = groups[groupIndex], index = positions[groupIndex]++;
       keep.add(id);
       const action = e.due && (e.trigger || e.source) ? actionFor(e, pending) : null;
-      const version = JSON.stringify([e.label, e.detail, e.status, spec, oilFilters, action]);
+      const version = JSON.stringify([e.label, e.detail, e.status, spec, oilFilters, action, !!operation, !!(e.trigger || e.source)]);
       let card = cards.get(id);
       if (!card) {
         card = { row: node('tr', '', 'wqa-card') };
@@ -6440,6 +6611,14 @@ quick:function(WT){
             manual.disabled = action.disabled;
             controls.prepend(manual);
           }
+        }
+        if (e.trigger || e.source) {
+          const remove = button('Delete', () => deleteReminder(card.entry));
+          remove.classList.add('wqa-delete');
+          remove.setAttribute('aria-label', 'Delete: ' + e.label);
+          remove.title = 'Remove only this line from the inspection finding';
+          remove.disabled = !!operation;
+          controls.append(remove);
         }
         if (focused) [...row.querySelectorAll('button')].find(b => b.className === focused)?.focus();
       }
@@ -6593,7 +6772,7 @@ quick:function(WT){
     .wqa-board *{box-sizing:border-box}.wqa-board-head,.wqa-filters{display:flex;align-items:center;gap:6px}.wqa-board-head{padding:6px 9px;flex-wrap:wrap}.wqa-board-head h3{margin:0;font:700 17px/1.3 system-ui}.wqa-count{border-radius:12px;padding:2px 8px;background:#e6eef8;white-space:nowrap}
     .wqa-filters{gap:0;margin-left:auto}.wqa-board .wqa-button,.wqa-board input{font:600 12px/16px system-ui;border:1px solid #b5c6d7;border-radius:4px;background:white;color:#235574;padding:2px 8px}.wqa-board input{font-weight:400;min-width:0;max-width:100%}.wqa-filters button+button{margin-left:-1px}.wqa-filters [aria-pressed=true]{background:#1268ad;color:white}
     .wqa-scroll{overflow-x:auto}.wqa-board table{width:100%;min-width:780px;border-spacing:0;table-layout:fixed;font:inherit;color:inherit}.wqa-board th,.wqa-board td{text-align:left;vertical-align:middle;border:0;border-top:1px solid #d4dde6;padding:3px 7px;height:29px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wqa-board th{background:#eaf0f5;font-weight:600;height:27px}
-    .wqa-board th:first-child,.wqa-board td:first-child{width:54px;text-align:center}.wqa-board th:nth-child(2){width:24%}.wqa-board th:nth-child(3){width:16%}.wqa-board th:nth-child(4){width:17%}.wqa-board th:last-child{width:156px}.wqa-card:nth-child(even){background:#f7f9fc}.wqa-card:hover{background:#eef5fb}
+    .wqa-board th:first-child,.wqa-board td:first-child{width:54px;text-align:center}.wqa-board th:nth-child(2){width:24%}.wqa-board th:nth-child(3){width:16%}.wqa-board th:nth-child(4){width:17%}.wqa-board th:last-child{width:228px}.wqa-card:nth-child(even){background:#f7f9fc}.wqa-card:hover{background:#eef5fb}
     .wqa-card td:nth-child(2)>span{display:inline-block;max-width:calc(100% - 24px);vertical-align:middle;overflow:hidden;text-overflow:ellipsis;font-weight:650}
     .wqa-mark{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#c52d34;color:white;font:bold 13px/1 system-ui}.wqa-card[data-status="Not due"] .wqa-mark{background:#328044}
     .wqa-board tbody[hidden]{display:none}.wqa-board tbody th[scope=rowgroup]{width:auto;text-align:left;background:#edf3f7;padding-left:10px}
@@ -6604,6 +6783,18 @@ quick:function(WT){
     @container(max-width:680px){.wqa-filters{margin-left:0}.wqa-board-head{gap:4px}.wqa-board-head h3{font-size:15px}}
     @container(max-width:680px){.wqa-board table{min-width:0}.wqa-board th,.wqa-board td{padding:2px 4px}.wqa-board th:nth-child(3),.wqa-board td:nth-child(3),.wqa-board th:nth-child(4),.wqa-board td:nth-child(4){display:none}.wqa-board th:first-child,.wqa-board td:first-child{width:38px;font-size:10px}.wqa-board th:nth-child(2){width:38%}.wqa-board th:last-child{width:142px}.wqa-board .wqa-add{max-width:100%;overflow:hidden;text-overflow:ellipsis}.wqa-board table{font-size:12px}}
     .wqa-dialog{box-sizing:border-box;width:min(850px,94vw);max-height:85vh;overflow:auto;padding:18px;border:1px solid #bac8d4;border-radius:8px;color:#203247;background:white;box-shadow:0 12px 50px #0005}
+    .wqa-board .wqa-card td:last-child{white-space:normal}
+    .wqa-card td:last-child button{margin:0 3px 0 0}
+    @container(max-width:900px){.wqa-board th:last-child{width:150px}.wqa-card td:last-child button:first-child:nth-last-child(3){display:block;margin-bottom:3px}}
+    .wqa-card td:last-child .wqa-button{padding-inline:5px}
+    .wqa-board .wqa-delete{color:#a32832;border-color:#d7a3a7}
+    .wqa-dialog.wqa-transmission{width:min(480px,94vw);font:14px/1.4 system-ui}
+    .wqa-transmission h3{margin:0 0 6px}
+    .wqa-transmission label{display:flex;gap:10px;align-items:center;cursor:pointer;border:1px solid #cbd7e3;border-radius:6px;padding:10px;margin:8px 0}
+    .wqa-transmission label:has(:checked){background:#eef6ff;border-color:#1769ad}
+    .wqa-transmission small{display:block;color:#465972;overflow-wrap:anywhere}
+    .wqa-transmission button{margin:8px 6px 0 0}
+    .wqa-transmission button:last-child:enabled{background:#1468a9;color:white}
     .wqa-dialog details{border-block:1px solid #cfdae3;padding:8px 0;margin:8px 0}
     .wqa-dialog summary{cursor:pointer;font-weight:650}.wqa-dialog details label{display:block;margin:6px 0}
     .wqa-dialog details select,.wqa-dialog details input,.wqa-picker-message select{max-width:100%}

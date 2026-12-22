@@ -1,7 +1,12 @@
 {
-  "version": "1.0.20",
+  "version": "1.0.21",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.21",
+      "note": "Office Quick Add can remove a single maintenance reminder from an inspection finding. Confirm a transmission flush, drain and fill, manual or CVT service before adding. Assign each job in Quick Add Settings.",
+      "date": "2026-12-22"
+    },
     {
       "version": "1.0.20",
       "note": "Fluid Specs and the job picker now match Standard and limited-slip differential fluids to their capacities when BG adds extra codes to the fluid labels. Saved lookups also use the fix.",
@@ -99,7 +104,7 @@
     }
   ],
   "candidate": {
-    "base": "1.0.14",
-    "sha256": "0721591aa0769fe1faa134ccf926c381422dedfa4144e51bb39ec624ded587aa"
+    "base": "1.0.20",
+    "sha256": "7bcadc1c4629043a0daf8db9d22e148f661798e050c16fbe8215fb6a84682300"
   }
 }
