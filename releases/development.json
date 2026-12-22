@@ -1,7 +1,12 @@
 {
-  "version": "1.0.23",
+  "version": "1.0.24",
   "channel": "development",
   "history": [
+    {
+      "version": "1.0.24",
+      "note": "Quick Add can remove the last maintenance reminder. A single period keeps otherwise empty notes from being blank and is ignored in Tech Findings.",
+      "date": "2026-12-22"
+    },
     {
       "version": "1.0.23",
       "note": "Office Quick Add adds a separate dual-clutch transmission service assignment and preselects it when the vehicle identifies a DCT, regardless of mileage.",
@@ -115,6 +120,6 @@
   ],
   "candidate": {
     "base": "1.0.20",
-    "sha256": "898cc5c3a7876908b405f332c29e3fde4dfb28efd9f74e66850b5a9607c24513"
+    "sha256": "c357e8c1f2c4e2e370ab45491e49dbed73417a22a883f8427f8c01844a30e1cb"
   }
 }
