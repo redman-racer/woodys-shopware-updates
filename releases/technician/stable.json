@@ -1,6 +1,12 @@
 {
   "edition": "tech",
-  "version": "0.0.0",
+  "version": "1.0.8",
   "channel": "stable",
-  "history": []
+  "history": [
+    {
+      "version": "1.0.8",
+      "note": "Technician checks its own release channel before sign-in and refreshes the Updates panel automatically. Messenger refreshes saved contacts before opening chats. Test accounts use a private chat separate from staff conversations.",
+      "date": "2026-12-22"
+    }
+  ]
 }
